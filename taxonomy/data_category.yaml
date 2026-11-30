@@ -2,42 +2,399 @@ id: https://w3id.org/dataparade/ontology/taxonomy/data-category
 name: dataparade_data_category
 title: DataCategory vocabulary
 description: >-
-  Controlled vocabulary for kinds of data on privacy/data-flow edges.
-  Hierarchical where useful. Scanner concept leaves stay in DataParade-io/scanner.
+  Kinds of data on privacy/data-flow edges. Every value is a W3C Data Privacy Vocabulary
+  (DPV 2.3) concept: core DPV (dpv:), the DPV-PD personal-data extension (pd:), or a
+  finer DataParade concept beneath one of them (dpx:). The values and their hierarchy are
+  generated from the DataParade scanner taxonomy (patterns/personal-data-taxonomy.yaml) by
+  the monorepo script scripts/data-categories/generate-data-category-catalog.mjs; do not edit
+  them by hand.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
   dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+  pd: https://w3id.org/dpv/pd#
+  dpx: https://dataparade.io/ns/dpx#
 default_prefix: dp
 imports:
   - linkml:types
 
 enums:
   DataCategory:
-    description: Kind of data moving on a sends_data_to edge.
+    description: Kind of data moving on a sends_data_to edge, as a DPV, DPV-PD or dpx concept.
     permissible_values:
-      personal:
-        description: Data relating to an identifiable person.
-      identifiers:
-        is_a: personal
-        description: Persistent identifiers (account ids, national ids, usernames).
-      contact:
-        is_a: personal
-        description: Contact details (email, phone, postal address).
-      demographic:
-        is_a: personal
-        description: Demographic or profile attributes (name, date of birth, age).
-      credentials:
-        description: Secrets used to authenticate or authorize (passwords, tokens, keys).
-      financial:
-        description: Payment, bank, and other financial account data.
-      health:
-        description: Health, medical, or insurance data.
-      location:
-        description: Precise or coarse location.
-      communications:
-        description: Message content or metadata (email bodies, chat).
-      commercial:
-        description: Business or customer commercial records that are not otherwise typed.
-      other:
-        description: Data that does not fit a more specific category.
+      "dpv:PersonalData":
+        title: "Personal Data"
+        meaning: dpv:PersonalData
+        description: "Data directly or indirectly associated or related to an individual"
+      "dpv:SensitivePersonalData":
+        title: "Sensitive Personal Data"
+        meaning: dpv:SensitivePersonalData
+        is_a: "dpv:PersonalData"
+        description: "Personal data that is considered 'sensitive' in terms of privacy and/or impact, and therefore requires additional considerations and/or protection"
+      "dpv:SpecialCategoryPersonalData":
+        title: "Special Category Personal Data"
+        meaning: dpv:SpecialCategoryPersonalData
+        is_a: "dpv:SensitivePersonalData"
+        description: "Sensitive Personal Data whose use requires specific additional legal permission or justification"
+      "dpv:PseudonymisedData":
+        title: "Pseudonymised Data"
+        meaning: dpv:PseudonymisedData
+        is_a: "dpv:PersonalData"
+        description: "Data that has gone through a partial or incomplete anonymisation process by replacing the identifiable information with artificial identifiers or 'pseudonyms', and is still considered personal data"
+      "pd:External":
+        title: "External"
+        meaning: pd:External
+        is_a: "dpv:PersonalData"
+        description: "Information about external characteristics that can be observed"
+      "pd:Identifying":
+        title: "Identifying"
+        meaning: pd:Identifying
+        is_a: "pd:External"
+        description: "Information that uniquely or semi-uniquely identifies an individual or a group"
+      "pd:Name":
+        title: "Name"
+        meaning: pd:Name
+        is_a: "pd:Identifying"
+        description: "Information about names associated or used as given name or nickname"
+      "dpx:FirstName":
+        title: "First Name"
+        meaning: dpx:FirstName
+        is_a: "pd:Name"
+        description: "Given name or forename."
+      "dpx:LastName":
+        title: "Last Name"
+        meaning: dpx:LastName
+        is_a: "pd:Name"
+        description: "Family name or surname."
+      "dpx:FullName":
+        title: "Full Name"
+        meaning: dpx:FullName
+        is_a: "pd:Name"
+        description: "Whole name as one value, such as a display or legal name."
+      "pd:Username":
+        title: "Username"
+        meaning: pd:Username
+        is_a: "pd:Identifying"
+        description: "Information about usernames"
+      "pd:UID":
+        title: "Unique Identifier (UID)"
+        meaning: pd:UID
+        is_a: "pd:Identifying"
+        description: "Information about unique identifiers"
+      "pd:OfficialID":
+        title: "Official ID"
+        meaning: pd:OfficialID
+        is_a: "pd:Identifying"
+        description: "Information about an official identifier or identification document"
+      "pd:Passport":
+        title: "Passport"
+        meaning: pd:Passport
+        is_a: "pd:OfficialID"
+        description: "Information about passport"
+      "dpx:SocialSecurityNumber":
+        title: "Social Security Number"
+        meaning: dpx:SocialSecurityNumber
+        is_a: "pd:OfficialID"
+        description: "Social security or national insurance number."
+      "dpx:NationalIdentityNumber":
+        title: "National Identity Number"
+        meaning: dpx:NationalIdentityNumber
+        is_a: "pd:OfficialID"
+        description: "Number of a national identity card or other government-issued identifier."
+      "dpx:DriversLicenseNumber":
+        title: "Driver's Licence Number"
+        meaning: dpx:DriversLicenseNumber
+        is_a: "pd:OfficialID"
+        description: "Number of a driving licence."
+      "dpx:TaxIdentificationNumber":
+        title: "Tax Identification Number"
+        meaning: dpx:TaxIdentificationNumber
+        is_a: "pd:OfficialID"
+        description: "Tax or VAT identification number."
+      "pd:Biometric":
+        title: "Biometric"
+        meaning: pd:Biometric
+        is_a: "pd:Identifying"
+        description: "Information about biometrics and biometric characteristics."
+      "pd:Picture":
+        title: "Picture"
+        meaning: pd:Picture
+        is_a: "pd:Identifying"
+        description: "Information about visual representation or image e.g. profile photo"
+      "pd:PhysicalCharacteristic":
+        title: "Physical Characteristic"
+        meaning: pd:PhysicalCharacteristic
+        is_a: "pd:External"
+        description: "Information about physical characteristics"
+      "pd:Age":
+        title: "Age"
+        meaning: pd:Age
+        is_a: "pd:PhysicalCharacteristic"
+        description: "Information about age"
+      "pd:BirthDate":
+        title: "Birth Date"
+        meaning: pd:BirthDate
+        is_a: "pd:Age"
+        description: "Information about birth date"
+      "pd:MedicalHealth":
+        title: "Medical and Health"
+        meaning: pd:MedicalHealth
+        is_a: "pd:External"
+        description: "Information about health, medical conditions or health care"
+      "pd:Behavioural":
+        title: "Behavioural"
+        meaning: pd:Behavioural
+        is_a: "pd:External"
+        description: "Information about behaviour or activity"
+      "pd:Demographic":
+        title: "Demographic"
+        meaning: pd:Demographic
+        is_a: "pd:External"
+        description: "Information about demography and demographic characteristics"
+      "pd:Tracking":
+        title: "Tracking"
+        meaning: pd:Tracking
+        is_a: "dpv:PersonalData"
+        description: "Information used to track an individual or group e.g. location or email"
+      "pd:Contact":
+        title: "Contact"
+        meaning: pd:Contact
+        is_a: "pd:Tracking"
+        description: "Information about contacts or used for contacting e.g. email address or phone number"
+      "pd:EmailAddress":
+        title: "Email Address"
+        meaning: pd:EmailAddress
+        is_a: "pd:Contact"
+        description: "Information about email address"
+      "pd:TelephoneNumber":
+        title: "Telephone Number"
+        meaning: pd:TelephoneNumber
+        is_a: "pd:Contact"
+        description: "Information about telephone number"
+      "pd:Location":
+        title: "Location"
+        meaning: pd:Location
+        is_a: "pd:Tracking"
+        description: "Information about location"
+      "pd:PhysicalAddress":
+        title: "Physical Address"
+        meaning: pd:PhysicalAddress
+        is_a: "pd:Location"
+        description: "Information about physical address"
+      "pd:Street":
+        title: "Street"
+        meaning: pd:Street
+        is_a: "pd:PhysicalAddress"
+        description: "Information about street as a location"
+      "pd:PostalCode":
+        title: "Postal Code"
+        meaning: pd:PostalCode
+        is_a: "pd:PhysicalAddress"
+        description: "Information about postal code as a location"
+      "pd:City":
+        title: "City"
+        meaning: pd:City
+        is_a: "pd:PhysicalAddress"
+        description: "Information about city as a location"
+      "pd:Region":
+        title: "Region"
+        meaning: pd:Region
+        is_a: "pd:PhysicalAddress"
+        description: "Information about region as a location"
+      "pd:Residency":
+        title: "Residency"
+        meaning: pd:Residency
+        is_a: "pd:Location"
+        description: "Information about residency e.g. which region or country a person is resident in"
+      "pd:DeviceBased":
+        title: "Device-Based"
+        meaning: pd:DeviceBased
+        is_a: "pd:Tracking"
+        description: "Information about devices"
+      "pd:IPAddress":
+        title: "IP Address"
+        meaning: pd:IPAddress
+        is_a: "pd:DeviceBased"
+        description: "Information about the Internet Protocol (IP) address of a device"
+      "pd:Internal":
+        title: "Internal"
+        meaning: pd:Internal
+        is_a: "dpv:PersonalData"
+        description: "Information about internal characteristics that cannot be seen or observed"
+      "pd:Authenticating":
+        title: "Authenticating"
+        meaning: pd:Authenticating
+        is_a: "pd:Internal"
+        description: "Information about authentication and information used for authenticating"
+      "pd:Password":
+        title: "Password"
+        meaning: pd:Password
+        is_a: "pd:Authenticating"
+        description: "Information about password used in the process of authenticating the individual as an user accessing a system."
+      "dpx:PasswordVerifier":
+        title: "Password Verifier"
+        meaning: dpx:PasswordVerifier
+        is_a: "pd:Authenticating"
+        description: "Value derived from a password to check it, such as a hash, salt or verifier."
+      "pd:SecretText":
+        title: "Secret Text"
+        meaning: pd:SecretText
+        is_a: "pd:Authenticating"
+        description: "Information about secret text used in the process of authenticating the individual as an user accessing a system, e.g., when recovering a lost password"
+      "dpx:ClientSecret":
+        title: "Client Secret"
+        meaning: dpx:ClientSecret
+        is_a: "pd:SecretText"
+        description: "Secret an application uses to authenticate itself, such as an OAuth client secret."
+      "dpx:AccessToken":
+        title: "Access Token"
+        meaning: dpx:AccessToken
+        is_a: "pd:Authenticating"
+        description: "Bearer, API or refresh token that grants access on an individual's behalf."
+      "dpx:SessionToken":
+        title: "Session Token"
+        meaning: dpx:SessionToken
+        is_a: "pd:Authenticating"
+        description: "Session identifier or session cookie that keeps an individual signed in."
+      "pd:Financial":
+        title: "Financial"
+        meaning: pd:Financial
+        is_a: "dpv:PersonalData"
+        description: "Information about finance including monetary characteristics and transactions"
+      "pd:FinancialAccount":
+        title: "Financial Account"
+        meaning: pd:FinancialAccount
+        is_a: "pd:Financial"
+        description: "Information about financial accounts"
+      "pd:AccountIdentifier":
+        title: "Account Identifier"
+        meaning: pd:AccountIdentifier
+        is_a: "pd:FinancialAccount"
+        description: "Information about financial account identifier"
+      "pd:FinancialAccountNumber":
+        title: "Financial Account Number"
+        meaning: pd:FinancialAccountNumber
+        is_a: "pd:AccountIdentifier"
+        description: "Information about financial account number"
+      "pd:BankAccount":
+        title: "Bank Account"
+        meaning: pd:BankAccount
+        is_a: "pd:FinancialAccount"
+        description: "Information about bank accounts"
+      "pd:PaymentCard":
+        title: "Payment Card"
+        meaning: pd:PaymentCard
+        is_a: "pd:FinancialAccount"
+        description: "Information about payment card such as credit and debit cards"
+      "pd:PaymentCardNumber":
+        title: "Payment Card Number"
+        meaning: pd:PaymentCardNumber
+        is_a: "pd:PaymentCard"
+        description: "Information about payment card number"
+      "pd:PaymentCardExpiry":
+        title: "Payment Card Expiry"
+        meaning: pd:PaymentCardExpiry
+        is_a: "pd:PaymentCard"
+        description: "Information about payment card expiry such as a date"
+      "dpx:CardholderName":
+        title: "Cardholder Name"
+        meaning: dpx:CardholderName
+        is_a: "pd:PaymentCard"
+        description: "Name printed on a payment card."
+      "pd:Transactional":
+        title: "Transactional"
+        meaning: pd:Transactional
+        is_a: "pd:Financial"
+        description: "Information about a purchasing, spending or income"
+      "pd:Transaction":
+        title: "Transaction"
+        meaning: pd:Transaction
+        is_a: "pd:Transactional"
+        description: "Information about financial transactions e.g. bank transfers"
+      "pd:Purchase":
+        title: "Purchase"
+        meaning: pd:Purchase
+        is_a: "pd:Transactional"
+        description: "Information about purchases such as items bought e.g. grocery or clothing"
+      "pd:Social":
+        title: "Social"
+        meaning: pd:Social
+        is_a: "dpv:PersonalData"
+        description: "Information about social aspects such as family, public life, or professional networks"
+      "pd:Communication":
+        title: "Communication"
+        meaning: pd:Communication
+        is_a: "pd:Social"
+        description: "Information communicated from or to an individual"
+      "pd:SocialMediaCommunication":
+        title: "Social Media Communication"
+        meaning: pd:SocialMediaCommunication
+        is_a: "pd:Communication"
+        description: "Information about social media communication, including the communication itself and metadata"
+      "pd:Professional":
+        title: "Professional"
+        meaning: pd:Professional
+        is_a: "pd:Social"
+        description: "Information about educational or professional career"
+      "pd:Salary":
+        title: "Salary"
+        meaning: pd:Salary
+        is_a: "pd:Professional"
+        description: "Information about salary"
+      "pd:Education":
+        title: "Education"
+        meaning: pd:Education
+        is_a: "pd:Professional"
+        description: "Information about education"
+      "pd:Criminal":
+        title: "Criminal"
+        meaning: pd:Criminal
+        is_a: "pd:Social"
+        description: "Information about criminal activity e.g. criminal convictions or jail time"
+      "dpv:NonPersonalData":
+        title: "Non-Personal Data"
+        meaning: dpv:NonPersonalData
+        description: "Data that is not Personal Data"
+      "dpv:AnonymisedData":
+        title: "Anonymised Data"
+        meaning: dpv:AnonymisedData
+        is_a: "dpv:NonPersonalData"
+        description: "Personal Data that has been (fully and completely) anonymised so that it is no longer considered Personal Data"
+      "dpv:SensitiveData":
+        title: "Sensitive Data"
+        meaning: dpv:SensitiveData
+        description: "Data deemed sensitive"
+      "dpv:SensitiveNonPersonalData":
+        title: "Sensitive Non Personal Data"
+        meaning: dpv:SensitiveNonPersonalData
+        is_a: "dpv:SensitiveData"
+        description: "Non-personal data deemed sensitive"
+      "dpv:ConfidentialData":
+        title: "Confidential Data"
+        meaning: dpv:ConfidentialData
+        description: "Data deemed confidential"
+      "dpv:CommerciallyConfidentialData":
+        title: "Commercially Confidential Data"
+        meaning: dpv:CommerciallyConfidentialData
+        is_a: "dpv:ConfidentialData"
+        description: "Data that is considered confidential due to business/trade secrets, confidentiality agreements, or company secrets"
+      "dpv:IntellectualPropertyData":
+        title: "Intellectual Property Data"
+        meaning: dpv:IntellectualPropertyData
+        is_a: "dpv:ConfidentialData"
+        description: "Data protected by Intellectual Property rights and regulations"
+      "dpv:ProfessionalConfidentialData":
+        title: "Professional Confidential Data"
+        meaning: dpv:ProfessionalConfidentialData
+        is_a: "dpv:ConfidentialData"
+        description: "Data protected by professional secrecy or confidentiality, such as lawyer or doctor-patient confidentiality"
+      "dpv:StatisticallyConfidentialData":
+        title: "Statistically Confidential Data"
+        meaning: dpv:StatisticallyConfidentialData
+        is_a: "dpv:ConfidentialData"
+        description: "Data protected through Statistical Confidentiality regulations and agreements"
+      "dpv:UncategorisedData":
+        title: "Uncategorised Data"
+        meaning: dpv:UncategorisedData
+        description: "Data whose categorisation is not known e.g. whether it is personal or non-personal data"
