@@ -1,3 +1,10 @@
+# [0.4.0](https://github.com/DataParade-io/ontology/compare/v0.3.0...v0.4.0) (2026-11-30)
+
+
+### Features
+
+* **taxonomy:** DataCategory values are W3C DPV concepts (DATAP-961) ([#2](https://github.com/DataParade-io/ontology/issues/2)) ([54815a3](https://github.com/DataParade-io/ontology/commit/54815a31e5a1b5e810be59d894cb89a6a4020307))
+
 # Changelog
 
 ## 0.3.0 — DATAP-696
