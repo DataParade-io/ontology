@@ -10,6 +10,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `portfolio.yaml` | `Scope`, `in_portfolio` |
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
+| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Discovery.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
@@ -42,3 +43,19 @@ Do not treat all object properties as the same kind of graph edge:
 Query helpers and diagram generators ([DATAP-645](https://dataparade.atlassian.net/browse/DATAP-645)) must expand `SendsDataTo` rather than walking it like `interacts_with`.
 
 See [DATAP-641](https://dataparade.atlassian.net/browse/DATAP-641), [DATAP-681](https://dataparade.atlassian.net/browse/DATAP-681), [DATAP-684](https://dataparade.atlassian.net/browse/DATAP-684).
+
+## Provenance (W3C PROV)
+
+`provenance.yaml` aligns DataParade provenance with [W3C PROV-O](https://www.w3.org/TR/prov-o/).
+
+| DataParade | PROV |
+|------------|------|
+| `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` | `prov:Activity` (one per `DiscoverySource` value, plus review) |
+| CLI, AI inference (`SoftwareAgent`); a person (`PersonAgent`) | `prov:SoftwareAgent`, `prov:Person` |
+| Pattern catalog, interview skill | `prov:Plan`, via `prov:qualifiedAssociation` / `prov:hadPlan` |
+| `ComponentFact`, `DataFlowFact`, `DataItemFact` | `prov:Entity`, `prov:wasGeneratedBy` a `ScanRun`, `prov:wasDerivedFrom` their `SourceRegion`s |
+| `Answer` | `prov:Entity`, `prov:wasAttributedTo` a person, `prov:wasRevisionOf` the earlier answer |
+| `Discovery.asserted_at` / `supersedes` / `asserted_by` | `prov:generatedAtTime` / `prov:wasRevisionOf` / `prov:wasDerivedFrom` |
+| `has_data` | `dpv:hasData`, values from the DataCategory (W3C DPV) vocabulary |
+
+Code, infrastructure as code (Terraform) and cloud APIs share this model; `evidence_channel` on a fact or source region says which one the evidence came from.

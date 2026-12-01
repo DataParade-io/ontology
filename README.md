@@ -13,7 +13,7 @@ Prefer the full word **vocabulary** in prose. The folder for controlled term set
 ## Layout
 
 ```text
-schema/       # LinkML classes and slots (static, portfolio, deployment, privacy)
+schema/       # LinkML classes and slots (static, portfolio, deployment, privacy, provenance)
 taxonomy/     # DataCategory, Purpose, ActorKind, ExternalSystemCategory
 catalog/      # public seed aliases (DATAP-642)
 ocsf/         # OCSF Architecture Discovery extension (DATAP-696) — wire format
@@ -29,5 +29,7 @@ Validate catalog: `linkml validate -s schema/catalog.yaml catalog/external_syste
 Pushes to `main` run [Semantic Release](https://github.com/semantic-release/semantic-release) (same Angular commit types as `scanner`). A `feat` or `fix` commit cuts a GitHub release and updates `CHANGELOG.md`. This repo is not published to npm. Consumers should pin the release tag.
 
 ## Status
+
+Schema **0.5.0** ([DATAP-952](https://dataparade.atlassian.net/browse/DATAP-952)): provenance follows **W3C PROV-O**. `schema/provenance.yaml` models scans, cloud observations, interviews and reviews as `prov:Activity`, the CLI, AI inference and people as `prov:Agent`, and facts, answers, source revisions and source regions as `prov:Entity`. `Discovery` and its slots carry PROV mappings (`asserted_at` = `prov:generatedAtTime`, `supersedes` = `prov:wasRevisionOf`, `asserted_by` ⊂ `prov:wasDerivedFrom`), and Discovery gains `was_generated_by`. Data categories stay W3C DPV concepts (0.4.0, [DATAP-961](https://dataparade.atlassian.net/browse/DATAP-961)) and are linked with `dpv:hasData`. The CLI writes instances as JSON-LD in `provenance.jsonld`.
 
 Schema **0.3.0** ([DATAP-696](https://dataparade.atlassian.net/browse/DATAP-696)): OCSF **Architecture Discovery** extension (`ocsf/`, OCSF base **1.7.0**). LinkML `Discovery` unchanged from **0.2.0** ([DATAP-684](https://dataparade.atlassian.net/browse/DATAP-684)). Epic [DATAP-680](https://dataparade.atlassian.net/browse/DATAP-680).
