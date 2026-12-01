@@ -1,3 +1,10 @@
+# [0.5.0](https://github.com/DataParade-io/ontology/compare/v0.4.0...v0.5.0) (2026-12-01)
+
+
+### Features
+
+* **schema:** align provenance with W3C PROV-O (DATAP-952) ([#3](https://github.com/DataParade-io/ontology/issues/3)) ([037fb49](https://github.com/DataParade-io/ontology/commit/037fb49e9d5df00f598430a98adc807b679aa050))
+
 # [0.4.0](https://github.com/DataParade-io/ontology/compare/v0.3.0...v0.4.0) (2026-11-30)
 
 
