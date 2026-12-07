@@ -1,0 +1,107 @@
+id: https://w3id.org/dataparade/ontology/boundary
+name: dataparade_boundary
+title: DataParade ontology — trust boundaries
+description: >-
+  A TrustBoundary is a node. Every element has one inside edge to the boundary
+  that contains it, and a boundary can be inside another boundary. Crossings
+  are never stored. A flow crosses a boundary when its two ends are in
+  different innermost boundaries; consumers calculate this from the inside edges.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+
+enums:
+  TrustBoundaryKind:
+    description: First set of boundaries, found from code evidence alone (DATAP-913).
+    permissible_values:
+      system:
+        description: The system under analysis. Outermost boundary of first-party code.
+      browser:
+        description: Frontend code that runs in the user's browser.
+      user_device:
+        description: Code that runs on a device of the user (mobile app, desktop client).
+      service:
+        description: Backend or API code that the team runs.
+      worker:
+        description: Background workers and serverless functions (for example Lambdas).
+      data_store:
+        description: A database, cache, queue or object store.
+      third_party:
+        description: A vendor, third-party API or SDK outside the system.
+      other:
+  BoundaryEvidenceKind:
+    description: Where the evidence for an inside edge comes from.
+    permissible_values:
+      file_path:
+      section:
+      package:
+      deployment:
+      component:
+      other:
+
+classes:
+  TrustBoundary:
+    is_a: NamedThing
+    mixins:
+      - Evidenced
+    description: >-
+      A boundary across which the level of trust changes (for example "user's
+      browser", "AWS account", "Stripe"). Can itself be inside another boundary.
+    slots:
+      - boundary_kind
+      - inside
+
+  BoundaryEvidence:
+    description: One piece of evidence for an inside edge.
+    slots:
+      - evidence_kind
+      - evidence_ref
+
+  Inside:
+    is_a: Association
+    description: >-
+      Source (an element or a TrustBoundary) is inside the target TrustBoundary.
+      Each element has one inside edge, to its innermost boundary. Nesting of
+      boundaries is permitted.
+    slots:
+      - confidence
+      - evidence
+    slot_usage:
+      source:
+        range: NamedThing
+      target:
+        range: TrustBoundary
+
+slots:
+  boundary_kind:
+    range: TrustBoundaryKind
+  inside:
+    range: Inside
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: >-
+      The inside edge from this node to its innermost containing TrustBoundary.
+      Not data flow. Do not store boundary crossings; calculate them.
+  confidence:
+    range: float
+    minimum_value: 0
+    maximum_value: 1
+    description: How sure the scanner is of this edge, from 0 to 1.
+  evidence:
+    range: BoundaryEvidence
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: Evidence for this edge (file path, package, deployment config, section).
+  evidence_kind:
+    range: BoundaryEvidenceKind
+  evidence_ref:
+    range: string
+    description: The file path, package name, deployment resource or section id.

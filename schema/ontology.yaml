@@ -17,5 +17,6 @@ imports:
   - static
   - portfolio
   - deployment
+  - boundary
   - privacy
   - provenance
