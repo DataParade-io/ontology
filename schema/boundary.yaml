@@ -26,6 +26,8 @@ enums:
         description: Frontend code that runs in the user's browser.
       user_device:
         description: Code that runs on a device of the user (mobile app, desktop client).
+      external_actor:
+        description: People and other actors outside the system.
       service:
         description: Backend or API code that the team runs.
       worker:
