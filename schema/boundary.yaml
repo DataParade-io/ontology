@@ -1,8 +1,8 @@
 id: https://w3id.org/dataparade/ontology/boundary
 name: dataparade_boundary
-title: DataParade ontology — trust boundaries
+title: DataParade ontology — boundaries
 description: >-
-  A TrustBoundary is a node. Every element has one inside edge to the boundary
+  A Boundary is a node. Every element has one inside edge to the boundary
   that contains it, and a boundary can be inside another boundary. Crossings
   are never stored. A flow crosses a boundary when its two ends are in
   different innermost boundaries; consumers calculate this from the inside edges.
@@ -17,7 +17,7 @@ imports:
   - core
 
 enums:
-  TrustBoundaryKind:
+  BoundaryKind:
     description: First set of boundaries, found from code evidence alone (DATAP-913).
     permissible_values:
       system:
@@ -48,7 +48,7 @@ enums:
       other:
 
 classes:
-  TrustBoundary:
+  Boundary:
     is_a: NamedThing
     mixins:
       - Evidenced
@@ -68,7 +68,7 @@ classes:
   Inside:
     is_a: Association
     description: >-
-      Source (an element or a TrustBoundary) is inside the target TrustBoundary.
+      Source (an element or a Boundary) is inside the target Boundary.
       Each element has one inside edge, to its innermost boundary. Nesting of
       boundaries is permitted.
     slots:
@@ -78,18 +78,18 @@ classes:
       source:
         range: NamedThing
       target:
-        range: TrustBoundary
+        range: Boundary
 
 slots:
   boundary_kind:
-    range: TrustBoundaryKind
+    range: BoundaryKind
   inside:
     range: Inside
     multivalued: true
     inlined: true
     inlined_as_list: true
     description: >-
-      The inside edge from this node to its innermost containing TrustBoundary.
+      The inside edge from this node to its innermost containing Boundary.
       Not data flow. Do not store boundary crossings; calculate them.
   confidence:
     range: float
