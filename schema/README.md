@@ -11,7 +11,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
 | `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
-| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
+| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Discovery.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
@@ -58,6 +58,7 @@ A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATA
 | `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` | `prov:Activity` (one per `DiscoverySource` value, plus review) |
 | CLI, AI inference (`SoftwareAgent`); a person (`PersonAgent`) | `prov:SoftwareAgent`, `prov:Person` |
 | Pattern catalog, interview skill | `prov:Plan`, via `prov:qualifiedAssociation` / `prov:hadPlan` |
+| `Rule` (scanner rule, id `<pack>/<rule>`); `ScanFact.produced_by_rules` | `prov:Plan`; shortcut for the `prov:hadPlan` of the association of the generating `ScanRun` (optional, multivalued) |
 | `ComponentFact`, `DataFlowFact`, `DataItemFact` | `prov:Entity`, `prov:wasGeneratedBy` a `ScanRun`, `prov:wasDerivedFrom` their `SourceRegion`s |
 | `Answer` | `prov:Entity`, `prov:wasAttributedTo` a person, `prov:wasRevisionOf` the earlier answer |
 | `Discovery.asserted_at` / `supersedes` / `asserted_by` | `prov:generatedAtTime` / `prov:wasRevisionOf` / `prov:wasDerivedFrom` |
