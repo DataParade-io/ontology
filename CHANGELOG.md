@@ -1,3 +1,10 @@
+# [0.7.0](https://github.com/DataParade-io/ontology/compare/v0.6.0...v0.7.0) (2026-12-09)
+
+
+### Features
+
+* **schema:** Rule class and fact-to-rule provenance (DATAP-1005) ([6eb3f5e](https://github.com/DataParade-io/ontology/commit/6eb3f5ef2eeb7adb57e882bc212bfa759c26f656))
+
 # [0.6.0](https://github.com/DataParade-io/ontology/compare/v0.5.0...v0.6.0) (2026-12-09)
 
 

@@ -34,6 +34,8 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
         click ScanConfiguration href "../ScanConfiguration/"
       ProvenanceEntity <|-- PatternCatalog
         click PatternCatalog href "../PatternCatalog/"
+      ProvenanceEntity <|-- Rule
+        click Rule href "../Rule/"
       ProvenanceEntity <|-- InterviewBrief
         click InterviewBrief href "../InterviewBrief/"
       ProvenanceEntity <|-- InterviewSkill
@@ -60,6 +62,7 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
     * [SourceRegion](SourceRegion.md)
     * [ScanConfiguration](ScanConfiguration.md)
     * [PatternCatalog](PatternCatalog.md)
+    * [Rule](Rule.md)
     * [InterviewBrief](InterviewBrief.md)
     * [InterviewSkill](InterviewSkill.md)
     * [ScanFact](ScanFact.md)
@@ -173,6 +176,7 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - Rule
     range: uriorcurie
     required: true
   label:

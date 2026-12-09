@@ -59,6 +59,17 @@ URI: [dp:ScanFact](https://w3id.org/dataparade/ontology/ScanFact)
         
       ScanFact : label
         
+      ScanFact : produced_by_rules
+        
+          
+    
+        
+        
+        ScanFact --> "*" Rule : produced_by_rules
+        click Rule href "../Rule/"
+    
+
+        
       ScanFact : was_derived_from
         
           
@@ -97,6 +108,7 @@ URI: [dp:ScanFact](https://w3id.org/dataparade/ontology/ScanFact)
 | [evidence_channel](evidence_channel.md) | 0..1 <br/> [EvidenceChannel](EvidenceChannel.md) |  | direct |
 | [was_generated_by](was_generated_by.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | The activity that produced this entity (prov:wasGeneratedBy): a ScanRun, Clou... | direct |
 | [was_derived_from](was_derived_from.md) | * <br/> [ProvenanceEntity](ProvenanceEntity.md) | The entities this one was derived from, such as the source regions that are a... | direct |
+| [produced_by_rules](produced_by_rules.md) | * <br/> [Rule](Rule.md) | The scanner rules that produced this fact | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) |  | [ProvenanceEntity](ProvenanceEntity.md) |
 | [label](label.md) | 0..1 <br/> [String](String.md) |  | [ProvenanceEntity](ProvenanceEntity.md) |
 
@@ -162,6 +174,7 @@ slots:
 - evidence_channel
 - was_generated_by
 - was_derived_from
+- produced_by_rules
 
 ```
 </details>
@@ -242,6 +255,25 @@ attributes:
     - ScanFact
     range: ProvenanceEntity
     multivalued: true
+  produced_by_rules:
+    name: produced_by_rules
+    description: The scanner rules that produced this fact. Optional and multivalued,
+      because facts with the same identity_key found by several rules are merged into
+      one fact. The catalog hash on the ScanRun stays the plan for the whole run;
+      this slot adds the rule-level plan. In W3C PROV this is the prov:hadPlan of
+      the qualified association of the ScanRun that generated the fact, given as a
+      direct link on the fact. It is a shortcut, so the slot maps with broad_mappings
+      and does not use prov:hadPlan as slot_uri (that property has prov:Association
+      as its domain).
+    from_schema: https://w3id.org/dataparade/ontology
+    broad_mappings:
+    - prov:hadPlan
+    rank: 1000
+    owner: ScanFact
+    domain_of:
+    - ScanFact
+    range: Rule
+    multivalued: true
   id:
     name: id
     from_schema: https://w3id.org/dataparade/ontology
@@ -253,6 +285,7 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - Rule
     range: uriorcurie
     required: true
   label:

@@ -32,6 +32,7 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | [SourceRegion](SourceRegion.md) | A line range of one file in a source revision |  no  |
 | [ScanConfiguration](ScanConfiguration.md) | The scan settings that change the output, identified by their hash |  no  |
 | [PatternCatalog](PatternCatalog.md) | The scanner's pattern catalog, identified by its hash |  no  |
+| [Rule](Rule.md) | One scanner rule, for example data-action/collect-geolocation-js |  no  |
 | [InterviewBrief](InterviewBrief.md) | The knowledge base snapshot an interview question was asked from |  no  |
 | [InterviewSkill](InterviewSkill.md) | The interview skill contract |  no  |
 | [ScanFact](ScanFact.md) | A node or edge the scanner found |  no  |

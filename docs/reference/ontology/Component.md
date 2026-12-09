@@ -249,6 +249,7 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - Rule
     range: uriorcurie
     required: true
   name:

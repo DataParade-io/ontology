@@ -24,6 +24,7 @@ URI: [dp:id](https://w3id.org/dataparade/ontology/id)
 | [SoftwareAgent](SoftwareAgent.md) | Software that ran an activity, such as dataparade-cli or AI inference |  no  |
 | [PersonAgent](PersonAgent.md) | A person who gave or confirmed an answer |  no  |
 | [ProvenanceEntity](ProvenanceEntity.md) | A thing whose provenance DataParade records |  no  |
+| [Rule](Rule.md) | One scanner rule, for example data-action/collect-geolocation-js |  no  |
 | [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [Finding](Finding.md) | Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security La... |  no  |
 | [System](System.md) | A software system |  no  |
@@ -61,7 +62,7 @@ URI: [dp:id](https://w3id.org/dataparade/ontology/id)
 | Property | Value |
 | --- | --- |
 | Range | [Uriorcurie](Uriorcurie.md) |
-| Domain Of | [NamedThing](NamedThing.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md) |
+| Domain Of | [NamedThing](NamedThing.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md), [Rule](Rule.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -123,6 +124,7 @@ domain_of:
 - SoftwareAgent
 - PersonAgent
 - ProvenanceEntity
+- Rule
 range: uriorcurie
 required: true
 

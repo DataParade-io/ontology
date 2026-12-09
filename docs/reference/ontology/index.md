@@ -42,6 +42,7 @@ Name: dataparade_ontology
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[InterviewBrief](InterviewBrief.md) | The knowledge base snapshot an interview question was asked from |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[InterviewSkill](InterviewSkill.md) | The interview skill contract |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PatternCatalog](PatternCatalog.md) | The scanner's pattern catalog, identified by its hash |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Rule](Rule.md) | One scanner rule, for example data-action/collect-geolocation-js |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ScanConfiguration](ScanConfiguration.md) | The scan settings that change the output, identified by their hash |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ScanFact](ScanFact.md) | A node or edge the scanner found |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |
@@ -120,11 +121,15 @@ Name: dataparade_ontology
 | [occurrence_count](occurrence_count.md) |  |
 | [ocsf_category](ocsf_category.md) | Optional OCSF category name or uid |
 | [ocsf_class_uid](ocsf_class_uid.md) | Optional OCSF class_uid or equivalent class identifier |
+| [pack](pack.md) | The rule pack the rule belongs to, the first part of the rule id (for example... |
+| [pack_version](pack_version.md) | Version of the rule pack, for example v3, when the rule id does not already c... |
+| [produced_by_rules](produced_by_rules.md) | The scanner rules that produced this fact |
 | [project_name](project_name.md) |  |
 | [protocol](protocol.md) |  |
 | [purpose](purpose.md) | Why this flow exists |
 | [qualified_association](qualified_association.md) |  |
 | [raw_evidence_ref](raw_evidence_ref.md) | Pointer to unedited transcript, notes, or API dump |
+| [reason](reason.md) | One-line, human-readable reason the rule exists or fired |
 | [relationship](relationship.md) |  |
 | [reviewed_at](reviewed_at.md) | When reviewer approved the land (paired with reviewer) |
 | [reviewer](reviewer.md) | Human who approved landing an interview-sourced Discovery into living KB |
