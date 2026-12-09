@@ -15,28 +15,9 @@ default_range: string
 imports:
   - linkml:types
   - core
+  - ../taxonomy/boundary_kind
 
 enums:
-  BoundaryKind:
-    description: First set of boundaries, found from code evidence alone (DATAP-913).
-    permissible_values:
-      system:
-        description: The system under analysis. Outermost boundary of first-party code.
-      browser:
-        description: Frontend code that runs in the user's browser.
-      user_device:
-        description: Code that runs on a device of the user (mobile app, desktop client).
-      external_actor:
-        description: People and other actors outside the system.
-      service:
-        description: Backend or API code that the team runs.
-      worker:
-        description: Background workers and serverless functions (for example Lambdas).
-      data_store:
-        description: A database, cache, queue or object store.
-      third_party:
-        description: A vendor, third-party API or SDK outside the system.
-      other:
   BoundaryEvidenceKind:
     description: Where the evidence for an inside edge comes from.
     permissible_values:

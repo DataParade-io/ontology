@@ -7,6 +7,10 @@ Each file is a LinkML enum module imported by `schema/core.yaml`:
 | File | Enum | Use |
 |------|------|-----|
 | `data_category.yaml` | `DataCategory` | Kinds of data on `sends_data_to`, as W3C DPV / DPV-PD concepts (generated; see below) |
+| `stride_category.yaml` | `StrideCategory` | STRIDE threat categories (S, T, R, I, D, E) that apply to an element (generated) |
+| `data_action.yaml` | `DataAction` | What an element does with data: collect, store, disclose and so on, with DPV processing terms where they exist (generated) |
+| `dfd3_shape.yaml` | `Dfd3Shape` | DFD3 shape of an element: external entity, process, data store, data flow, boundary (generated) |
+| `boundary_kind.yaml` | `BoundaryKind` | Kind of `Boundary` node (generated) |
 | `purpose.yaml` | `Purpose` | Why a flow exists |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
 | `external_system_category.yaml` | `ExternalSystemCategory` | Rollup bucket for `ExternalSystem` |
@@ -14,5 +18,7 @@ Each file is a LinkML enum module imported by `schema/core.yaml`:
 These are often hierarchical (`DataCategory` uses `is_a` on permissible values). Customer-specific terms stay closed. Public seed **aliases** (package → system) belong in `../catalog/`, not here.
 
 `data_category.yaml` is generated, not hand-edited. Its values are W3C [DPV](https://w3id.org/dpv) (`dpv:`) and [DPV-PD](https://w3id.org/dpv/pd) (`pd:`) concepts plus DataParade's finer `dpx:` concepts, from the scanner's `patterns/personal-data-taxonomy.yaml`. Regenerate it with `node scripts/data-categories/generate-data-category-catalog.mjs --ontology-data-category-yaml <path to this file>` in the DataParade monorepo ([DATAP-961](https://dataparade.atlassian.net/browse/DATAP-961)).
+
+`stride_category.yaml`, `data_action.yaml`, `dfd3_shape.yaml` and `boundary_kind.yaml` are generated from the scanner too ([DATAP-1005](https://dataparade.atlassian.net/browse/DATAP-1005)). Each file's header names the scanner file and git ref it came from. Regenerate all four with `node scripts/ontology-vocabularies/generate-ontology-vocabularies.mjs --scanner <scanner checkout> --ontology-taxonomy-dir <path to this folder>` in the DataParade monorepo. The DFD3 and boundary vocabularies come from scanner branches that are not merged yet, so regenerate them when those merge.
 
 See [DATAP-654](https://dataparade.atlassian.net/browse/DATAP-654).

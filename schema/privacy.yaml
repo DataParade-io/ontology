@@ -17,6 +17,9 @@ classes:
   NamedThing:
     slots:
       - sends_data_to
+      - data_actions
+      - stride_categories
+      - dfd3_shape
 
   SendsDataTo:
     is_a: Association
@@ -46,3 +49,18 @@ slots:
   purpose:
     range: Purpose
     description: Why this flow exists. Use unspecified rather than omitting the slot when unknown.
+  data_actions:
+    range: DataAction
+    multivalued: true
+    description: >-
+      What this element does with data. The scanner assigns these to assets and
+      third parties, never to actors.
+  stride_categories:
+    range: StrideCategory
+    multivalued: true
+    description: >-
+      STRIDE threat categories that apply to this element. Which categories apply
+      depends on the DFD3 shape; a category applying does not mean a threat is present.
+  dfd3_shape:
+    range: Dfd3Shape
+    description: The DFD3 shape this element is drawn with.
