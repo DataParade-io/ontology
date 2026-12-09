@@ -1,12 +1,12 @@
 ---
 search:
-  boost: 5.0
+  boost: 10.0
 ---
 
-# Slot: environment 
+# Class: Environment 
 
 
-_Environment this node or instance belongs to._
+_Named deploy environment (production, staging, development, …)._
 
 
 
@@ -14,34 +14,58 @@ _Environment this node or instance belongs to._
 
 
 
-URI: [dp:environment](https://w3id.org/dataparade/ontology/environment)
-<!-- no inheritance hierarchy -->
+URI: [dp:Environment](https://w3id.org/dataparade/ontology/Environment)
 
 
 
 
 
-## Applicable Classes
+```mermaid
+ classDiagram
+    class Environment
+    click Environment href "../Environment/"
+      NamedThing <|-- Environment
+        click NamedThing href "../NamedThing/"
+      
+      Environment : description
+        
+      Environment : id
+        
+      Environment : name
+        
+      
+```
 
-| Name | Description | Modifies Slot |
-| --- | --- | --- |
-| [DeploymentNode](DeploymentNode.md) | Nestable runtime node (physical, VM, Kubernetes, pod, execution environment) |  no  |
-| [InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |  no  |
-| [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |  no  |
+
+
+
+
+## Inheritance
+* [NamedThing](NamedThing.md)
+    * **Environment**
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Inheritance |
+| ---  | --- | --- | --- |
+| [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) |  | [NamedThing](NamedThing.md) |
+| [name](name.md) | 0..1 <br/> [String](String.md) |  | [NamedThing](NamedThing.md) |
+| [description](description.md) | 0..1 <br/> [String](String.md) |  | [NamedThing](NamedThing.md) |
 
 
 
 
 
+## Usages
 
-## Properties
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [DeploymentNode](DeploymentNode.md) | [environment](environment.md) | range | [Environment](Environment.md) |
+| [InfrastructureNode](InfrastructureNode.md) | [environment](environment.md) | range | [Environment](Environment.md) |
+| [Instance](Instance.md) | [environment](environment.md) | range | [Environment](Environment.md) |
 
-### Type and Range
 
-| Property | Value |
-| --- | --- |
-| Range | [Environment](Environment.md) |
-| Domain Of | [DeploymentNode](DeploymentNode.md), [InfrastructureNode](InfrastructureNode.md), [Instance](Instance.md) |
 
 
 
@@ -70,25 +94,68 @@ URI: [dp:environment](https://w3id.org/dataparade/ontology/environment)
 
 | Mapping Type | Mapped Value |
 | ---  | ---  |
-| self | dp:environment |
-| native | dp:environment |
+| self | dp:Environment |
+| native | dp:Environment |
+
+
 
 
 
 
 ## LinkML Source
 
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
 <details>
 ```yaml
-name: environment
-description: Environment this node or instance belongs to.
+name: Environment
+description: Named deploy environment (production, staging, development, …).
 from_schema: https://w3id.org/dataparade/ontology
-rank: 1000
-domain_of:
-- DeploymentNode
-- InfrastructureNode
-- Instance
-range: Environment
+is_a: NamedThing
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Environment
+description: Named deploy environment (production, staging, development, …).
+from_schema: https://w3id.org/dataparade/ontology
+is_a: NamedThing
+attributes:
+  id:
+    name: id
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    identifier: true
+    owner: Environment
+    domain_of:
+    - NamedThing
+    - SoftwareAgent
+    - PersonAgent
+    - ProvenanceEntity
+    range: uriorcurie
+    required: true
+  name:
+    name: name
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    owner: Environment
+    domain_of:
+    - NamedThing
+    range: string
+  description:
+    name: description
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    owner: Environment
+    domain_of:
+    - NamedThing
+    range: string
 
 ```
 </details></div>

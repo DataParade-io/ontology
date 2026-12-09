@@ -30,6 +30,8 @@ URI: [dp:Association](https://w3id.org/dataparade/ontology/Association)
         click Evidenced href "../Evidenced/"
       
 
+      Association <|-- Inside
+        click Inside href "../Inside/"
       Association <|-- SendsDataTo
         click SendsDataTo href "../SendsDataTo/"
       
@@ -87,6 +89,7 @@ URI: [dp:Association](https://w3id.org/dataparade/ontology/Association)
 
 ## Inheritance
 * **Association** [ [Evidenced](Evidenced.md)]
+    * [Inside](Inside.md)
     * [SendsDataTo](SendsDataTo.md)
 
 

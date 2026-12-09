@@ -1,42 +1,45 @@
 ---
 search:
-  boost: 2.0
+  boost: 5.0
 ---
 
-
-# Enum: Purpose 
-
+# Slot: purpose 
 
 
-
-_Processing or transfer purpose on a sends_data_to edge._
+_Why this flow exists. Use unspecified rather than omitting the slot when unknown._
 
 
 
 <div data-search-exclude markdown="1">
 
-URI: [dp:Purpose](https://w3id.org/dataparade/ontology/Purpose)
 
-## Permissible Values
-| Value | Meaning | Description |
+
+URI: [dp:purpose](https://w3id.org/dataparade/ontology/purpose)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
 | --- | --- | --- |
-| service_provision | None | Deliver the core product or service the data subject requested |
-| analytics | None | Measurement, reporting, or product analytics |
-| marketing | None | Advertising, promotion, or outreach |
-| security | None | Security, fraud prevention, or abuse detection |
-| legal_obligation | None | Required by law, regulation, or legal process |
-| research | None | Research not required to provide the service |
-| debugging | None | Troubleshooting, logging, or support diagnostics |
-| unspecified | None | Purpose not yet asserted (explicit gap, not a silent default) |
+| [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  no  |
 
 
 
 
-## Slots
 
-| Name | Description |
-| ---  | --- |
-| [purpose](purpose.md) | Why this flow exists |
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [Purpose](Purpose.md) |
+| Domain Of | [SendsDataTo](SendsDataTo.md) |
 
 
 
@@ -61,43 +64,28 @@ URI: [dp:Purpose](https://w3id.org/dataparade/ontology/Purpose)
 
 
 
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | dp:purpose |
+| native | dp:purpose |
+
+
 
 
 ## LinkML Source
 
 <details>
 ```yaml
-name: Purpose
-description: Processing or transfer purpose on a sends_data_to edge.
+name: purpose
+description: Why this flow exists. Use unspecified rather than omitting the slot when
+  unknown.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
-permissible_values:
-  service_provision:
-    text: service_provision
-    description: Deliver the core product or service the data subject requested.
-  analytics:
-    text: analytics
-    description: Measurement, reporting, or product analytics.
-  marketing:
-    text: marketing
-    description: Advertising, promotion, or outreach.
-  security:
-    text: security
-    description: Security, fraud prevention, or abuse detection.
-  legal_obligation:
-    text: legal_obligation
-    description: Required by law, regulation, or legal process.
-  research:
-    text: research
-    description: Research not required to provide the service.
-  debugging:
-    text: debugging
-    description: Troubleshooting, logging, or support diagnostics.
-  unspecified:
-    text: unspecified
-    description: Purpose not yet asserted (explicit gap, not a silent default).
+domain_of:
+- SendsDataTo
+range: Purpose
 
 ```
-</details>
-
-</div>
+</details></div>

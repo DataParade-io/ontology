@@ -1,3 +1,12 @@
+# [0.6.0](https://github.com/DataParade-io/ontology/compare/v0.5.0...v0.6.0) (2026-12-09)
+
+
+### Features
+
+* **schema:** add external_actor boundary kind (DATAP-913) ([d2beaf4](https://github.com/DataParade-io/ontology/commit/d2beaf4d32de31bfdf7685d3b279ac93897ac716))
+* **schema:** trust_boundary node and inside edge (DATAP-913) ([cc3a607](https://github.com/DataParade-io/ontology/commit/cc3a6078aaab0d132537bce51e12bf1d7a76b990))
+* **taxonomy:** add STRIDE, data action, DFD3 shape and boundary kind vocabularies (DATAP-1005) ([22eb4ce](https://github.com/DataParade-io/ontology/commit/22eb4ced9eb31b5548c9d49213082634b418d990))
+
 # [0.5.0](https://github.com/DataParade-io/ontology/compare/v0.4.0...v0.5.0) (2026-12-01)
 
 

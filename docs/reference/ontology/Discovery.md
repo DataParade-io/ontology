@@ -130,6 +130,8 @@ URI: [dp:Discovery](https://w3id.org/dataparade/ontology/Discovery)
 | [DeploymentNode](DeploymentNode.md) | [asserted_by](asserted_by.md) | range | [Discovery](Discovery.md) |
 | [InfrastructureNode](InfrastructureNode.md) | [asserted_by](asserted_by.md) | range | [Discovery](Discovery.md) |
 | [Instance](Instance.md) | [asserted_by](asserted_by.md) | range | [Discovery](Discovery.md) |
+| [Boundary](Boundary.md) | [asserted_by](asserted_by.md) | range | [Discovery](Discovery.md) |
+| [Inside](Inside.md) | [asserted_by](asserted_by.md) | range | [Discovery](Discovery.md) |
 | [SendsDataTo](SendsDataTo.md) | [asserted_by](asserted_by.md) | range | [Discovery](Discovery.md) |
 
 

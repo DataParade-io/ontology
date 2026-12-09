@@ -13,10 +13,13 @@ Name: dataparade_ontology
 | Class | Description |
 | --- | --- |
 | [Association](Association.md) | Reified edge |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |
+| [BoundaryEvidence](BoundaryEvidence.md) | One piece of evidence for an inside edge |
 | [Evidenced](Evidenced.md) | Optional citation of supporting evidence |
 | [NamedThing](NamedThing.md) | Identifiable node in the architecture or privacy graph |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Actor](Actor.md) | Person, role, or persona that interacts with systems |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Component](Component.md) | Logical building block inside a Container |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Container](Container.md) | An application or data store inside a System (C4 container) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DeploymentNode](DeploymentNode.md) | Nestable runtime node (physical, VM, Kubernetes, pod, execution environment) |
@@ -65,6 +68,7 @@ Name: dataparade_ontology
 | [asserted_slot](asserted_slot.md) | Which attribute on asserts is being set (e |
 | [asserted_value](asserted_value.md) | Ontology-shaped value for asserted_slot (enum token, JSON-encoded enum list, ... |
 | [asserts](asserts.md) | URI of the graph entity or association instance this Discovery asserts (e |
+| [boundary_kind](boundary_kind.md) |  |
 | [brief_sha](brief_sha.md) | Full SHA of the brief pin when asserted under an interview skill/brief |
 | [catalog_hash](catalog_hash.md) |  |
 | [category](category.md) | Rollup bucket for an ExternalSystem |
@@ -72,19 +76,24 @@ Name: dataparade_ontology
 | [cli_version](cli_version.md) |  |
 | [commit_sha](commit_sha.md) |  |
 | [component_type](component_type.md) |  |
-| [confidence](confidence.md) |  |
+| [confidence](confidence.md) | How sure the scanner is of this edge, from 0 to 1 |
 | [config_hash](config_hash.md) |  |
 | [container_kind](container_kind.md) |  |
 | [contains](contains.md) | Structural nesting (specialize range per class) |
+| [data_actions](data_actions.md) | What this element does with data |
 | [data_categories](data_categories.md) | Kinds of data on this flow |
 | [deployed_on](deployed_on.md) | Deployment node that hosts this Instance |
 | [description](description.md) |  |
+| [dfd3_shape](dfd3_shape.md) | The DFD3 shape this element is drawn with |
 | [dirty](dirty.md) |  |
 | [discovery_source](discovery_source.md) |  |
 | [end_line](end_line.md) |  |
 | [ended_at_time](ended_at_time.md) |  |
 | [environment](environment.md) | Environment this node or instance belongs to |
+| [evidence](evidence.md) | Evidence for this edge (file path, package, deployment config, section) |
 | [evidence_channel](evidence_channel.md) |  |
+| [evidence_kind](evidence_kind.md) |  |
+| [evidence_ref](evidence_ref.md) | The file path, package name, deployment resource or section id |
 | [exposes](exposes.md) | Endpoints or nodes this infrastructure makes reachable |
 | [fact_id](fact_id.md) |  |
 | [file_path](file_path.md) |  |
@@ -100,6 +109,7 @@ Name: dataparade_ontology
 | [in_revision](in_revision.md) |  |
 | [in_scope](in_scope.md) | True when this System is the focus of a system-context diagram |
 | [infrastructure_kind](infrastructure_kind.md) |  |
+| [inside](inside.md) | The inside edge from this node to its innermost containing Boundary |
 | [instantiates](instantiates.md) | The System or Container this Instance is an occurrence of |
 | [interacts_with](interacts_with.md) | Architecture dependency |
 | [kind](kind.md) | Person, role, or persona |
@@ -129,6 +139,7 @@ Name: dataparade_ontology
 | [source](source.md) | Origin of a reified association (Association |
 | [start_line](start_line.md) |  |
 | [started_at_time](started_at_time.md) |  |
+| [stride_categories](stride_categories.md) | STRIDE threat categories that apply to this element |
 | [structure_graph](structure_graph.md) |  |
 | [sub_type](sub_type.md) |  |
 | [supersedes](supersedes.md) | Prior Discovery this assertion replaces |
@@ -151,14 +162,19 @@ Name: dataparade_ontology
 | [ActorKind](ActorKind.md) | How an Actor should be interpreted on C4 context/landscape views |
 | [AnswerAction](AnswerAction.md) |  |
 | [AnswerSource](AnswerSource.md) | The activity that produced an answer in the knowledge base |
+| [BoundaryEvidenceKind](BoundaryEvidenceKind.md) | Where the evidence for an inside edge comes from |
+| [BoundaryKind](BoundaryKind.md) | What kind of boundary a Boundary node is |
 | [ContainerKind](ContainerKind.md) | C4 container is an application or a data store inside a System |
+| [DataAction](DataAction.md) | What an element does with data |
 | [DataCategory](DataCategory.md) | Kind of data moving on a sends_data_to edge, as a DPV, DPV-PD or dpx concept |
 | [DeploymentNodeKind](DeploymentNodeKind.md) | Nestable deployment node kinds (C4 deployment) |
+| [Dfd3Shape](Dfd3Shape.md) | The DFD3 shape an element is drawn with |
 | [DiscoverySource](DiscoverySource.md) | Immutable evidence channel for a Discovery |
 | [EvidenceChannel](EvidenceChannel.md) | Where the evidence for a fact was read |
 | [ExternalSystemCategory](ExternalSystemCategory.md) | Category for an external (out-of-scope) system |
 | [InfrastructureNodeKind](InfrastructureNodeKind.md) | Supporting infrastructure on a deployment diagram |
 | [Purpose](Purpose.md) | Processing or transfer purpose on a sends_data_to edge |
+| [StrideCategory](StrideCategory.md) | STRIDE threat category that applies to a diagram element |
 
 
 ## Types

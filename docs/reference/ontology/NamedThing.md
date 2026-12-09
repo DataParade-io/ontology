@@ -50,6 +50,8 @@ URI: [dp:NamedThing](https://w3id.org/dataparade/ontology/NamedThing)
         click InfrastructureNode href "../InfrastructureNode/"
       NamedThing <|-- Instance
         click Instance href "../Instance/"
+      NamedThing <|-- Boundary
+        click Boundary href "../Boundary/"
       
       NamedThing : description
         
@@ -78,6 +80,7 @@ URI: [dp:NamedThing](https://w3id.org/dataparade/ontology/NamedThing)
     * [DeploymentNode](DeploymentNode.md) [ [Evidenced](Evidenced.md)]
     * [InfrastructureNode](InfrastructureNode.md) [ [Evidenced](Evidenced.md)]
     * [Instance](Instance.md) [ [Evidenced](Evidenced.md)]
+    * [Boundary](Boundary.md) [ [Evidenced](Evidenced.md)]
 
 
 ## Slots
@@ -110,6 +113,7 @@ URI: [dp:NamedThing](https://w3id.org/dataparade/ontology/NamedThing)
 | [Component](Component.md) | [uses](uses.md) | range | [NamedThing](NamedThing.md) |
 | [InfrastructureNode](InfrastructureNode.md) | [exposes](exposes.md) | range | [NamedThing](NamedThing.md) |
 | [InfrastructureNode](InfrastructureNode.md) | [routes_to](routes_to.md) | range | [NamedThing](NamedThing.md) |
+| [Inside](Inside.md) | [source](source.md) | range | [NamedThing](NamedThing.md) |
 | [SendsDataTo](SendsDataTo.md) | [source](source.md) | range | [NamedThing](NamedThing.md) |
 | [SendsDataTo](SendsDataTo.md) | [target](target.md) | range | [NamedThing](NamedThing.md) |
 

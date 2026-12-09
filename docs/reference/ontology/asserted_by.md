@@ -36,6 +36,8 @@ URI: [dp:asserted_by](https://w3id.org/dataparade/ontology/asserted_by)
 | [DeploymentNode](DeploymentNode.md) | Nestable runtime node (physical, VM, Kubernetes, pod, execution environment) |  no  |
 | [InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |  no  |
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |  no  |
+| [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |  no  |
+| [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  no  |
 | [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  no  |
 
 

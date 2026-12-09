@@ -5,6 +5,11 @@ search:
 
 # Slot: confidence 
 
+
+_How sure the scanner is of this edge, from 0 to 1._
+
+
+
 <div data-search-exclude markdown="1">
 
 
@@ -20,6 +25,7 @@ URI: [dp:confidence](https://w3id.org/dataparade/ontology/confidence)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  no  |
 | [ScanFact](ScanFact.md) | A node or edge the scanner found |  no  |
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
@@ -37,7 +43,15 @@ URI: [dp:confidence](https://w3id.org/dataparade/ontology/confidence)
 | Property | Value |
 | --- | --- |
 | Range | [Float](Float.md) |
-| Domain Of | [ScanFact](ScanFact.md) |
+| Domain Of | [Inside](Inside.md), [ScanFact](ScanFact.md) |
+### Value Constraints
+
+| Property | Value |
+| --- | --- |
+| Minimum Value | 0 |
+| Maximum Value | 1 |
+
+
 
 
 
@@ -77,11 +91,15 @@ URI: [dp:confidence](https://w3id.org/dataparade/ontology/confidence)
 <details>
 ```yaml
 name: confidence
+description: How sure the scanner is of this edge, from 0 to 1.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
+- Inside
 - ScanFact
 range: float
+minimum_value: 0
+maximum_value: 1
 
 ```
 </details></div>

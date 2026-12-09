@@ -81,6 +81,8 @@ URI: [dp:Finding](https://w3id.org/dataparade/ontology/Finding)
 | [DeploymentNode](DeploymentNode.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 | [InfrastructureNode](InfrastructureNode.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 | [Instance](Instance.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
+| [Boundary](Boundary.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
+| [Inside](Inside.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 | [SendsDataTo](SendsDataTo.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 
 

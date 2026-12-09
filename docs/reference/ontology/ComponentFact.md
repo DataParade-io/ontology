@@ -86,7 +86,7 @@ URI: [dp:ComponentFact](https://w3id.org/dataparade/ontology/ComponentFact)
 | [sub_type](sub_type.md) | 0..1 <br/> [String](String.md) |  | direct |
 | [fact_id](fact_id.md) | 0..1 <br/> [String](String.md) |  | [ScanFact](ScanFact.md) |
 | [identity_key](identity_key.md) | 0..1 <br/> [String](String.md) | The fact's identity key, stable across scans of the same code | [ScanFact](ScanFact.md) |
-| [confidence](confidence.md) | 0..1 <br/> [Float](Float.md) |  | [ScanFact](ScanFact.md) |
+| [confidence](confidence.md) | 0..1 <br/> [Float](Float.md) | How sure the scanner is of this edge, from 0 to 1 | [ScanFact](ScanFact.md) |
 | [evidence_channel](evidence_channel.md) | 0..1 <br/> [EvidenceChannel](EvidenceChannel.md) |  | [ScanFact](ScanFact.md) |
 | [was_generated_by](was_generated_by.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | The activity that produced this entity (prov:wasGeneratedBy): a ScanRun, Clou... | [ScanFact](ScanFact.md) |
 | [was_derived_from](was_derived_from.md) | * <br/> [ProvenanceEntity](ProvenanceEntity.md) | The entities this one was derived from, such as the source regions that are a... | [ScanFact](ScanFact.md) |
@@ -205,12 +205,16 @@ attributes:
     range: string
   confidence:
     name: confidence
+    description: How sure the scanner is of this edge, from 0 to 1.
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     owner: ComponentFact
     domain_of:
+    - Inside
     - ScanFact
     range: float
+    minimum_value: 0
+    maximum_value: 1
   evidence_channel:
     name: evidence_channel
     from_schema: https://w3id.org/dataparade/ontology

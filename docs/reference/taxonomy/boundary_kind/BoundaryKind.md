@@ -1,0 +1,98 @@
+---
+search:
+  boost: 2.0
+---
+
+
+# Enum: BoundaryKind 
+
+
+
+
+_What kind of boundary a Boundary node is. Found from code evidence alone (DATAP-913)._
+
+
+
+<div data-search-exclude markdown="1">
+
+URI: [dp:BoundaryKind](https://w3id.org/dataparade/ontology/BoundaryKind)
+
+## Permissible Values
+| Value | Meaning | Description |
+| --- | --- | --- |
+| system | None | The system under analysis |
+| browser | None | Frontend code that runs in the user's browser |
+| service | None | Backend or API code that the team runs |
+| worker | None | Background workers and serverless functions, for example Lambdas |
+| data_store | None | A database, cache, queue or object store |
+| third_party | None | A vendor, third-party API or SDK outside the system |
+| external_actor | None | People and other actors outside the system |
+| other | None | Code that fits no other kind |
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://w3id.org/dataparade/ontology/taxonomy/boundary-kind
+
+
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: BoundaryKind
+description: What kind of boundary a Boundary node is. Found from code evidence alone
+  (DATAP-913).
+from_schema: https://w3id.org/dataparade/ontology/taxonomy/boundary-kind
+rank: 1000
+permissible_values:
+  system:
+    text: system
+    description: The system under analysis. Outermost boundary of first-party code.
+  browser:
+    text: browser
+    description: Frontend code that runs in the user's browser.
+  service:
+    text: service
+    description: Backend or API code that the team runs.
+  worker:
+    text: worker
+    description: Background workers and serverless functions, for example Lambdas.
+  data_store:
+    text: data_store
+    description: A database, cache, queue or object store.
+  third_party:
+    text: third_party
+    description: A vendor, third-party API or SDK outside the system.
+  external_actor:
+    text: external_actor
+    description: People and other actors outside the system.
+  other:
+    text: other
+    description: Code that fits no other kind.
+
+```
+</details>
+
+</div>

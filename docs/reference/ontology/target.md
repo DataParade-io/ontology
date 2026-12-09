@@ -27,6 +27,7 @@ URI: [dp:target](https://w3id.org/dataparade/ontology/target)
 | --- | --- | --- |
 | [Association](Association.md) | Reified edge |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  yes  |
+| [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  yes  |
 | [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  yes  |
 
 

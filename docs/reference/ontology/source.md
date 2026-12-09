@@ -28,6 +28,7 @@ URI: [dp:source](https://w3id.org/dataparade/ontology/source)
 | [Association](Association.md) | Reified edge |  no  |
 | [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  yes  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  yes  |
+| [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  yes  |
 | [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  yes  |
 
 

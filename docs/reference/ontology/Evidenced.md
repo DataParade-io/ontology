@@ -46,6 +46,8 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
         click InfrastructureNode href "../InfrastructureNode/"
       Evidenced <|-- Instance
         click Instance href "../Instance/"
+      Evidenced <|-- Boundary
+        click Boundary href "../Boundary/"
       
       Evidenced : asserted_by
         
@@ -107,6 +109,7 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
 | [DeploymentNode](DeploymentNode.md) | Nestable runtime node (physical, VM, Kubernetes, pod, execution environment) |
 | [InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |
+| [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |
 
 
 

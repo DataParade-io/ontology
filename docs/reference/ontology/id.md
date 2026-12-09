@@ -36,6 +36,7 @@ URI: [dp:id](https://w3id.org/dataparade/ontology/id)
 | [DeploymentNode](DeploymentNode.md) | Nestable runtime node (physical, VM, Kubernetes, pod, execution environment) |  no  |
 | [InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |  no  |
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |  no  |
+| [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |  no  |
 | [SourceRevision](SourceRevision.md) | The code a scan read: a Git commit, or a working copy when the folder is not ... |  no  |
 | [SourceRegion](SourceRegion.md) | A line range of one file in a source revision |  no  |
 | [ScanConfiguration](ScanConfiguration.md) | The scan settings that change the output, identified by their hash |  no  |
