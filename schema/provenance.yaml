@@ -175,6 +175,20 @@ classes:
     slots:
       - catalog_hash
 
+  Rule:
+    is_a: ProvenanceEntity
+    description: >-
+      One scanner rule, for example data-action/collect-geolocation-js. The id is
+      namespaced <pack>/<rule>. A Rule is a prov:Plan: the scanner followed it to
+      produce a fact. It is finer than the PatternCatalog, which identifies the whole
+      rule set a ScanRun used. Rules are optional; a fact without rules stays valid.
+    class_uri: prov:Plan
+    slots:
+      - id
+      - reason
+      - pack
+      - pack_version
+
   InterviewBrief:
     is_a: ProvenanceEntity
     description: The knowledge base snapshot an interview question was asked from.
@@ -205,6 +219,7 @@ classes:
       - evidence_channel
       - was_generated_by
       - was_derived_from
+      - produced_by_rules
 
   ComponentFact:
     is_a: ScanFact
@@ -342,6 +357,25 @@ slots:
     range: integer
   config_hash:
   catalog_hash:
+  reason:
+    description: One-line, human-readable reason the rule exists or fired. Plain sentence, no markup.
+  pack:
+    description: The rule pack the rule belongs to, the first part of the rule id (for example data-action or stride).
+  pack_version:
+    description: Version of the rule pack, for example v3, when the rule id does not already carry it.
+  produced_by_rules:
+    range: Rule
+    multivalued: true
+    description: >-
+      The scanner rules that produced this fact. Optional and multivalued, because
+      facts with the same identity_key found by several rules are merged into one fact.
+      The catalog hash on the ScanRun stays the plan for the whole run; this slot adds
+      the rule-level plan. In W3C PROV this is the prov:hadPlan of the qualified
+      association of the ScanRun that generated the fact, given as a direct link
+      on the fact. It is a shortcut, so the slot maps with broad_mappings and does not
+      use prov:hadPlan as slot_uri (that property has prov:Association as its domain).
+    broad_mappings:
+      - prov:hadPlan
   fact_id:
   identity_key:
     description: The fact's identity key, stable across scans of the same code.
