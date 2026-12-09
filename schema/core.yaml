@@ -15,6 +15,9 @@ imports:
   - ../taxonomy/purpose
   - ../taxonomy/actor_kind
   - ../taxonomy/external_system_category
+  - ../taxonomy/data_action
+  - ../taxonomy/stride_category
+  - ../taxonomy/dfd3_shape
 
 enums:
   DiscoverySource:

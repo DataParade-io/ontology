@@ -9,6 +9,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `static.yaml` | `System`, `Actor`, `ExternalSystem`, `Container`, `Component` |
 | `portfolio.yaml` | `Scope`, `in_portfolio` |
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
+| `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
@@ -43,6 +44,10 @@ Do not treat all object properties as the same kind of graph edge:
 Query helpers and diagram generators ([DATAP-645](https://dataparade.atlassian.net/browse/DATAP-645)) must expand `SendsDataTo` rather than walking it like `interacts_with`.
 
 See [DATAP-641](https://dataparade.atlassian.net/browse/DATAP-641), [DATAP-681](https://dataparade.atlassian.net/browse/DATAP-681), [DATAP-684](https://dataparade.atlassian.net/browse/DATAP-684).
+
+## Boundaries
+
+A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATAP-913)). Each element has one `Inside` edge to its innermost boundary, and a boundary can be inside another boundary. Each edge carries `confidence` and `evidence` (file path, section, package, deployment config). Crossings are never stored. A flow crosses a boundary when its two ends are in different innermost boundaries; consumers calculate this.
 
 ## Provenance (W3C PROV)
 
