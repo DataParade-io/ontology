@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install LinkML
-        run: pip install "linkml>=1.8"
+        run: pip install -r requirements.txt
       - name: Validate schema, taxonomies, and catalog
         run: |
           linkml validate schema/ontology.yaml
@@ -30,6 +30,19 @@ jobs:
           python -c "import json; json.load(open('generated/ocsf-discovery.schema.json'))"
           python -c "import json; json.load(open('ocsf/extension/dataparade_discovery.json'))"
           echo "Generated JSON Schema OK"
+      - name: Generate reference docs
+        # Docs are committed by the release job only, so this does not compare
+        # them with docs/reference (a schema PR would always differ). It checks
+        # that generation still works for the schema, catalog and every taxonomy file.
+        run: |
+          scripts/gen-docs.sh "$RUNNER_TEMP/reference"
+          test -s "$RUNNER_TEMP/reference/index.md"
+          test -s "$RUNNER_TEMP/reference/ontology/index.md"
+          test -s "$RUNNER_TEMP/reference/catalog/index.md"
+          for f in taxonomy/*.yaml; do
+            test -s "$RUNNER_TEMP/reference/taxonomy/$(basename "$f" .yaml)/index.md"
+          done
+          echo "Reference docs OK"
       - name: Upload generated artifacts
         uses: actions/upload-artifact@v4
         with:

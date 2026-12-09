@@ -1,0 +1,192 @@
+---
+search:
+  boost: 10.0
+---
+
+# Class: ProvenanceEntity 
+
+
+_A thing whose provenance DataParade records._
+
+
+
+<div data-search-exclude markdown="1">
+
+
+* __NOTE__: this is an abstract class and should not be instantiated directly
+
+
+URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity)
+
+
+
+
+
+```mermaid
+ classDiagram
+    class ProvenanceEntity
+    click ProvenanceEntity href "../ProvenanceEntity/"
+      ProvenanceEntity <|-- SourceRevision
+        click SourceRevision href "../SourceRevision/"
+      ProvenanceEntity <|-- SourceRegion
+        click SourceRegion href "../SourceRegion/"
+      ProvenanceEntity <|-- ScanConfiguration
+        click ScanConfiguration href "../ScanConfiguration/"
+      ProvenanceEntity <|-- PatternCatalog
+        click PatternCatalog href "../PatternCatalog/"
+      ProvenanceEntity <|-- InterviewBrief
+        click InterviewBrief href "../InterviewBrief/"
+      ProvenanceEntity <|-- InterviewSkill
+        click InterviewSkill href "../InterviewSkill/"
+      ProvenanceEntity <|-- ScanFact
+        click ScanFact href "../ScanFact/"
+      ProvenanceEntity <|-- Answer
+        click Answer href "../Answer/"
+      
+      ProvenanceEntity : id
+        
+      ProvenanceEntity : label
+        
+      
+```
+
+
+
+
+
+## Inheritance
+* **ProvenanceEntity**
+    * [SourceRevision](SourceRevision.md)
+    * [SourceRegion](SourceRegion.md)
+    * [ScanConfiguration](ScanConfiguration.md)
+    * [PatternCatalog](PatternCatalog.md)
+    * [InterviewBrief](InterviewBrief.md)
+    * [InterviewSkill](InterviewSkill.md)
+    * [ScanFact](ScanFact.md)
+    * [Answer](Answer.md)
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Inheritance |
+| ---  | --- | --- | --- |
+| [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) |  | direct |
+| [label](label.md) | 0..1 <br/> [String](String.md) |  | direct |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [ProvenanceActivity](ProvenanceActivity.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [ScanRun](ScanRun.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [CloudObservation](CloudObservation.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [InterviewSession](InterviewSession.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [ReviewSession](ReviewSession.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [QualifiedAssociation](QualifiedAssociation.md) | [had_plan](had_plan.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [ScanFact](ScanFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [ComponentFact](ComponentFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [DataFlowFact](DataFlowFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [DataItemFact](DataItemFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+
+
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://w3id.org/dataparade/ontology
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | dp:ProvenanceEntity |
+| native | dp:ProvenanceEntity |
+| exact | prov:Entity |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: ProvenanceEntity
+description: A thing whose provenance DataParade records.
+from_schema: https://w3id.org/dataparade/ontology
+exact_mappings:
+- prov:Entity
+abstract: true
+slots:
+- id
+- label
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: ProvenanceEntity
+description: A thing whose provenance DataParade records.
+from_schema: https://w3id.org/dataparade/ontology
+exact_mappings:
+- prov:Entity
+abstract: true
+attributes:
+  id:
+    name: id
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    identifier: true
+    owner: ProvenanceEntity
+    domain_of:
+    - NamedThing
+    - SoftwareAgent
+    - PersonAgent
+    - ProvenanceEntity
+    range: uriorcurie
+    required: true
+  label:
+    name: label
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    slot_uri: rdfs:label
+    owner: ProvenanceEntity
+    domain_of:
+    - ProvenanceActivity
+    - SoftwareAgent
+    - PersonAgent
+    - ProvenanceEntity
+    range: string
+
+```
+</details></div>
