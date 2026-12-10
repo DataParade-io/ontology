@@ -1,0 +1,110 @@
+id: https://w3id.org/dataparade/ontology/threat
+name: dataparade_threat
+title: DataParade ontology — threats
+description: >-
+  STRIDE threat records. For each diagram element the scanner writes one Threat per
+  STRIDE category that applies to the element. A Threat has a status (unknown,
+  mitigated or open) and the code evidence that set it. The CLI writes these records
+  as the threats of threat-model.json. The schema follows the scanner and the CLI:
+  there is no standard IRI for a STRIDE threat record, so the classes carry none.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+  - provenance
+  - ../taxonomy/stride_category
+  - ../taxonomy/dfd3_shape
+  - ../taxonomy/threat_status
+
+classes:
+  Threat:
+    is_a: ScanFact
+    description: >-
+      One STRIDE category applied to one diagram element, with the status the
+      scanner rules gave it. A Threat exists for every category that applies to the
+      element, so a Threat does not mean a threat is present: status unknown means
+      the scanner found no evidence either way. The status is mitigated or open only
+      when code evidence set it, and no evidence never sets open. The name is the
+      scanner's (ElementThreat) and the CLI's (threat-model.json); a Threat is the
+      result of applying the STRIDE table and its status rules to one element.
+      A status that a person sets (accepted, not applicable) is not part of this
+      class; the scanner does not write it.
+    slots:
+      - applies_to
+      - element_shape
+      - stride_category
+      - threat_status
+      - control_evidence
+      - status_rule
+    slot_usage:
+      applies_to:
+        required: true
+      stride_category:
+        required: true
+      threat_status:
+        required: true
+      produced_by_rules:
+        description: >-
+          The scanner rules that produced this Threat. The first is the STRIDE
+          table row that made the category apply to the element (for example
+          stride/v3/process). When the status is mitigated or open, the second is
+          the status rule that set it (for example stride/v3/process/S).
+
+  ControlEvidence:
+    description: >-
+      One line of code that is evidence for a threat status: a control that
+      mitigates the threat or a flaw that weakens a control. It is the evidence
+      the scanner writes in a threat, with the control id, the file and the line.
+      Whether the control mitigates or weakens is a property of the control in the
+      scanner rule pack, and the scanner does not write it in the evidence.
+    slots:
+      - control_id
+      - file_path
+      - line
+
+slots:
+  applies_to:
+    description: The component or data flow this threat is about.
+    any_of:
+      - range: ComponentFact
+      - range: DataFlowFact
+  element_shape:
+    range: Dfd3Shape
+    description: >-
+      The DFD3 shape of the element, as the STRIDE table sees it. For a threat the
+      value is external_entity, process, data_store or data_flow; the table has no
+      row for a boundary. This is frameworkElementKind in threat-model.json.
+  stride_category:
+    range: StrideCategory
+    description: >-
+      The STRIDE category of this threat. Not the same as stride_categories, which
+      lists the categories that apply to an element.
+  threat_status:
+    range: ThreatStatus
+    description: The status the scanner rules gave this threat.
+  control_evidence:
+    range: ControlEvidence
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: >-
+      The code lines that set the status. Empty when the status is unknown. The
+      scanner keeps at most six lines.
+  status_rule:
+    range: Rule
+    description: >-
+      The status rule that set a mitigated or open status. Absent when the status
+      is unknown. It is also one of the produced_by_rules.
+  control_id:
+    description: >-
+      The id of the control the line shows, for example tls or plaintext_http. For
+      authentication evidence the id is auth: followed by the kind, for example
+      auth:signed_request.
+  line:
+    range: integer
+    description: Line number in the file, counted from 1.
