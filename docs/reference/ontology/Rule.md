@@ -78,6 +78,8 @@ URI: [prov:Plan](http://www.w3.org/ns/prov#Plan)
 | [ComponentFact](ComponentFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [DataFlowFact](DataFlowFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [DataItemFact](DataItemFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [Threat](Threat.md) | [status_rule](status_rule.md) | range | [Rule](Rule.md) |
+| [Threat](Threat.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 
 
 

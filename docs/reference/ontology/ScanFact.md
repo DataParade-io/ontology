@@ -36,6 +36,8 @@ URI: [dp:ScanFact](https://w3id.org/dataparade/ontology/ScanFact)
         click DataFlowFact href "../DataFlowFact/"
       ScanFact <|-- DataItemFact
         click DataItemFact href "../DataItemFact/"
+      ScanFact <|-- Threat
+        click Threat href "../Threat/"
       
 
       ScanFact : confidence
@@ -96,6 +98,7 @@ URI: [dp:ScanFact](https://w3id.org/dataparade/ontology/ScanFact)
         * [ComponentFact](ComponentFact.md)
         * [DataFlowFact](DataFlowFact.md)
         * [DataItemFact](DataItemFact.md)
+        * [Threat](Threat.md)
 
 
 ## Slots

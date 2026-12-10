@@ -148,6 +148,13 @@ URI: [dp:DataFlowFact](https://w3id.org/dataparade/ontology/DataFlowFact)
 
 
 
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Threat](Threat.md) | [applies_to](applies_to.md) | any_of[range] | [DataFlowFact](DataFlowFact.md) |
+
+
 
 
 

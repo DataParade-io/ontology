@@ -1,3 +1,10 @@
+# [0.8.0](https://github.com/DataParade-io/ontology/compare/v0.7.0...v0.8.0) (2026-12-10)
+
+
+### Features
+
+* **schema:** add Threat and ControlEvidence for STRIDE threat records (DATAP-1010) ([8132b96](https://github.com/DataParade-io/ontology/commit/8132b96ae53ea55c173c5ad4939da05a404d1e5e))
+
 # [0.7.0](https://github.com/DataParade-io/ontology/compare/v0.6.0...v0.7.0) (2026-12-09)
 
 

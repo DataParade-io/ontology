@@ -168,6 +168,7 @@ attributes:
     owner: SourceRegion
     domain_of:
     - SourceRegion
+    - ControlEvidence
     range: string
   start_line:
     name: start_line

@@ -25,6 +25,7 @@ URI: [dp:evidence_channel](https://w3id.org/dataparade/ontology/evidence_channel
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 
 
 

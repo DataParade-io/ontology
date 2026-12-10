@@ -115,6 +115,7 @@ URI: [dp:ComponentFact](https://w3id.org/dataparade/ontology/ComponentFact)
 | ---  | --- | --- | --- |
 | [DataFlowFact](DataFlowFact.md) | [source](source.md) | range | [ComponentFact](ComponentFact.md) |
 | [DataFlowFact](DataFlowFact.md) | [target](target.md) | range | [ComponentFact](ComponentFact.md) |
+| [Threat](Threat.md) | [applies_to](applies_to.md) | any_of[range] | [ComponentFact](ComponentFact.md) |
 
 
 

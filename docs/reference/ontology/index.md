@@ -16,6 +16,7 @@ Name: dataparade_ontology
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |
 | [BoundaryEvidence](BoundaryEvidence.md) | One piece of evidence for an inside edge |
+| [ControlEvidence](ControlEvidence.md) | One line of code that is evidence for a threat status: a control that mitigat... |
 | [Evidenced](Evidenced.md) | Optional citation of supporting evidence |
 | [NamedThing](NamedThing.md) | Identifiable node in the architecture or privacy graph |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Actor](Actor.md) | Person, role, or persona that interacts with systems |
@@ -48,6 +49,7 @@ Name: dataparade_ontology
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DataFlowFact](DataFlowFact.md) | A data flow between two components |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SourceRegion](SourceRegion.md) | A line range of one file in a source revision |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SourceRevision](SourceRevision.md) | The code a scan read: a Git commit, or a working copy when the folder is not ... |
 | [QualifiedAssociation](QualifiedAssociation.md) | Which agent ran an activity and under which plan |
@@ -64,6 +66,7 @@ Name: dataparade_ontology
 | [answer_action](answer_action.md) |  |
 | [answer_id](answer_id.md) |  |
 | [answer_source](answer_source.md) |  |
+| [applies_to](applies_to.md) | The component or data flow this threat is about |
 | [asserted_at](asserted_at.md) | When the assertion was made or observed |
 | [asserted_by](asserted_by.md) | Discoveries that assert this graph fact |
 | [asserted_slot](asserted_slot.md) | Which attribute on asserts is being set (e |
@@ -81,6 +84,8 @@ Name: dataparade_ontology
 | [config_hash](config_hash.md) |  |
 | [container_kind](container_kind.md) |  |
 | [contains](contains.md) | Structural nesting (specialize range per class) |
+| [control_evidence](control_evidence.md) | The code lines that set the status |
+| [control_id](control_id.md) | The id of the control the line shows, for example tls or plaintext_http |
 | [data_actions](data_actions.md) | What this element does with data |
 | [data_categories](data_categories.md) | Kinds of data on this flow |
 | [deployed_on](deployed_on.md) | Deployment node that hosts this Instance |
@@ -88,6 +93,7 @@ Name: dataparade_ontology
 | [dfd3_shape](dfd3_shape.md) | The DFD3 shape this element is drawn with |
 | [dirty](dirty.md) |  |
 | [discovery_source](discovery_source.md) |  |
+| [element_shape](element_shape.md) | The DFD3 shape of the element, as the STRIDE table sees it |
 | [end_line](end_line.md) |  |
 | [ended_at_time](ended_at_time.md) |  |
 | [environment](environment.md) | Environment this node or instance belongs to |
@@ -115,6 +121,7 @@ Name: dataparade_ontology
 | [interacts_with](interacts_with.md) | Architecture dependency |
 | [kind](kind.md) | Person, role, or persona |
 | [label](label.md) |  |
+| [line](line.md) | Line number in the file, counted from 1 |
 | [location](location.md) | Optional file, span, resource, or event locator |
 | [name](name.md) |  |
 | [node_kind](node_kind.md) |  |
@@ -144,12 +151,15 @@ Name: dataparade_ontology
 | [source](source.md) | Origin of a reified association (Association |
 | [start_line](start_line.md) |  |
 | [started_at_time](started_at_time.md) |  |
+| [status_rule](status_rule.md) | The status rule that set a mitigated or open status |
 | [stride_categories](stride_categories.md) | STRIDE threat categories that apply to this element |
+| [stride_category](stride_category.md) | The STRIDE category of this threat |
 | [structure_graph](structure_graph.md) |  |
 | [sub_type](sub_type.md) |  |
 | [supersedes](supersedes.md) | Prior Discovery this assertion replaces |
 | [target](target.md) | Destination of a reified association |
 | [target_scope](target_scope.md) |  |
+| [threat_status](threat_status.md) | The status the scanner rules gave this threat |
 | [transport](transport.md) |  |
 | [used](used.md) |  |
 | [uses](uses.md) | Use/dependency edge distinct from data movement |
@@ -180,6 +190,7 @@ Name: dataparade_ontology
 | [InfrastructureNodeKind](InfrastructureNodeKind.md) | Supporting infrastructure on a deployment diagram |
 | [Purpose](Purpose.md) | Processing or transfer purpose on a sends_data_to edge |
 | [StrideCategory](StrideCategory.md) | STRIDE threat category that applies to a diagram element |
+| [ThreatStatus](ThreatStatus.md) | The status the scanner rules give a threat |
 
 
 ## Types

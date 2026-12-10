@@ -35,6 +35,7 @@ URI: [dp:StrideCategory](https://w3id.org/dataparade/ontology/StrideCategory)
 | Name | Description |
 | ---  | --- |
 | [stride_categories](stride_categories.md) | STRIDE threat categories that apply to this element |
+| [stride_category](stride_category.md) | The STRIDE category of this threat |
 
 
 

@@ -94,6 +94,7 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
 | [ComponentFact](ComponentFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [DataFlowFact](DataFlowFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [DataItemFact](DataItemFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [Threat](Threat.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 
 
 
