@@ -12,6 +12,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
+| `threat.yaml` | `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `ControlEvidence` |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Discovery.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
@@ -48,6 +49,10 @@ See [DATAP-641](https://dataparade.atlassian.net/browse/DATAP-641), [DATAP-681](
 ## Boundaries
 
 A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATAP-913)). Each element has one `Inside` edge to its innermost boundary, and a boundary can be inside another boundary. Each edge carries `confidence` and `evidence` (file path, section, package, deployment config). Crossings are never stored. A flow crosses a boundary when its two ends are in different innermost boundaries; consumers calculate this.
+
+## Threats
+
+`threat.yaml` models the STRIDE threats the scanner writes ([DATAP-1010](https://dataparade.atlassian.net/browse/DATAP-1010)). A `Threat` is a `ScanFact`: one STRIDE category (`stride_category`) on one component or data flow (`applies_to`), with a `threat_status` (unknown, mitigated or open), the code lines that set it (`control_evidence`, each with `control_id`, `file_path` and `line`) and the rules involved (`produced_by_rules`, `status_rule`). A `Threat` exists for every category that applies, so it does not say a threat is present. `stride_categories` on `NamedThing` stays as the list of categories that apply to an element. Statuses that a person sets are not in the schema.
 
 ## Provenance (W3C PROV)
 
