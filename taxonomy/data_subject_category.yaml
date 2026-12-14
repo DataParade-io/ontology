@@ -1,0 +1,80 @@
+# Written by hand (DATAP-1064). Values are W3C DPV data subject concepts. aliases are the
+# DataParade app's dataSubjectCategories values (docs/technical-docs/node-entities/
+# DATA_FLOW_PROPERTY_MODEL.md in DataParade-io/dataparade); the app's "other" has no value on
+# purpose: an unknown category is an open slot, not a term.
+id: https://w3id.org/dataparade/ontology/taxonomy/data-subject-category
+name: dataparade_data_subject_category
+title: DataSubjectCategory vocabulary
+description: >-
+  Whose personal data is processed: the categories of data subjects of GDPR Art. 30(1)(c) and
+  Art. 35(7)(a). Each value names its W3C DPV data subject concept as meaning when DPV has the
+  same concept, and as close_mappings when DPV has only a near one. aliases lists the DataParade
+  app values that collapse onto a value.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  DataSubjectCategory:
+    description: Category of data subject whose personal data a flow carries or a system processes.
+    permissible_values:
+      customer:
+        description: People who buy goods or services from the organisation.
+        meaning: dpv:Customer
+        aliases:
+          - customers
+      user:
+        description: People who use the service, whether or not they pay for it.
+        meaning: dpv:User
+      subscriber:
+        description: People who subscribe to a service, such as a newsletter or a plan.
+        meaning: dpv:Subscriber
+      website_visitor:
+        description: People who visit a website or app without an account.
+        close_mappings:
+          - dpv:Visitor
+        aliases:
+          - website_visitors
+      employee:
+        description: Employees of the organisation.
+        meaning: dpv:Employee
+        aliases:
+          - employees
+      job_applicant:
+        description: People who apply for a job with the organisation.
+        meaning: dpv:JobApplicant
+        aliases:
+          - job_applicants
+      business_contact:
+        description: >-
+          Contact people at suppliers, partners and business customers. DPV has no concept for
+          them yet, so the value has no mapping.
+        aliases:
+          - business_contacts
+      child:
+        description: >-
+          People below the age of digital consent in their jurisdiction (GDPR Art. 8). Children
+          are vulnerable data subjects, which a DPIA must weigh.
+        meaning: dpv:Child
+        aliases:
+          - minors
+      patient:
+        description: People who receive health care or health-related services.
+        meaning: dpv:Patient
+        aliases:
+          - patients
+      student:
+        description: Students of an educational institution.
+        meaning: dpv:Student
+        aliases:
+          - students
+      citizen:
+        description: Citizens of a jurisdiction, usually as users of public services.
+        meaning: dpv:Citizen
+        aliases:
+          - citizens

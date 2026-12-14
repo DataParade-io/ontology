@@ -1,0 +1,32 @@
+# Written by hand (DATAP-1064). The statuses match the question status of the dataparade-cli kb
+# brief (unknown, answered), plus not_applicable.
+id: https://w3id.org/dataparade/ontology/taxonomy/slot-status
+name: dataparade_slot_status
+title: SlotStatus vocabulary
+description: >-
+  Whether an interview goal's slot has a value: unknown (an interview question settles it),
+  answered (Facts give the value), or not applicable. Not specific to DPIA: any interview goal
+  that adds its own slots (DATAP-1062) can use it.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  SlotStatus:
+    description: Status of one slot of an interview goal on one element.
+    permissible_values:
+      unknown:
+        description: >-
+          Nobody has given the value yet: no scan, agent, interview or review Fact. An
+          interview question settles it.
+      answered:
+        description: Facts give the value. Never answered without them.
+      not_applicable:
+        description: >-
+          The slot does not apply to this element, for example an Art. 9 condition on a flow
+          that carries no special category data, or a transfer mechanism on a flow that stays
+          in the EEA.

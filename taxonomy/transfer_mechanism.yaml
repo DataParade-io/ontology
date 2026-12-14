@@ -1,0 +1,63 @@
+# Written by hand (DATAP-1064). Values are the GDPR Chapter V transfer tools; meaning is the
+# DPV-GDPR concept. aliases are the DataParade app's transferSafeguards values
+# (docs/technical-docs/node-entities/DATA_FLOW_PROPERTY_MODEL.md in DataParade-io/dataparade).
+id: https://w3id.org/dataparade/ontology/taxonomy/transfer-mechanism
+name: dataparade_transfer_mechanism
+title: TransferMechanism vocabulary
+description: >-
+  The GDPR Chapter V mechanism that allows personal data to be transferred to a third country
+  (outside the EEA): an adequacy decision, an Art. 46 safeguard, or an Art. 49 derogation. Each
+  value names its W3C DPV-GDPR concept as meaning; all are dpv:DataTransferLegalBasis. none
+  records that a transfer has no mechanism, which is a finding, not a gap in knowledge.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+  eu-gdpr: https://w3id.org/dpv/legal/eu/gdpr#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  TransferMechanism:
+    description: GDPR Chapter V mechanism for a transfer of personal data to a third country.
+    permissible_values:
+      adequacy_decision:
+        title: Adequacy decision
+        description: "Art. 45(3): the European Commission decided that the third country ensures an adequate level of protection."
+        meaning: eu-gdpr:A45-3
+      standard_contractual_clauses:
+        title: Standard contractual clauses
+        description: "Art. 46(2)(c): standard data protection clauses adopted by the Commission (SCCs)."
+        meaning: eu-gdpr:A46-2-c
+        close_mappings:
+          - eu-gdpr:A46-2-d
+      binding_corporate_rules:
+        title: Binding corporate rules
+        description: "Art. 46(2)(b) and Art. 47: binding corporate rules approved for a group of companies (BCRs)."
+        meaning: eu-gdpr:A46-2-b
+      code_of_conduct:
+        title: Code of conduct
+        description: "Art. 46(2)(e): an approved code of conduct with binding commitments of the importer."
+        meaning: eu-gdpr:A46-2-e
+      certification:
+        title: Certification
+        description: "Art. 46(2)(f): an approved certification mechanism with binding commitments of the importer."
+        meaning: eu-gdpr:A46-2-f
+      derogation:
+        title: Derogation
+        description: >-
+          Art. 49: a derogation for a specific situation, such as a transfer necessary for a
+          contract or for legal claims. Meant for occasional transfers, not routine ones.
+        broad_mappings:
+          - dpv:DataTransferLegalBasis
+      explicit_consent:
+        title: Explicit consent to the transfer
+        description: "Art. 49(1)(a): the data subject explicitly consented to the transfer after being told of its risks."
+        is_a: derogation
+        meaning: eu-gdpr:A49-1-a
+      none:
+        description: >-
+          The transfer has no Chapter V mechanism. A finding to mitigate, not an unknown: use
+          an unknown slot when nobody has said yet.

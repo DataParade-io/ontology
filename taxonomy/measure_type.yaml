@@ -1,0 +1,34 @@
+# Written by hand (DATAP-1064). Values are the four top-level W3C DPV measure types. The controls
+# themselves are not listed here: they belong to the shared control vocabulary (DATAP-1065).
+id: https://w3id.org/dataparade/ontology/taxonomy/measure-type
+name: dataparade_measure_type
+title: MeasureType vocabulary
+description: >-
+  The kind of measure a DPIA mitigation is (GDPR Art. 32 and Art. 35(7)(d)): technical,
+  organisational, legal or physical. Each value names the top-level W3C DPV measure concept as
+  meaning. Which control a mitigation is goes in control_id.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  MeasureType:
+    description: Kind of measure that mitigates a privacy risk.
+    permissible_values:
+      technical:
+        description: A measure in the system itself, such as encryption, pseudonymisation or access control.
+        meaning: dpv:TechnicalMeasure
+      organisational:
+        description: A measure in how the organisation works, such as a policy, training or a review process.
+        meaning: dpv:OrganisationalMeasure
+      legal:
+        description: A legal measure, such as a processing agreement, standard contractual clauses or a consent record.
+        meaning: dpv:LegalMeasure
+      physical:
+        description: A physical measure, such as locked rooms or secure disposal of hardware.
+        meaning: dpv:PhysicalMeasure
