@@ -1,0 +1,239 @@
+id: https://w3id.org/dataparade/ontology/well_architected
+name: dataparade_well_architected
+title: DataParade ontology — Well-Architected goal
+description: >-
+  Terms for the Well-Architected interview goal, the default goal (DATAP-1063). Cloud-neutral:
+  the six pillars (WellArchitectedPillar), best practices tied to a pillar
+  (WellArchitectedPractice), the design questions the interview asks per pillar
+  (PillarSlotTemplate, a SlotTemplate whose answers land as Facts), and the record of whether
+  a workload follows a practice (PillarAssessment). AWS, Azure and Google Cloud framework
+  names and best-practice ids appear only as mappings and references. The starter slot
+  templates are in catalog/well_architected_slot_templates.yaml.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+  - provenance
+  - threat
+  - interview_goal
+  - ../taxonomy/well_architected_pillar
+  - ../taxonomy/pillar_assessment_status
+
+enums:
+  CloudFramework:
+    description: A cloud provider's Well-Architected framework, cited as a reference only.
+    permissible_values:
+      aws:
+        title: AWS Well-Architected Framework
+        description: Best-practice ids such as REL13-BP01.
+      azure:
+        title: Azure Well-Architected Framework
+        description: Checklist recommendation codes such as RE:04.
+      google_cloud:
+        title: Google Cloud Well-Architected Framework
+        description: Principle or recommendation names; the framework has no stable ids.
+
+classes:
+  PillarScoped:
+    mixin: true
+    description: Belongs to one Well-Architected pillar.
+    slots:
+      - pillar
+    slot_usage:
+      pillar:
+        required: true
+
+  WellArchitectedPractice:
+    mixins:
+      - PillarScoped
+    description: >-
+      A cloud-neutral best practice that belongs to one pillar, for example "define recovery
+      objectives for downtime and data loss". framework_refs maps it to the matching best
+      practices of the cloud frameworks. Interview slots cite the practices their answers
+      are evidence for, and a PillarAssessment says whether the workload follows one.
+    slots:
+      - id
+      - label
+      - description
+      - framework_refs
+    slot_usage:
+      label:
+        required: true
+
+  FrameworkReference:
+    description: >-
+      One best practice or recommendation of a cloud framework that a cloud-neutral practice
+      maps to, for example aws REL13-BP01 or azure RE:04. A reference, not a definition: the
+      cloud's own wording and numbering can change.
+    slots:
+      - framework
+      - reference
+
+  PillarSlotTemplate:
+    is_a: SlotTemplate
+    mixins:
+      - PillarScoped
+    description: >-
+      A design question of the Well-Architected goal: a slot template that belongs to one
+      pillar and cites the practices its answer is evidence for. Slot names start with wa_
+      and a pillar code (ops, sec, rel, perf, cost, sus), for example
+      wa_rel_recovery_time_objective. An answer lands as a Fact with that asserted_slot.
+    slots:
+      - practices
+    slot_usage:
+      slot_name:
+        pattern: "^wa_(ops|sec|rel|perf|cost|sus)_[a-z0-9_]+$"
+
+  PillarAssessment:
+    is_a: ProvenanceEntity
+    mixins:
+      - PillarScoped
+      - Evidenced
+    aliases:
+      - PillarFinding
+    description: >-
+      Whether a workload follows one Well-Architected practice, for one pillar: the record an
+      auditor, regulator or engineer reads. The same pattern as a LINDDUN threat record: the
+      status starts unknown, and while it is unknown the record carries the
+      interview_question that settles it; evidence (asserted_by, the Facts that landed, such
+      as interview answers to the pillar's slots) sets met, gap or not_applicable. No
+      evidence never sets gap. Not an OCSF Finding (security event) and not a Fact: it
+      cites Facts.
+    slots:
+      - assessment_status
+      - practice
+      - slot_template
+      - asserts
+      - interview_question
+      - source
+      - reviewer
+      - reviewed_at
+      - raw_evidence_ref
+      - was_generated_by
+      - description
+    slot_usage:
+      assessment_status:
+        required: true
+      asserts:
+        required: false
+        description: >-
+          The graph element the assessment is about. Absent when it is about the whole
+          system, as most are.
+      source:
+        range: FactSource
+        required: true
+        description: >-
+          The kind of activity that set the status (FactSource), as on a Fact. An agent
+          proposal needs a person's review before its status leaves unknown.
+      interview_question:
+        description: >-
+          The question that settles an unknown assessment, usually the interview_question
+          of slot_template. Present only while the status is unknown.
+      asserted_by:
+        description: >-
+          The Facts that set the status: landed interview answers to the pillar's slots,
+          scan or cloud Facts. Required for every status except unknown.
+      description:
+        description: A short rationale for the status, for the person reading the assessment.
+    rules:
+      - description: Only an unknown assessment carries an interview question.
+        preconditions:
+          slot_conditions:
+            interview_question:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            assessment_status:
+              equals_string: unknown
+      - description: A known status (met, gap, not_applicable) cites the Facts that set it.
+        preconditions:
+          slot_conditions:
+            assessment_status:
+              equals_string_in:
+                - met
+                - gap
+                - not_applicable
+        postconditions:
+          slot_conditions:
+            asserted_by:
+              required: true
+      - description: An agent-proposed assessment leaves unknown only through a person's review.
+        preconditions:
+          slot_conditions:
+            source:
+              equals_string: agent
+            assessment_status:
+              equals_string_in:
+                - met
+                - gap
+                - not_applicable
+        postconditions:
+          slot_conditions:
+            reviewer:
+              required: true
+            reviewed_at:
+              required: true
+
+  WellArchitectedSlotTemplates:
+    description: >-
+      The practices and slot templates of the Well-Architected goal, as one document that
+      goal skills load (catalog/well_architected_slot_templates.yaml).
+    slots:
+      - goal
+      - practices
+      - slot_templates
+    slot_usage:
+      goal:
+        required: true
+      practices:
+        inlined: true
+        inlined_as_list: true
+        description: Every practice the slot templates cite.
+
+slots:
+  pillar:
+    range: WellArchitectedPillar
+    description: The Well-Architected pillar this belongs to.
+  framework_refs:
+    range: FrameworkReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: The cloud framework best practices this practice maps to.
+  framework:
+    range: CloudFramework
+    required: true
+    description: The cloud framework the reference belongs to.
+  reference:
+    required: true
+    description: >-
+      The framework's id for the best practice or recommendation (REL13-BP01, RE:04), or its
+      name when the framework has no id.
+  practices:
+    range: WellArchitectedPractice
+    multivalued: true
+    description: The practices an answer to this slot is evidence for.
+  practice:
+    range: WellArchitectedPractice
+    description: The practice this assessment is about.
+  slot_template:
+    range: PillarSlotTemplate
+    description: The slot whose answer settles this assessment.
+  assessment_status:
+    range: PillarAssessmentStatus
+    description: >-
+      Whether the workload follows the practice: unknown until evidence sets met, gap or
+      not_applicable.
+  goal:
+    description: The interview goal id, for example well_architected.
+  slot_templates:
+    range: PillarSlotTemplate
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: The goal's slot templates.
