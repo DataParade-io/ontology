@@ -7,7 +7,9 @@ rates: dp:example/threat/LinddunThreat-rule-open
 threat_agent_skill_level: {factor_score: 6, factor_source: review}
 threat_agent_motive:
   interview_question: Would anyone gain from linking these records to a person?
-  question_priority: 0
+  # If ease of exploit and awareness turn out low, motive decides whether the likelihood
+  # is medium or high, so answering it can move the severity one step.
+  question_priority: 1
 threat_agent_opportunity: {factor_score: 9, factor_source: derived}
 threat_agent_size: {factor_score: 9, factor_source: derived}
 ease_of_discovery: {factor_score: 7, factor_source: scan}

@@ -8,7 +8,8 @@ description: >-
   source that set it, and derives the likelihood, the impact and the overall severity.
   A factor nobody has scored yet is unknown, and can carry the interview question that
   would settle it and a question priority: how far answering it could move the severity.
-  A person's hand-ranking of threats (DATAP-1061) is not modelled yet; see RiskRating.
+  A person's hand-ranking of those questions (DATAP-1061) is not modelled yet; see
+  RiskFactorRating.
 license: MIT
 see_also:
   - https://owasp.org/www-community/OWASP_Risk_Rating_Methodology
@@ -33,9 +34,9 @@ classes:
       is unknown. The derived values (likelihood, impact, severity and their bounds)
       are written by the producer that computed them from the factors; the schema
       checks only that severity follows the OWASP matrix. A new rating of the same
-      threat is a new RiskRating; the threat record is not changed. Extension point:
-      a person's hand-ranking of a threat (DATAP-1061, pending) will be a separate slot
-      with its own vocabulary, next to the computed severity, which it does not replace.
+      threat is a new RiskRating; the threat record is not changed. Threats are not
+      hand-ranked; the hand-ranking of DATAP-1061 orders questions (see
+      RiskFactorRating).
     slots:
       - rates
       - threat_agent_skill_level
@@ -153,15 +154,28 @@ classes:
       The score of one OWASP factor on one RiskRating, and where it came from. Which
       factor it is is the slot that holds it. Without a factor_score the factor is
       unknown; an unknown factor can carry the interview_question that would settle it
-      and its question_priority.
+      and its question_priority. A score a model proposed (factor_source agent) counts
+      only after a person reviews it, as an agent Fact lands only after review.
+      Extension point: DATAP-1061's hand-ranking orders these questions (the unknown
+      factors an interview could ask), as the answer key of the interview ranking eval.
+      Its levels are not in this schema; they will be a separate slot here, with its
+      own vocabulary, next to the computed question_priority, which it does not replace.
     slots:
       - factor_score
       - factor_source
       - produced_by_rules
       - answered_by
+      - reviewer
+      - reviewed_at
       - interview_question
       - question_priority
     slot_usage:
+      reviewer:
+        description: >-
+          The person who accepted an agent-proposed score. Must be a person, not an
+          agent. Required, with reviewed_at, when factor_source is agent.
+      reviewed_at:
+        description: When reviewer accepted the score (paired with reviewer).
       produced_by_rules:
         description: >-
           The scanner or derivation rules that set the score, when factor_source is
@@ -180,6 +194,21 @@ classes:
         postconditions:
           slot_conditions:
             factor_source:
+              required: true
+      - description: >-
+          An agent-proposed score counts only after a person reviews it, as for an
+          agent Fact. ai is the deprecated alias of agent.
+        preconditions:
+          slot_conditions:
+            factor_source:
+              equals_string_in:
+                - agent
+                - ai
+        postconditions:
+          slot_conditions:
+            reviewer:
+              required: true
+            reviewed_at:
               required: true
       - description: A factor scored from an interview cites the answer.
         preconditions:
@@ -346,8 +375,8 @@ slots:
     description: >-
       Where the score came from: scan or derived when a rule set it from code or
       diagram properties, interview when a person's answer set it (with answered_by),
-      review when a person set it directly, agent when a model proposed it. Required
-      when factor_score is set.
+      review when a person set it directly, agent when a model proposed it (then
+      reviewer and reviewed_at are required). Required when factor_score is set.
   answered_by:
     range: Answer
     description: The interview answer that set the score. Required when factor_source is interview.
@@ -357,11 +386,15 @@ slots:
     maximum_value: 4
     description: >-
       How far answering this unknown factor could move the overall severity, in steps
-      of OwaspSeverity (note, low, medium, high, critical): the number of steps between
-      the severity with this factor scored 0 and with it scored 9, every other unknown
-      factor held at the midpoint 4.5 and the rating's impact_basis kept. 0 means no
-      answer can change the severity. Computed by the producer; higher is more worth
-      asking. Only on unknown factors. Not a hand-ranking (DATAP-1061).
+      of OwaspSeverity (note, low, medium, high, critical): the largest number of steps
+      between the severity with this factor scored 0 and with it scored 9, taken over
+      every possible score (0 to 9) of the other unknown factors, with the rating's
+      impact_basis kept. 0 means no answer to this question can change the severity,
+      whatever the other answers are. Computed by the producer; higher is more worth
+      asking. Only on unknown factors. Not a hand-ranking (DATAP-1061). With OWASP's
+      plain means one factor moves its group's mean by at most 9/4, which crosses at
+      most one level boundary, so the value is 0 or 1; the range allows up to 4 so that
+      weighted factors would still fit.
 
   likelihood_score:
     range: float

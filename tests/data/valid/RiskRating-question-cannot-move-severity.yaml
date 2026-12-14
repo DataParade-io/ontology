@@ -1,0 +1,26 @@
+# Synthetic.
+id: dp:example/risk/RiskRating-question-cannot-move-severity
+# Motive is unknown, but the seven known likelihood factors keep the likelihood high
+# whatever the answer, so severity is determined and the question has priority 0.
+rates: dp:example/threat/Threat-stride-open
+threat_agent_skill_level: {factor_score: 7, factor_source: review}
+threat_agent_motive:
+  interview_question: Would anyone gain from replaying requests on this flow?
+  question_priority: 0
+threat_agent_opportunity: {factor_score: 6, factor_source: derived}
+threat_agent_size: {factor_score: 9, factor_source: derived}
+ease_of_discovery: {factor_score: 9, factor_source: scan}
+ease_of_exploit: {factor_score: 7, factor_source: scan}
+vulnerability_awareness: {factor_score: 5, factor_source: review}
+intrusion_detection: {factor_score: 9, factor_source: scan}
+loss_of_confidentiality: {factor_score: 6, factor_source: derived}
+loss_of_integrity: {factor_score: 3, factor_source: review}
+loss_of_availability: {factor_score: 1, factor_source: review}
+loss_of_accountability: {factor_score: 7, factor_source: scan}
+likelihood_level: high
+impact_score: 4.25
+impact_level: medium
+impact_basis: technical
+severity: high
+severity_floor: high
+severity_ceiling: high

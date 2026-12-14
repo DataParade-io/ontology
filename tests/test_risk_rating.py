@@ -4,6 +4,7 @@ The reference computation below follows the descriptions in schema/risk_rating.y
 the derived values in the synthetic examples are checked against the OWASP method.
 """
 
+import itertools
 import shutil
 import subprocess
 import unittest
@@ -56,7 +57,11 @@ INVALID_REASONS = {
     "RiskFactorRating-interview-without-answer.yaml": "'answered_by' is a required property",
     "RiskFactorRating-priority-on-known-factor.yaml": "should not be valid under {'required': ['factor_score']}",
     "RiskFactorRating-priority-above-four.yaml": "5 is greater than the maximum of 4",
+    "RiskFactorRating-agent-unreviewed.yaml": "'reviewer' is a required property",
+    "RiskFactorRating-agent-no-reviewed-at.yaml": "'reviewed_at' is a required property",
+    "RiskFactorRating-ai-alias-unreviewed.yaml": "'reviewer' is a required property",
 }
+CORE = yaml.safe_load((ROOT / "schema" / "core.yaml").read_text())
 
 
 def level(score):
@@ -87,9 +92,24 @@ def severity(record, fill, override=None):
 
 
 def question_priority(record, factor):
-    low = severity(record, 4.5, {factor: 0})
-    high = severity(record, 4.5, {factor: 9})
-    return SEVERITIES.index(high) - SEVERITIES.index(low)
+    """Largest severity change from scoring factor 0 vs 9, over every score of the other unknowns.
+
+    The severity index is the likelihood index plus the impact index, and a factor moves
+    only its own group's level, so only the other unknowns of that group can change the
+    difference; the search covers every combination of their scores.
+    """
+    group = LIKELIHOOD if factor in LIKELIHOOD else BUSINESS if basis(record) == "business" else TECHNICAL
+    if factor not in group:
+        return 0
+    known = scores(record)
+    others = [f for f in group if f not in known and f != factor]
+    best = 0
+    for values in itertools.product(range(10), repeat=len(others)):
+        fill = dict(zip(others, values))
+        low = severity(record, 0, fill | {factor: 0})
+        high = severity(record, 0, fill | {factor: 9})
+        best = max(best, SEVERITIES.index(high) - SEVERITIES.index(low))
+    return best
 
 
 class OwaspVocabularyTest(unittest.TestCase):
@@ -139,10 +159,36 @@ class RiskRatingSchemaTest(unittest.TestCase):
         for name in ranges:
             self.assertIn("ThreatRecord", THREAT["classes"][name]["mixins"])
 
+    def test_agent_score_needs_review_like_an_agent_fact(self):
+        def review_rule(rules, source_condition):
+            return [
+                r
+                for r in rules
+                if source_condition(r["preconditions"]["slot_conditions"])
+            ]
+
+        fact = review_rule(
+            CORE["classes"]["Fact"]["rules"], lambda c: c.get("source", {}).get("equals_string") == "agent"
+        )
+        factor = review_rule(
+            RISK["classes"]["RiskFactorRating"]["rules"],
+            lambda c: "agent" in c.get("factor_source", {}).get("equals_string_in", []),
+        )
+        self.assertEqual(len(fact), 1)
+        self.assertEqual(len(factor), 1)
+        self.assertEqual(
+            set(factor[0]["preconditions"]["slot_conditions"]["factor_source"]["equals_string_in"]), {"agent", "ai"}
+        )
+        self.assertEqual(factor[0]["postconditions"], fact[0]["postconditions"])
+        self.assertTrue({"reviewer", "reviewed_at"} <= set(RISK["classes"]["RiskFactorRating"]["slots"]))
+        self.assertNotIn("reviewer", RISK["slots"])
+        self.assertNotIn("reviewed_at", RISK["slots"])
+
     def test_no_hand_ranking_levels(self):
         names = set(RISK["slots"]) | set(RISK["classes"]) | set(VOCAB["enums"])
         self.assertFalse({n for n in names if "rank" in n.lower()})
-        self.assertIn("DATAP-1061", RISK["classes"]["RiskRating"]["description"])
+        self.assertIn("DATAP-1061", RISK["classes"]["RiskFactorRating"]["description"])
+        self.assertIn("question_priority", RISK["classes"]["RiskFactorRating"]["slots"])
 
 
 class RiskRatingExamplesTest(unittest.TestCase):
@@ -188,7 +234,30 @@ class RiskRatingExamplesTest(unittest.TestCase):
                     asked += 1
                     with self.subTest(example=name, factor=factor):
                         self.assertEqual(rating["question_priority"], question_priority(record, factor))
+                        # Plain OWASP means: one factor crosses at most one level boundary.
+                        self.assertLessEqual(rating["question_priority"], 1)
         self.assertGreater(asked, 0)
+
+    def test_priorities_include_zero_and_one(self):
+        seen = {
+            record[f]["question_priority"]
+            for _, record in self.examples()
+            for f in FACTORS
+            if "question_priority" in record.get(f, {})
+        }
+        self.assertEqual(seen, {0, 1})
+
+    def test_examples_include_a_reviewed_agent_score(self):
+        found = [
+            record[f]
+            for _, record in self.examples()
+            for f in FACTORS
+            if record.get(f, {}).get("factor_source") == "agent"
+        ]
+        self.assertTrue(found)
+        for rating in found:
+            self.assertIn("reviewer", rating)
+            self.assertIn("reviewed_at", rating)
 
     def test_examples_cover_both_sources(self):
         sources = set()

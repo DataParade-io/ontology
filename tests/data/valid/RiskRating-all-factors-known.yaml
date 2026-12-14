@@ -16,7 +16,12 @@ threat_agent_opportunity:
 threat_agent_size: {factor_score: 9, factor_source: derived}
 ease_of_discovery: {factor_score: 7, factor_source: scan}
 ease_of_exploit: {factor_score: 5, factor_source: scan}
-vulnerability_awareness: {factor_score: 6, factor_source: review}
+vulnerability_awareness:
+  # A model proposed this score; a person accepted it.
+  factor_score: 6
+  factor_source: agent
+  reviewer: Example Reviewer
+  reviewed_at: "2026-12-14T09:30:00Z"
 intrusion_detection:
   factor_score: 8
   factor_source: scan
