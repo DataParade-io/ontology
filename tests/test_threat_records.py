@@ -113,7 +113,9 @@ class ThreatRecordPatternTest(unittest.TestCase):
         self.assertEqual(linddun["multivalued"], stride["multivalued"])
 
     def test_stride_threat_is_always_scan(self):
-        self.assertEqual(THREAT["classes"]["Threat"]["slot_usage"]["source"]["equals_string"], "scan")
+        rules = THREAT["classes"]["Threat"]["rules"]
+        self.assertEqual([r["postconditions"]["slot_conditions"]["source"]["equals_string"] for r in rules], ["scan"])
+        self.assertNotIn("equals_string", THREAT["classes"]["Threat"]["slot_usage"]["source"])
         self.assertIn("scan", CORE["enums"]["FactSource"]["permissible_values"])
 
     def test_every_linddun_category_has_a_valid_example(self):
@@ -121,6 +123,18 @@ class ThreatRecordPatternTest(unittest.TestCase):
         for path in (DATA / "valid").glob("LinddunThreat-*.yaml"):
             seen.add(str(yaml.safe_load(path.read_text())["linddun_category"]))
         self.assertEqual(seen, set(LINDDUN_CATEGORIES))
+
+
+@unittest.skipUnless(shutil.which("gen-shacl") and shutil.which("gen-owl"), "linkml generators not installed")
+class RdfGenerationTest(unittest.TestCase):
+    def test_owl_and_shacl_generate(self):
+        for generator in ("gen-owl", "gen-shacl"):
+            with self.subTest(generator=generator):
+                result = subprocess.run(
+                    [generator, "schema/ontology.yaml"], capture_output=True, text=True, cwd=ROOT
+                )
+                self.assertEqual(result.returncode, 0, result.stderr[-500:])
+                self.assertIn("LinddunThreat", result.stdout)
 
 
 @unittest.skipUnless(LINKML, "linkml CLI not installed (pip install -r requirements.txt)")

@@ -79,7 +79,6 @@ classes:
       - status_rule
     slot_usage:
       source:
-        equals_string: scan
         description: >-
           Always scan: the scanner writes every STRIDE Threat. Optional, because
           threat-model.json does not carry it.
@@ -95,6 +94,18 @@ classes:
           table row that made the category apply to the element (for example
           stride/v3/process). When the status is mitigated or open, the second is
           the status rule that set it (for example stride/v3/process/S).
+    rules:
+      # A rule, not slot_usage equals_string: gen-shacl rejects equals_string on an
+      # enum-ranged slot.
+      - description: The scanner writes every STRIDE Threat, so a source, when set, is scan.
+        preconditions:
+          slot_conditions:
+            source:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            source:
+              equals_string: scan
 
   LinddunThreat:
     is_a: ProvenanceEntity
