@@ -50,7 +50,7 @@ def record(source, **payload):
 
 REVIEW = {"reviewer": "person:example-reviewer", "reviewed_at": "2026-01-02T00:00:00Z"}
 INTERVIEW = {**REVIEW, "raw_evidence_ref": "evidence/example-transcript.md", "brief_sha": SHA, "skill_sha": SHA}
-VALID_PAYLOAD = {"scan": {}, "cloud": {}, "agent": REVIEW, "ai": {}, "interview": INTERVIEW, "review": REVIEW}
+VALID_PAYLOAD = {"scan": {}, "cloud": {}, "derived": {}, "agent": REVIEW, "ai": {}, "interview": INTERVIEW, "review": REVIEW}
 
 
 def errors(instance):

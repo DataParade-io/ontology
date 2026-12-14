@@ -40,7 +40,7 @@
       "attributes": {
         "record_kind": { "type": "string_t", "enum": ["discovery"] },
         "ontology_version": { "type": "string_t" },
-        "source": { "type": "string_t", "enum": ["scan", "cloud", "agent", "ai", "interview", "review"], "description": "LinkML FactSource; ai is a deprecated alias of agent." },
+        "source": { "type": "string_t", "enum": ["scan", "cloud", "derived", "agent", "ai", "interview", "review"], "description": "LinkML FactSource; ai is a deprecated alias of agent." },
         "asserted_at": { "type": "timestamp_t" },
         "asserts": { "type": "string_t" },
         "asserted_slot": { "type": "string_t" },

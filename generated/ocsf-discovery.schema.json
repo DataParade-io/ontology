@@ -85,7 +85,7 @@
         "ontology_version": { "const": "0.9.0" },
         "source": {
           "description": "LinkML FactSource. ai is a deprecated alias of agent (pending confirmation, DATAP-1037): accepted, and read as agent; agent records need reviewer and reviewed_at, legacy ai records do not.",
-          "enum": ["scan", "cloud", "agent", "ai", "interview", "review"]
+          "enum": ["scan", "cloud", "derived", "agent", "ai", "interview", "review"]
         },
         "asserted_at": { "type": "string", "format": "date-time" },
         "asserts": { "type": "string", "minLength": 1 },

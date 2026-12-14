@@ -4,7 +4,7 @@ Public **LinkML** schema, **taxonomy**, and **catalog** for DataParade architect
 
 Instance knowledge, ingest, diagram generation, and customer-specific aliases stay in closed intelligence (Papyrus); this repo is the public contract.
 
-**Fact** (sourced assertion of a graph fact — `scan` | `cloud` | `agent` | `interview` | `review`, with `ai` a deprecated alias of `agent`; called **Discovery** before 0.9.0) and **Finding** (security-event / OCSF-ish) are different types — not synonyms.
+**Fact** (sourced assertion of a graph fact — `scan` | `cloud` | `derived` | `agent` | `interview` | `review`, with `ai` a deprecated alias of `agent`; called **Discovery** before 0.9.0) and **Finding** (security-event / OCSF-ish) are different types — not synonyms.
 
 Prefer the full word **vocabulary** in prose. The folder for controlled term sets is **`taxonomy/`**.
 
