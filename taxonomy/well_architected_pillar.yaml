@@ -1,0 +1,110 @@
+# Written by hand (DATAP-1063). Pillar names and page URLs checked against the AWS, Azure and
+# Google Cloud framework docs on 2026-12-14.
+id: https://w3id.org/dataparade/ontology/taxonomy/well-architected-pillar
+name: dataparade_well_architected_pillar
+title: WellArchitectedPillar vocabulary
+description: >-
+  The six cloud-neutral Well-Architected pillars that the Well-Architected interview goal
+  (the default goal) asks about: operational excellence, security, reliability, performance
+  efficiency, cost optimization and sustainability. The terms are DataParade's and belong to
+  no cloud. Each value maps to the matching pillar of the AWS Well-Architected Framework, the
+  Azure Well-Architected Framework and the Google Cloud Well-Architected Framework as
+  close_mappings (the pillars cover nearly, not exactly, the same ground), and names the
+  pillar in each framework in annotations. Azure has five pillars and keeps sustainability as
+  separate workload guidance, so sustainability maps to that guidance with related_mappings.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  awswa: https://docs.aws.amazon.com/wellarchitected/latest/framework/
+  azwaf: https://learn.microsoft.com/en-us/azure/well-architected/
+  gcwaf: https://cloud.google.com/architecture/framework/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  WellArchitectedPillar:
+    description: >-
+      A Well-Architected pillar: a non-functional area of a workload that design questions,
+      best practices, interview slots and pillar assessments belong to.
+    permissible_values:
+      operational_excellence:
+        title: Operational excellence
+        description: >-
+          Run and change the workload safely: observability, deployment and rollback,
+          runbooks, incident handling and learning from events.
+        close_mappings:
+          - awswa:operational-excellence.html
+          - azwaf:operational-excellence/
+          - gcwaf:operational-excellence
+        annotations:
+          aws_name: Operational excellence
+          azure_name: Operational Excellence
+          google_cloud_name: Operational excellence
+      security:
+        title: Security
+        description: >-
+          Protect data, systems and identities: access control, encryption, detection
+          and security incident response.
+        close_mappings:
+          - awswa:security.html
+          - azwaf:security/
+          - gcwaf:security
+        annotations:
+          aws_name: Security
+          azure_name: Security
+          google_cloud_name: Security, privacy, and compliance
+      reliability:
+        title: Reliability
+        description: >-
+          Keep the workload available and recover it when it fails: recovery targets,
+          backups and restore, redundancy and disaster recovery.
+        close_mappings:
+          - awswa:reliability.html
+          - azwaf:reliability/
+          - gcwaf:reliability
+        annotations:
+          aws_name: Reliability
+          azure_name: Reliability
+          google_cloud_name: Reliability
+      performance_efficiency:
+        title: Performance efficiency
+        description: >-
+          Meet performance targets with the resources the workload uses: targets, capacity
+          planning, scaling and performance testing.
+        close_mappings:
+          - awswa:performance-efficiency.html
+          - azwaf:performance-efficiency/
+          - gcwaf:performance-optimization
+        annotations:
+          aws_name: Performance efficiency
+          azure_name: Performance Efficiency
+          google_cloud_name: Performance optimization
+      cost_optimization:
+        title: Cost optimization
+        description: >-
+          Know and control what the workload costs: cost ownership and allocation, budgets,
+          spend alerts and removing waste.
+        close_mappings:
+          - awswa:cost-optimization.html
+          - azwaf:cost-optimization/
+          - gcwaf:cost-optimization
+        annotations:
+          aws_name: Cost optimization
+          azure_name: Cost Optimization
+          google_cloud_name: Cost optimization
+      sustainability:
+        title: Sustainability
+        description: >-
+          Reduce the environmental impact of the workload: region choice, utilization, and
+          scaling down resources that are idle.
+        close_mappings:
+          - awswa:sustainability.html
+          - gcwaf:sustainability
+        related_mappings:
+          - azwaf:sustainability/
+        annotations:
+          aws_name: Sustainability
+          azure_name: Sustainability (workload guidance, not a pillar)
+          google_cloud_name: Sustainability
