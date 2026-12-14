@@ -82,7 +82,7 @@
       ],
       "properties": {
         "record_kind": { "const": "discovery" },
-        "ontology_version": { "const": "0.3.0" },
+        "ontology_version": { "const": "0.8.0" },
         "source": { "enum": ["scan", "cloud", "interview"] },
         "asserted_at": { "type": "string", "format": "date-time" },
         "asserts": { "type": "string", "minLength": 1 },

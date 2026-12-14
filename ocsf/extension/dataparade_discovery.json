@@ -6,7 +6,7 @@
   "description": "OCSF extension for DataParade Discovery records — sourced graph-fact assertions distinct from OCSF Finding security events.",
   "extends": "base",
   "ocsf_base_version": "1.7.0",
-  "linkml_ontology_version": "0.3.0",
+  "linkml_ontology_version": "0.8.0",
   "profiles": ["architecture_privacy"],
   "categories": [
     {

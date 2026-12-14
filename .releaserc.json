@@ -59,6 +59,9 @@
         "assets": [
           "CHANGELOG.md",
           "schema/ontology.yaml",
+          "generated/ocsf-discovery.schema.json",
+          "ocsf/pin.yaml",
+          "ocsf/extension/dataparade_discovery.json",
           "docs/reference"
         ],
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
