@@ -3,8 +3,9 @@ name: dataparade_threat
 title: DataParade ontology — threats
 description: >-
   STRIDE and LINDDUN threat records, which share one pattern (ThreatRecord): the
-  element the threat is about, a category, a status (unknown, mitigated or open), the
-  evidence that set the status, and the FactSource that produced the record. For each
+  element the threat is about, a category, a status (unknown, mitigated or open), a
+  triage status (proposed, confirmed, accepted risk, not applicable, false positive),
+  the evidence that set the status, and the FactSource that produced the record. For each
   diagram element the scanner writes one Threat per STRIDE category that applies to the
   element; the CLI writes these as the threats of threat-model.json. A LinddunThreat is
   one LINDDUN privacy category on an element or on the whole diagram (DATAP-575). There
@@ -23,23 +24,34 @@ imports:
   - ../taxonomy/linddun_category
   - ../taxonomy/dfd3_shape
   - ../taxonomy/threat_status
+  - ../taxonomy/threat_triage_status
 
 classes:
   ThreatRecord:
     mixin: true
     description: >-
       The pattern STRIDE and LINDDUN threat records share: applies_to, element_shape,
-      threat_status and source. Each record class adds its category slot and its
+      threat_status, triage_status, source, and reviewer and reviewed_at for the
+      person who triaged it. Each record class adds its category slot and its
       evidence. A threat record exists for every category that applies, so it does not
       mean a threat is present: status unknown means no evidence either way, and no
-      evidence never sets open. Statuses a person sets in triage (accepted, not
-      applicable) are not part of the pattern.
+      evidence never sets open. threat_status is what rules and evidence say;
+      triage_status is what a person decided. Severity, mitigation notes and the
+      other triage fields of the LINDDUN PRD wait for DATAP-916.
     slots:
       - applies_to
       - element_shape
       - threat_status
+      - triage_status
       - source
+      - reviewer
+      - reviewed_at
     slot_usage:
+      reviewer:
+        description: >-
+          The person who set the triage status. Must be a person, not an agent.
+      reviewed_at:
+        description: When reviewer set the triage status (paired with reviewer).
       source:
         range: FactSource
         required: false
@@ -59,8 +71,8 @@ classes:
       when code evidence set it, and no evidence never sets open. The name is the
       scanner's (ElementThreat) and the CLI's (threat-model.json); a Threat is the
       result of applying the STRIDE table and its status rules to one element.
-      A status that a person sets (accepted, not applicable) is not part of this
-      class; the scanner does not write it.
+      The scanner never writes triage_status; a person sets it later (an absent
+      triage status on a STRIDE Threat means nobody has triaged it).
     slots:
       - stride_category
       - control_evidence
@@ -94,7 +106,9 @@ classes:
       The same pattern as a STRIDE Threat, with linddun_category for the category
       and property_evidence for the diagram properties that set the status. Not a
       ScanFact: the LINDDUN rule engine reads diagram properties, and a coding agent
-      or a person can also propose a LINDDUN threat, so source says which.
+      or a person can also propose a LINDDUN threat, so source says which. A threat
+      a coding agent proposes (source agent) starts as triage proposed and needs a
+      person's review to leave it, as an agent Fact needs one to land.
     slots:
       - linddun_category
       - property_evidence
@@ -108,6 +122,11 @@ classes:
         required: true
       source:
         required: true
+      triage_status:
+        ifabsent: string(proposed)
+        description: >-
+          Triage status of this threat. Absent means proposed: every LINDDUN threat,
+          and every agent-proposed one in particular, starts there.
       applies_to:
         description: >-
           The component or data flow this threat is about. Absent when the threat is
@@ -116,18 +135,37 @@ classes:
         description: >-
           The LINDDUN catalog rules that produced this threat, for example
           L-flow-identifier-aggregation (threatKey in the PRD). Required when the
-          source is scan.
+          source is derived.
     rules:
       - description: A rule-made LINDDUN threat cites its rule and the properties that triggered it.
         preconditions:
           slot_conditions:
             source:
-              equals_string: scan
+              equals_string: derived
         postconditions:
           slot_conditions:
             produced_by_rules:
               required: true
             property_evidence:
+              required: true
+      - description: >-
+          An agent-proposed LINDDUN threat leaves triage proposed only through a
+          person's review.
+        preconditions:
+          slot_conditions:
+            source:
+              equals_string: agent
+            triage_status:
+              equals_string_in:
+                - confirmed
+                - accepted_risk
+                - not_applicable
+                - false_positive
+        postconditions:
+          slot_conditions:
+            reviewer:
+              required: true
+            reviewed_at:
               required: true
 
   PropertyEvidence:
@@ -173,6 +211,12 @@ slots:
   linddun_category:
     range: LinddunCategory
     description: The LINDDUN category of this threat.
+  triage_status:
+    range: ThreatTriageStatus
+    description: >-
+      Where the threat is in triage: proposed until a person confirms it, accepts the
+      risk, or marks it not applicable or a false positive. Shared by STRIDE and
+      LINDDUN threats; separate from threat_status, which rules and evidence set.
   threat_status:
     range: ThreatStatus
     description: >-
@@ -193,7 +237,7 @@ slots:
     inlined_as_list: true
     description: >-
       The diagram properties that set the status or made the threat apply. Required
-      for a LINDDUN threat whose source is scan.
+      for a LINDDUN threat whose source is derived.
   property_path:
     required: true
     description: >-

@@ -14,6 +14,10 @@ THREAT = yaml.safe_load((ROOT / "schema" / "threat.yaml").read_text())
 LINDDUN = yaml.safe_load((ROOT / "taxonomy" / "linddun_category.yaml").read_text())
 STRIDE = yaml.safe_load((ROOT / "taxonomy" / "stride_category.yaml").read_text())
 CORE = yaml.safe_load((ROOT / "schema" / "core.yaml").read_text())
+PRIVACY = yaml.safe_load((ROOT / "schema" / "privacy.yaml").read_text())
+PROVENANCE = yaml.safe_load((ROOT / "schema" / "provenance.yaml").read_text())
+STATUS = yaml.safe_load((ROOT / "taxonomy" / "threat_status.yaml").read_text())
+TRIAGE = yaml.safe_load((ROOT / "taxonomy" / "threat_triage_status.yaml").read_text())
 
 LINDDUN_CATEGORIES = {
     "L": "Linking",
@@ -32,6 +36,10 @@ INVALID_REASONS = {
     "LinddunThreat-rule-without-evidence.yaml": "'property_evidence' is a required property",
     "LinddunThreat-triage-status.yaml": "'confirmed' is not one of",
     "LinddunThreat-prd-source-value.yaml": "'manual' is not one of",
+    "LinddunThreat-agent-confirmed-unreviewed.yaml": "'reviewer' is a required property",
+    "LinddunThreat-agent-dismissed-no-date.yaml": "'reviewed_at' is a required property",
+    "LinddunThreat-triage-mitigated.yaml": "'mitigated' is not one of",
+    "System-linddun-categories-stride-code.yaml": "'T' is not one of",
 }
 
 
@@ -52,7 +60,10 @@ class ThreatRecordPatternTest(unittest.TestCase):
         classes = THREAT["classes"]
         pattern = classes["ThreatRecord"]
         self.assertTrue(pattern["mixin"])
-        self.assertEqual(set(pattern["slots"]), {"applies_to", "element_shape", "threat_status", "source"})
+        self.assertEqual(
+            set(pattern["slots"]),
+            {"applies_to", "element_shape", "threat_status", "triage_status", "source", "reviewer", "reviewed_at"},
+        )
         self.assertEqual(pattern["slot_usage"]["source"]["range"], "FactSource")
         for name in ("Threat", "LinddunThreat"):
             with self.subTest(record=name):
@@ -63,6 +74,43 @@ class ThreatRecordPatternTest(unittest.TestCase):
         self.assertEqual(THREAT["slots"]["threat_status"]["range"], "ThreatStatus")
         self.assertTrue(THREAT["classes"]["LinddunThreat"]["slot_usage"]["threat_status"]["required"])
         self.assertTrue(THREAT["classes"]["Threat"]["slot_usage"]["threat_status"]["required"])
+
+    def test_triage_status_is_a_second_shared_status(self):
+        self.assertEqual(THREAT["slots"]["triage_status"]["range"], "ThreatTriageStatus")
+        triage = TRIAGE["enums"]["ThreatTriageStatus"]["permissible_values"]
+        self.assertEqual(list(triage), ["proposed", "confirmed", "accepted_risk", "not_applicable", "false_positive"])
+        self.assertEqual(list(STATUS["enums"]["ThreatStatus"]["permissible_values"]), ["unknown", "mitigated", "open"])
+
+    def test_linddun_threat_defaults_to_proposed(self):
+        usage = THREAT["classes"]["LinddunThreat"]["slot_usage"]["triage_status"]
+        self.assertEqual(usage["ifabsent"], "string(proposed)")
+
+    def test_agent_linddun_threat_needs_review_to_leave_proposed(self):
+        rules = THREAT["classes"]["LinddunThreat"]["rules"]
+        agent = [r for r in rules if r["preconditions"]["slot_conditions"]["source"].get("equals_string") == "agent"]
+        self.assertEqual(len(agent), 1)
+        triage = TRIAGE["enums"]["ThreatTriageStatus"]["permissible_values"]
+        reviewed = agent[0]["preconditions"]["slot_conditions"]["triage_status"]["equals_string_in"]
+        self.assertEqual(set(reviewed), set(triage) - {"proposed"})
+        self.assertEqual(
+            {k for k, v in agent[0]["postconditions"]["slot_conditions"].items() if v.get("required")},
+            {"reviewer", "reviewed_at"},
+        )
+
+    def test_rule_made_linddun_threat_is_derived(self):
+        values = CORE["enums"]["FactSource"]["permissible_values"]
+        self.assertIn("derived", values)
+        self.assertIn("DerivationRun", PROVENANCE["classes"])
+        self.assertIn("fact_source", PROVENANCE["classes"]["DerivationRun"]["slots"])
+        rules = THREAT["classes"]["LinddunThreat"]["rules"]
+        derived = [r for r in rules if r["preconditions"]["slot_conditions"]["source"].get("equals_string") == "derived"]
+        self.assertEqual(len(derived), 1)
+
+    def test_linddun_categories_mirror_stride_categories(self):
+        self.assertIn("linddun_categories", PRIVACY["classes"]["NamedThing"]["slots"])
+        stride, linddun = PRIVACY["slots"]["stride_categories"], PRIVACY["slots"]["linddun_categories"]
+        self.assertEqual(linddun["range"], "LinddunCategory")
+        self.assertEqual(linddun["multivalued"], stride["multivalued"])
 
     def test_stride_threat_is_always_scan(self):
         self.assertEqual(THREAT["classes"]["Threat"]["slot_usage"]["source"]["equals_string"], "scan")

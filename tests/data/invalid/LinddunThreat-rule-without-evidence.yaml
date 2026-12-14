@@ -4,6 +4,6 @@ id: dp:example/threat/LinddunThreat-rule-without-evidence
 applies_to: dp:example/flow/flow_0002
 linddun_category: Dd
 threat_status: open
-source: scan
+source: derived
 produced_by_rules:
   - Dd-flow-special-category-unencrypted

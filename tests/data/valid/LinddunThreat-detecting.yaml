@@ -4,5 +4,6 @@ applies_to: dp:example/component/api
 element_shape: process
 linddun_category: D
 threat_status: unknown
+triage_status: proposed
 source: agent
 was_generated_by: dp:agent-session/example-0002

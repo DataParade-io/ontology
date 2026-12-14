@@ -4,7 +4,7 @@ applies_to: dp:example/flow/flow_0004
 element_shape: data_flow
 linddun_category: Nr
 threat_status: open
-source: scan
+source: derived
 produced_by_rules:
   - Nr-flow-sensitive-audit-indefinite
 property_evidence:
