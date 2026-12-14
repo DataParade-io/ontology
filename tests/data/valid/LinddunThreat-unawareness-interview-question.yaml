@@ -1,0 +1,16 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-unawareness-interview-question
+# Rules cannot evidence unawareness from code, so the status stays unknown and an
+# interview question settles it.
+applies_to: dp:example/third_party/mailer
+element_shape: external_entity
+linddun_category: U
+threat_status: unknown
+triage_status: proposed
+source: derived
+produced_by_rules:
+  - U-third-party-personal-data
+property_evidence:
+  - property_path: dataFlow[flow_0005].dataCategories
+    property_value: pd:EmailAddress
+interview_question: Are people told that their email address reaches Mailer?

@@ -1,0 +1,13 @@
+# Synthetic. Invalid: rules can evidence linking from code, so it has no interview question.
+id: dp:example/threat/LinddunThreat-interview-question-linking
+applies_to: dp:example/flow/flow_0005
+element_shape: data_flow
+linddun_category: L
+threat_status: unknown
+source: derived
+produced_by_rules:
+  - L-flow-identifier-aggregation
+property_evidence:
+  - property_path: dataFlow[flow_0005].dataCategories
+    property_value: pd:EmailAddress
+interview_question: Can these records be linked to one person?

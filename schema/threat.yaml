@@ -119,13 +119,16 @@ classes:
       ScanFact: the LINDDUN rule engine reads diagram properties, and a coding agent
       or a person can also propose a LINDDUN threat, so source says which. A threat
       a coding agent proposes (source agent) starts as triage proposed and needs a
-      person's review to leave it, as an agent Fact needs one to land.
+      person's review to leave it, as an agent Fact needs one to land. A threat that
+      rules cannot evidence from code (U, Nr, Nc) has threat_status unknown and carries
+      the interview_question that settles it.
     slots:
       - linddun_category
       - property_evidence
       - control_evidence
       - was_generated_by
       - produced_by_rules
+      - interview_question
     slot_usage:
       linddun_category:
         required: true
@@ -178,6 +181,22 @@ classes:
               required: true
             reviewed_at:
               required: true
+      - description: >-
+          Only a threat that rules cannot evidence from code (U, Nr or Nc) carries an
+          interview question, and its status is unknown.
+        preconditions:
+          slot_conditions:
+            interview_question:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            threat_status:
+              equals_string: unknown
+            linddun_category:
+              equals_string_in:
+                - U
+                - Nr
+                - Nc
 
   PropertyEvidence:
     description: >-
@@ -249,6 +268,13 @@ slots:
     description: >-
       The diagram properties that set the status or made the threat apply. Required
       for a LINDDUN threat whose source is derived.
+  interview_question:
+    description: >-
+      The question an interview asks to settle a LINDDUN threat that rules cannot
+      evidence from code: unawareness and unintervenability (U), non-repudiation (Nr)
+      or non-compliance (Nc). For example, whether people are told that their data
+      reaches a vendor. Present only on such threats, whose threat_status is unknown.
+      The scanner writes it as interviewQuestion.
   property_path:
     required: true
     description: >-

@@ -40,7 +40,10 @@ INVALID_REASONS = {
     "LinddunThreat-agent-dismissed-no-date.yaml": "'reviewed_at' is a required property",
     "LinddunThreat-triage-mitigated.yaml": "'mitigated' is not one of",
     "System-linddun-categories-stride-code.yaml": "'T' is not one of",
+    "LinddunThreat-interview-question-open.yaml": "'unknown' was expected in /threat_status",
+    "LinddunThreat-interview-question-linking.yaml": "'L' is not one of ['U', 'Nr', 'Nc']",
 }
+INTERVIEW_CATEGORIES = {"U", "Nr", "Nc"}
 
 
 class ThreatRecordPatternTest(unittest.TestCase):
@@ -87,7 +90,7 @@ class ThreatRecordPatternTest(unittest.TestCase):
 
     def test_agent_linddun_threat_needs_review_to_leave_proposed(self):
         rules = THREAT["classes"]["LinddunThreat"]["rules"]
-        agent = [r for r in rules if r["preconditions"]["slot_conditions"]["source"].get("equals_string") == "agent"]
+        agent = [r for r in rules if r["preconditions"]["slot_conditions"].get("source", {}).get("equals_string") == "agent"]
         self.assertEqual(len(agent), 1)
         triage = TRIAGE["enums"]["ThreatTriageStatus"]["permissible_values"]
         reviewed = agent[0]["preconditions"]["slot_conditions"]["triage_status"]["equals_string_in"]
@@ -103,7 +106,7 @@ class ThreatRecordPatternTest(unittest.TestCase):
         self.assertIn("DerivationRun", PROVENANCE["classes"])
         self.assertIn("fact_source", PROVENANCE["classes"]["DerivationRun"]["slots"])
         rules = THREAT["classes"]["LinddunThreat"]["rules"]
-        derived = [r for r in rules if r["preconditions"]["slot_conditions"]["source"].get("equals_string") == "derived"]
+        derived = [r for r in rules if r["preconditions"]["slot_conditions"].get("source", {}).get("equals_string") == "derived"]
         self.assertEqual(len(derived), 1)
 
     def test_linddun_categories_mirror_stride_categories(self):
@@ -117,6 +120,30 @@ class ThreatRecordPatternTest(unittest.TestCase):
         self.assertEqual([r["postconditions"]["slot_conditions"]["source"]["equals_string"] for r in rules], ["scan"])
         self.assertNotIn("equals_string", THREAT["classes"]["Threat"]["slot_usage"]["source"])
         self.assertIn("scan", CORE["enums"]["FactSource"]["permissible_values"])
+
+    def test_interview_question_only_on_unknown_u_nr_nc_threats(self):
+        self.assertIn("interview_question", THREAT["classes"]["LinddunThreat"]["slots"])
+        self.assertNotIn("interview_question", THREAT["classes"]["ThreatRecord"]["slots"])
+        self.assertNotIn("range", THREAT["slots"]["interview_question"])
+        rules = [
+            r for r in THREAT["classes"]["LinddunThreat"]["rules"]
+            if "interview_question" in r["preconditions"]["slot_conditions"]
+        ]
+        self.assertEqual(len(rules), 1)
+        post = rules[0]["postconditions"]["slot_conditions"]
+        self.assertEqual(post["threat_status"]["equals_string"], "unknown")
+        self.assertEqual(set(post["linddun_category"]["equals_string_in"]), INTERVIEW_CATEGORIES)
+
+    def test_interview_question_examples(self):
+        asked = []
+        for path in (DATA / "valid").glob("LinddunThreat-*.yaml"):
+            record = yaml.safe_load(path.read_text())
+            if "interview_question" in record:
+                asked.append(record)
+                self.assertEqual(record["threat_status"], "unknown")
+                self.assertIn(record["linddun_category"], INTERVIEW_CATEGORIES)
+        self.assertGreaterEqual(len(asked), 2)
+        self.assertTrue(any("applies_to" not in record for record in asked))
 
     def test_every_linddun_category_has_a_valid_example(self):
         seen = set()
