@@ -1,0 +1,47 @@
+# Synthetic.
+id: dp:example/risk/RiskRating-all-factors-known
+# Every factor is known, so severity is determined. The business factors are known, so
+# the impact uses them (OWASP prefers business impact over technical).
+rates: dp:example/threat/Threat-stride-open
+threat_agent_skill_level: {factor_score: 5, factor_source: review}
+threat_agent_motive:
+  factor_score: 4
+  factor_source: interview
+  answered_by: dp:example/answer/answer_0001
+  interview_question: Would anyone gain from reading the orders this flow carries?
+threat_agent_opportunity:
+  factor_score: 7
+  factor_source: derived
+  produced_by_rules: [dp:example/rule/risk/opportunity-public-endpoint]
+threat_agent_size: {factor_score: 9, factor_source: derived}
+ease_of_discovery: {factor_score: 7, factor_source: scan}
+ease_of_exploit: {factor_score: 5, factor_source: scan}
+vulnerability_awareness: {factor_score: 6, factor_source: review}
+intrusion_detection:
+  factor_score: 8
+  factor_source: scan
+  produced_by_rules: [dp:example/rule/risk/logging-without-alerting]
+loss_of_confidentiality: {factor_score: 7, factor_source: derived}
+loss_of_integrity: {factor_score: 3, factor_source: review}
+loss_of_availability: {factor_score: 1, factor_source: review}
+loss_of_accountability: {factor_score: 7, factor_source: scan}
+financial_damage:
+  factor_score: 3
+  factor_source: interview
+  answered_by: dp:example/answer/answer_0002
+reputation_damage:
+  factor_score: 4
+  factor_source: interview
+  answered_by: dp:example/answer/answer_0003
+non_compliance_exposure: {factor_score: 5, factor_source: review}
+privacy_violation: {factor_score: 7, factor_source: derived}
+likelihood_score: 6.375
+likelihood_level: high
+impact_score: 4.75
+impact_level: medium
+impact_basis: business
+severity: high
+severity_floor: high
+severity_ceiling: high
+was_generated_by: dp:example/derivation/run_0001
+generated_at_time: "2026-12-14T10:00:00Z"

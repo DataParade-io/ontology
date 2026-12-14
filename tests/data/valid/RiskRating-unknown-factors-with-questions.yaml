@@ -1,0 +1,22 @@
+# Synthetic.
+id: dp:example/risk/RiskRating-unknown-factors-with-questions
+# Some factors are unknown, so only the severity range is known (medium to critical).
+# Unknown factors that an interview can settle carry the question and its priority.
+# No business factor is known, so the impact is technical.
+rates: dp:example/threat/LinddunThreat-rule-open
+threat_agent_skill_level: {factor_score: 6, factor_source: review}
+threat_agent_motive:
+  interview_question: Would anyone gain from linking these records to a person?
+  question_priority: 0
+threat_agent_opportunity: {factor_score: 9, factor_source: derived}
+threat_agent_size: {factor_score: 9, factor_source: derived}
+ease_of_discovery: {factor_score: 7, factor_source: scan}
+intrusion_detection: {factor_score: 9, factor_source: scan}
+loss_of_confidentiality: {factor_score: 7, factor_source: derived}
+loss_of_integrity:
+  interview_question: Could someone who reaches this flow change the records it stores?
+  question_priority: 1
+loss_of_availability: {factor_score: 1, factor_source: review}
+loss_of_accountability: {factor_score: 7, factor_source: scan}
+severity_floor: medium
+severity_ceiling: critical
