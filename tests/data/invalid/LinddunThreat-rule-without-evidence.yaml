@@ -1,0 +1,9 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-rule-without-evidence
+# A rule-made threat must cite the properties that triggered it.
+applies_to: dp:example/flow/flow_0002
+linddun_category: Dd
+threat_status: open
+source: scan
+produced_by_rules:
+  - Dd-flow-special-category-unencrypted

@@ -1,0 +1,6 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-prd-source-value
+# The PRD's rule / ai / manual are mapped to FactSource (scan / agent / review), not kept.
+linddun_category: L
+threat_status: unknown
+source: manual

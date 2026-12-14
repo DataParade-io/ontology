@@ -2,11 +2,13 @@ id: https://w3id.org/dataparade/ontology/threat
 name: dataparade_threat
 title: DataParade ontology — threats
 description: >-
-  STRIDE threat records. For each diagram element the scanner writes one Threat per
-  STRIDE category that applies to the element. A Threat has a status (unknown,
-  mitigated or open) and the code evidence that set it. The CLI writes these records
-  as the threats of threat-model.json. The schema follows the scanner and the CLI:
-  there is no standard IRI for a STRIDE threat record, so the classes carry none.
+  STRIDE and LINDDUN threat records, which share one pattern (ThreatRecord): the
+  element the threat is about, a category, a status (unknown, mitigated or open), the
+  evidence that set the status, and the FactSource that produced the record. For each
+  diagram element the scanner writes one Threat per STRIDE category that applies to the
+  element; the CLI writes these as the threats of threat-model.json. A LinddunThreat is
+  one LINDDUN privacy category on an element or on the whole diagram (DATAP-575). There
+  is no standard IRI for a STRIDE or LINDDUN threat record, so the classes carry none.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -18,12 +20,37 @@ imports:
   - core
   - provenance
   - ../taxonomy/stride_category
+  - ../taxonomy/linddun_category
   - ../taxonomy/dfd3_shape
   - ../taxonomy/threat_status
 
 classes:
+  ThreatRecord:
+    mixin: true
+    description: >-
+      The pattern STRIDE and LINDDUN threat records share: applies_to, element_shape,
+      threat_status and source. Each record class adds its category slot and its
+      evidence. A threat record exists for every category that applies, so it does not
+      mean a threat is present: status unknown means no evidence either way, and no
+      evidence never sets open. Statuses a person sets in triage (accepted, not
+      applicable) are not part of the pattern.
+    slots:
+      - applies_to
+      - element_shape
+      - threat_status
+      - source
+    slot_usage:
+      source:
+        range: FactSource
+        required: false
+        description: >-
+          The kind of activity that produced this threat record (FactSource), as on a
+          Fact. Immutable once written.
+
   Threat:
     is_a: ScanFact
+    mixins:
+      - ThreatRecord
     description: >-
       One STRIDE category applied to one diagram element, with the status the
       scanner rules gave it. A Threat exists for every category that applies to the
@@ -35,13 +62,15 @@ classes:
       A status that a person sets (accepted, not applicable) is not part of this
       class; the scanner does not write it.
     slots:
-      - applies_to
-      - element_shape
       - stride_category
-      - threat_status
       - control_evidence
       - status_rule
     slot_usage:
+      source:
+        equals_string: scan
+        description: >-
+          Always scan: the scanner writes every STRIDE Threat. Optional, because
+          threat-model.json does not carry it.
       applies_to:
         required: true
       stride_category:
@@ -54,6 +83,62 @@ classes:
           table row that made the category apply to the element (for example
           stride/v3/process). When the status is mitigated or open, the second is
           the status rule that set it (for example stride/v3/process/S).
+
+  LinddunThreat:
+    is_a: ProvenanceEntity
+    mixins:
+      - ThreatRecord
+    description: >-
+      One LINDDUN privacy threat category applied to one diagram element or to the
+      whole diagram, with its status and evidence (DATAP-575).
+      The same pattern as a STRIDE Threat, with linddun_category for the category
+      and property_evidence for the diagram properties that set the status. Not a
+      ScanFact: the LINDDUN rule engine reads diagram properties, and a coding agent
+      or a person can also propose a LINDDUN threat, so source says which.
+    slots:
+      - linddun_category
+      - property_evidence
+      - control_evidence
+      - was_generated_by
+      - produced_by_rules
+    slot_usage:
+      linddun_category:
+        required: true
+      threat_status:
+        required: true
+      source:
+        required: true
+      applies_to:
+        description: >-
+          The component or data flow this threat is about. Absent when the threat is
+          about the whole diagram, as most non-compliance (Nc) threats are.
+      produced_by_rules:
+        description: >-
+          The LINDDUN catalog rules that produced this threat, for example
+          L-flow-identifier-aggregation (threatKey in the PRD). Required when the
+          source is scan.
+    rules:
+      - description: A rule-made LINDDUN threat cites its rule and the properties that triggered it.
+        preconditions:
+          slot_conditions:
+            source:
+              equals_string: scan
+        postconditions:
+          slot_conditions:
+            produced_by_rules:
+              required: true
+            property_evidence:
+              required: true
+
+  PropertyEvidence:
+    description: >-
+      One diagram property that is evidence for a threat status: the property path
+      and the value it had, for example flow.security.encryption = none. It is the
+      evidence a LINDDUN rule cites, as ControlEvidence is the code line a STRIDE
+      rule cites.
+    slots:
+      - property_path
+      - property_value
 
   ControlEvidence:
     description: >-
@@ -76,17 +161,23 @@ slots:
   element_shape:
     range: Dfd3Shape
     description: >-
-      The DFD3 shape of the element, as the STRIDE table sees it. For a threat the
-      value is external_entity, process, data_store or data_flow; the table has no
-      row for a boundary. This is frameworkElementKind in threat-model.json.
+      The DFD3 shape of the element, as the STRIDE table or the LINDDUN mapping
+      table sees it. For a threat the value is external_entity, process, data_store
+      or data_flow; neither table has a row for a boundary. This is
+      frameworkElementKind in threat-model.json.
   stride_category:
     range: StrideCategory
     description: >-
       The STRIDE category of this threat. Not the same as stride_categories, which
       lists the categories that apply to an element.
+  linddun_category:
+    range: LinddunCategory
+    description: The LINDDUN category of this threat.
   threat_status:
     range: ThreatStatus
-    description: The status the scanner rules gave this threat.
+    description: >-
+      The status the rules gave this threat: unknown, or mitigated or open when
+      evidence set it. Shared by STRIDE and LINDDUN threats.
   control_evidence:
     range: ControlEvidence
     multivalued: true
@@ -95,6 +186,23 @@ slots:
     description: >-
       The code lines that set the status. Empty when the status is unknown. The
       scanner keeps at most six lines.
+  property_evidence:
+    range: PropertyEvidence
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: >-
+      The diagram properties that set the status or made the threat apply. Required
+      for a LINDDUN threat whose source is scan.
+  property_path:
+    required: true
+    description: >-
+      Path of the property on the element, for example flow.privacy.dataCategories
+      or flow.security.encryption.
+  property_value:
+    description: >-
+      The value the property had when the rule ran, written as text, for example
+      none or health_data.
   status_rule:
     range: Rule
     description: >-

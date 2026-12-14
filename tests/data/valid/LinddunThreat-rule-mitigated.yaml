@@ -1,0 +1,12 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-rule-mitigated
+applies_to: dp:example/component/analytics_store
+element_shape: data_store
+linddun_category: I
+threat_status: mitigated
+source: scan
+produced_by_rules:
+  - I-store-quasi-identifiers
+property_evidence:
+  - property_path: node.privacy.transformation
+    property_value: pseudonymization

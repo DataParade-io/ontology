@@ -23,7 +23,7 @@ jobs:
           linkml validate -s schema/catalog.yaml -C PublicAliasCatalog catalog/external_systems.yaml
       - name: Check version pins match schema/ontology.yaml
         run: python scripts/sync-version.py --check
-      - name: Unit tests (version drift, OCSF wire format, examples, purposes)
+      - name: Unit tests (version drift, OCSF wire format, examples, purposes, threats)
         run: python -m unittest discover -s tests -v
       - name: Generate JSON Schema
         run: |

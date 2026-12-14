@@ -1,0 +1,15 @@
+# Synthetic.
+id: dp:example/threat/Threat-stride-open
+# A STRIDE threat as the scanner writes it, without source (threat-model.json does not carry it).
+applies_to: dp:example/flow/flow_0001
+element_shape: data_flow
+stride_category: I
+threat_status: open
+control_evidence:
+  - control_id: plaintext_http
+    file_path: src/example/client.ts
+    line: 12
+produced_by_rules:
+  - stride/v3/data_flow
+  - stride/v3/data_flow/I
+status_rule: stride/v3/data_flow/I

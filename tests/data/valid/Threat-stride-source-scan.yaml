@@ -1,0 +1,7 @@
+# Synthetic.
+id: dp:example/threat/Threat-stride-source-scan
+applies_to: dp:example/component/api
+element_shape: process
+stride_category: S
+threat_status: unknown
+source: scan

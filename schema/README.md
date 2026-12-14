@@ -12,7 +12,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
-| `threat.yaml` | `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `ControlEvidence` |
+| `threat.yaml` | `ThreatRecord` (the shared pattern), `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `LinddunThreat` (one LINDDUN category on an element or the whole diagram, with `property_evidence`), `ControlEvidence`, `PropertyEvidence` |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Fact.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
@@ -58,6 +58,8 @@ A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATA
 ## Threats
 
 `threat.yaml` models the STRIDE threats the scanner writes ([DATAP-1010](https://dataparade.atlassian.net/browse/DATAP-1010)). A `Threat` is a `ScanFact`: one STRIDE category (`stride_category`) on one component or data flow (`applies_to`), with a `threat_status` (unknown, mitigated or open), the code lines that set it (`control_evidence`, each with `control_id`, `file_path` and `line`) and the rules involved (`produced_by_rules`, `status_rule`). A `Threat` exists for every category that applies, so it does not say a threat is present. `stride_categories` on `NamedThing` stays as the list of categories that apply to an element. Statuses that a person sets are not in the schema.
+
+LINDDUN privacy threats ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)) use the same pattern. Both record classes take the `ThreatRecord` mixin: `applies_to`, `element_shape`, `threat_status` (the one `ThreatStatus` enum) and `source` (`FactSource`, as on a `Fact`). A `LinddunThreat` adds `linddun_category` (`L`, `I`, `Nr`, `D`, `Dd`, `U`, `Nc`) and `property_evidence`: the diagram properties that triggered it, each a `property_path` and `property_value`. It can also carry `control_evidence`. It is not a `ScanFact`, because a coding agent (`agent`) or a person (`review`, `interview`) can propose one too. A rule-made one (`source: scan`) must cite `produced_by_rules` and `property_evidence`. `applies_to` is optional, because a non-compliance threat can be about the whole diagram. On a STRIDE `Threat`, `source` is optional and can only be `scan`. Mapping from the LINDDUN PRD and the open questions: [docs/decisions/0.9.0-linddun-threats.md](../docs/decisions/0.9.0-linddun-threats.md).
 
 ## Provenance (W3C PROV)
 
