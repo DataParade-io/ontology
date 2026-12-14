@@ -23,7 +23,7 @@ classes:
     is_a: NamedThing
     mixins:
       - Evidenced
-    description: A software system. in_scope marks the focus of a system-context diagram.
+    description: A software system. in_scope states its confirmed scope and marks it as the focus of a system-context diagram.
     slots:
       - in_scope
       - contains
@@ -80,8 +80,13 @@ classes:
 
 slots:
   in_scope:
-    range: boolean
-    description: True when this System is the focus of a system-context diagram.
+    range: string
+    description: >-
+      The confirmed scope of this System, in plain text, for example which repositories
+      or services it covers. A System with in_scope is the focus of the system-context
+      diagram; leave it out until the scope is confirmed. Was a boolean until 0.9.0;
+      dataparade-cli and knowledge base records always held text (interview slot shape
+      D2). Text, not a flag, is pending Ryan's confirmation (DATAP-1037).
   kind:
     range: ActorKind
     description: Person, role, or persona.

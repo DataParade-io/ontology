@@ -13,6 +13,7 @@ Agent source for Facts, one source enum, purposes reconciled with the app, and O
 
 - `Discovery` renamed to `Fact` and `DiscoverySource` to `FactSource`. `answer_source` now ranges over `FactSource`.
 - OCSF `dataparade.source` enum gains `ai`, `agent` and `review`; agent records need `reviewer` and `reviewed_at`.
+- `System.in_scope` is a string (the confirmed scope text) instead of a boolean, matching dataparade-cli and the knowledge base records. **Pending Ryan's confirmation.**
 
 ### Fixed
 

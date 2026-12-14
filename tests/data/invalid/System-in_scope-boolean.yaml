@@ -1,0 +1,3 @@
+# Synthetic. in_scope is text since 0.9.0; the old boolean form no longer validates.
+# name is omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances, also on 0.8.0.
+in_scope: true
