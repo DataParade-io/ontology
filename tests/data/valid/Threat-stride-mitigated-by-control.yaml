@@ -1,0 +1,12 @@
+# Synthetic. A STRIDE threat the scanner found mitigated, pointing at the control.
+id: dp:example/threat/Threat-stride-mitigated-by-control
+applies_to: dp:example/flow/web-to-api
+element_shape: data_flow
+stride_category: I
+threat_status: mitigated
+control_evidence:
+  - control_id: tls
+    file_path: src/server.ts
+    line: 18
+mitigated_by:
+  - dp:example/control/encryption-in-transit

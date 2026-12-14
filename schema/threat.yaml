@@ -20,6 +20,7 @@ imports:
   - linkml:types
   - core
   - provenance
+  - control
   - ../taxonomy/stride_category
   - ../taxonomy/linddun_category
   - ../taxonomy/dfd3_shape
@@ -46,6 +47,7 @@ classes:
       - source
       - reviewer
       - reviewed_at
+      - mitigated_by
     slot_usage:
       reviewer:
         description: >-

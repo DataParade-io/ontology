@@ -1,0 +1,124 @@
+# ControlKind (taxonomy/control_kind.yaml) -> ControlFamily and framework references (DATAP-1065).
+# Not a LinkML schema: a lookup table that the SOC 2 readiness and Well-Architected goals
+# can read to know which control kinds bear on which criteria.
+# Reasoning and the questions for a person: docs/decisions/control-vocabulary.md.
+# tests/test_control_vocabulary.py checks this file against the control vocabularies.
+#
+# Each kind has a family (ControlFamily) and, per framework, a list of criterion ids.
+# The keys after family are ControlFramework values, so ISO/IEC 27001 Annex A
+# (iso_27001_2022_annex_a) and NIST CSF (nist_csf_2_0) lists can be added the same way.
+# Every reference is "related" (FrameworkMapping.mapping_relation): the control helps meet
+# the criterion, it does not satisfy it alone. An empty list means the framework has no
+# matching criterion in scope (the Well-Architected security pillar does not cover
+# backups, vendors or privacy notices).
+# Ids only. No criteria text: read the frameworks for the wording.
+review_status: proposed  # drafted by an agent; a person has not reviewed the references yet
+kinds:
+  encryption_at_rest:
+    family: data_protection
+    soc2_tsc_2017: [CC6.1, C1.1]
+    aws_well_architected_security: [SEC08]
+  encryption_in_transit:
+    family: data_protection
+    soc2_tsc_2017: [CC6.7]
+    aws_well_architected_security: [SEC09]
+  key_management:
+    family: data_protection
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC08, SEC09]
+  data_classification:
+    family: data_protection
+    soc2_tsc_2017: [C1.1]
+    aws_well_architected_security: [SEC07]
+  data_retention_and_disposal:
+    family: data_protection
+    soc2_tsc_2017: [C1.2, P4.2, P4.3]
+    aws_well_architected_security: [SEC07]
+  backup_and_restore:
+    family: availability_and_resilience
+    soc2_tsc_2017: [A1.2, A1.3]
+    aws_well_architected_security: []
+  role_based_access_control:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.1, CC6.3]
+    aws_well_architected_security: [SEC03]
+  least_privilege:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.3]
+    aws_well_architected_security: [SEC03]
+  access_review:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.2, CC6.3]
+    aws_well_architected_security: [SEC03]
+  multi_factor_authentication:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC02]
+  secrets_management:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC02]
+  network_segmentation:
+    family: infrastructure_protection
+    soc2_tsc_2017: [CC6.6]
+    aws_well_architected_security: [SEC05]
+  environment_separation:
+    family: infrastructure_protection
+    soc2_tsc_2017: [CC8.1]
+    aws_well_architected_security: [SEC01]
+  vulnerability_management:
+    family: infrastructure_protection
+    soc2_tsc_2017: [CC7.1]
+    aws_well_architected_security: [SEC06]
+  audit_logging:
+    family: detection_and_monitoring
+    soc2_tsc_2017: [CC7.2]
+    aws_well_architected_security: [SEC04]
+  monitoring_and_alerting:
+    family: detection_and_monitoring
+    soc2_tsc_2017: [CC7.2, CC7.3]
+    aws_well_architected_security: [SEC04]
+  incident_response:
+    family: incident_response
+    soc2_tsc_2017: [CC7.3, CC7.4, CC7.5]
+    aws_well_architected_security: [SEC10]
+  change_management:
+    family: change_management
+    soc2_tsc_2017: [CC8.1]
+    aws_well_architected_security: [SEC11]
+  code_review:
+    family: application_security
+    soc2_tsc_2017: [CC8.1]
+    aws_well_architected_security: [SEC11]
+  dependency_scanning:
+    family: application_security
+    soc2_tsc_2017: [CC7.1]
+    aws_well_architected_security: [SEC11]
+  input_validation:
+    family: processing_integrity
+    soc2_tsc_2017: [PI1.2]
+    aws_well_architected_security: [SEC11]
+  vendor_risk_review:
+    family: vendor_management
+    soc2_tsc_2017: [CC9.2]
+    aws_well_architected_security: []
+  security_awareness_training:
+    family: personnel_security
+    soc2_tsc_2017: [CC1.4, CC2.2]
+    aws_well_architected_security: []
+  risk_assessment:
+    family: governance_and_risk
+    soc2_tsc_2017: [CC3.1, CC3.2]
+    aws_well_architected_security: [SEC01]
+  privacy_notice:
+    family: privacy
+    soc2_tsc_2017: [P1.1]
+    aws_well_architected_security: []
+  consent_management:
+    family: privacy
+    soc2_tsc_2017: [P2.1]
+    aws_well_architected_security: []
+  data_subject_access:
+    family: privacy
+    soc2_tsc_2017: [P5.1, P5.2]
+    aws_well_architected_security: []

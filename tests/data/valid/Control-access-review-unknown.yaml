@@ -1,0 +1,14 @@
+# Synthetic. No evidence either way yet, so the status is unknown and the control
+# carries the question that settles it.
+id: dp:example/control/access-review
+name: Quarterly review of production access
+control_kind: access_review
+implementation_status: unknown
+interview_question: Who reviews access to production, and how often?
+framework_mappings:
+  - framework: soc2_tsc_2017
+    criterion: CC6.2
+  - framework: aws_well_architected_security
+    criterion: SEC03
+  - framework: nist_csf_2_0
+    criterion: PR.AA-05

@@ -1,0 +1,8 @@
+# Synthetic. Invalid: the framework comes from the ControlFramework vocabulary.
+id: dp:example/control/tls
+name: TLS everywhere
+control_kind: encryption_in_transit
+implementation_status: implemented
+framework_mappings:
+  - framework: pci_dss
+    criterion: "4.2"
