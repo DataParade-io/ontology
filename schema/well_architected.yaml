@@ -71,7 +71,7 @@ classes:
       maps to, for example aws REL13-BP01 or azure RE:04. A reference, not a definition: the
       cloud's own wording and numbering can change.
     slots:
-      - framework
+      - cloud_framework
       - reference
 
   PillarSlotTemplate:
@@ -205,7 +205,7 @@ slots:
     inlined: true
     inlined_as_list: true
     description: The cloud framework best practices this practice maps to.
-  framework:
+  cloud_framework:
     range: CloudFramework
     required: true
     description: The cloud framework the reference belongs to.

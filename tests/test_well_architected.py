@@ -120,13 +120,13 @@ class StarterSlotTemplatesTest(unittest.TestCase):
         for pid, practice in PRACTICES.items():
             refs = practice["framework_refs"]
             with self.subTest(practice=pid):
-                self.assertTrue(any(r["framework"] == "aws" for r in refs))
+                self.assertTrue(any(r["cloud_framework"] == "aws" for r in refs))
             for ref in refs:
                 with self.subTest(practice=pid, ref=ref["reference"]):
-                    if ref["framework"] == "aws":
+                    if ref["cloud_framework"] == "aws":
                         prefix = AWS_PREFIX[practice["pillar"]]
                         self.assertRegex(ref["reference"], rf"^{prefix}\d{{2}}-BP\d{{2}}$")
-                    elif ref["framework"] == "azure":
+                    elif ref["cloud_framework"] == "azure":
                         prefix = AZURE_PREFIX[practice["pillar"]]
                         self.assertRegex(ref["reference"], rf"^{prefix}:\d{{2}}$")
 

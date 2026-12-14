@@ -12,24 +12,24 @@ practices:
     label: Documented and tested runbooks
     description: Routine and emergency procedures are written down, kept current and tested.
     framework_refs:
-      - {framework: aws, reference: OPS05-BP01}
-      - {framework: azure, reference: "OE:02"}
+      - {cloud_framework: aws, reference: OPS05-BP01}
+      - {cloud_framework: azure, reference: "OE:02"}
   - id: dp:wa/safe_deployment
     pillar: operational_excellence
     label: Safe deployment and rollback
     description: Changes reach production in small steps with quality gates, and a bad release can be rolled back.
     framework_refs:
-      - {framework: aws, reference: OPS04-BP01}
-      - {framework: aws, reference: OPS04-BP02}
-      - {framework: azure, reference: "OE:11"}
+      - {cloud_framework: aws, reference: OPS04-BP01}
+      - {cloud_framework: aws, reference: OPS04-BP02}
+      - {cloud_framework: azure, reference: "OE:11"}
   - id: dp:wa/incident_escalation
     pillar: operational_excellence
     label: Alerting and escalation
     description: Production problems raise actionable alerts that reach a named person through a defined escalation path.
     framework_refs:
-      - {framework: aws, reference: OPS06-BP01}
-      - {framework: aws, reference: OPS06-BP03}
-      - {framework: azure, reference: "OE:08"}
+      - {cloud_framework: aws, reference: OPS06-BP01}
+      - {cloud_framework: aws, reference: OPS06-BP03}
+      - {cloud_framework: azure, reference: "OE:08"}
 
   # security
   - id: dp:wa/encryption_at_rest
@@ -37,25 +37,25 @@ practices:
     label: Encryption at rest
     description: Stored data is encrypted, and the keys are managed and access to them is controlled.
     framework_refs:
-      - {framework: aws, reference: SEC08-BP01}
-      - {framework: aws, reference: SEC08-BP02}
-      - {framework: azure, reference: "SE:07"}
+      - {cloud_framework: aws, reference: SEC08-BP01}
+      - {cloud_framework: aws, reference: SEC08-BP02}
+      - {cloud_framework: azure, reference: "SE:07"}
   - id: dp:wa/least_privilege
     pillar: security
     label: Least privilege and access review
     description: People and services get only the access they need, and access to production is reviewed regularly.
     framework_refs:
-      - {framework: aws, reference: SEC03-BP01}
-      - {framework: aws, reference: SEC02-BP05}
-      - {framework: azure, reference: "SE:05"}
+      - {cloud_framework: aws, reference: SEC03-BP01}
+      - {cloud_framework: aws, reference: SEC02-BP05}
+      - {cloud_framework: azure, reference: "SE:05"}
   - id: dp:wa/security_incident_response
     pillar: security
     label: Security incident response
     description: There is a security incident response plan with named owners, and it is exercised.
     framework_refs:
-      - {framework: aws, reference: SEC10-BP02}
-      - {framework: aws, reference: SEC10-BP04}
-      - {framework: azure, reference: "SE:12"}
+      - {cloud_framework: aws, reference: SEC10-BP02}
+      - {cloud_framework: aws, reference: SEC10-BP04}
+      - {cloud_framework: azure, reference: "SE:12"}
 
   # reliability
   - id: dp:wa/recovery_objectives
@@ -63,24 +63,24 @@ practices:
     label: Recovery objectives
     description: The business has set how long the workload may be down (RTO) and how much data it may lose (RPO).
     framework_refs:
-      - {framework: aws, reference: REL13-BP01}
-      - {framework: azure, reference: "RE:04"}
+      - {cloud_framework: aws, reference: REL13-BP01}
+      - {cloud_framework: azure, reference: "RE:04"}
   - id: dp:wa/backups
     pillar: reliability
     label: Automatic backups of all data that needs them
     description: Every data store that cannot be rebuilt from other sources is backed up automatically.
     framework_refs:
-      - {framework: aws, reference: REL09-BP01}
-      - {framework: aws, reference: REL09-BP03}
-      - {framework: azure, reference: "RE:09"}
+      - {cloud_framework: aws, reference: REL09-BP01}
+      - {cloud_framework: aws, reference: REL09-BP03}
+      - {cloud_framework: azure, reference: "RE:09"}
   - id: dp:wa/restore_testing
     pillar: reliability
     label: Tested restore and recovery
     description: Restores from backup and the disaster recovery plan are tested against the recovery objectives.
     framework_refs:
-      - {framework: aws, reference: REL09-BP04}
-      - {framework: aws, reference: REL13-BP03}
-      - {framework: azure, reference: "RE:09"}
+      - {cloud_framework: aws, reference: REL09-BP04}
+      - {cloud_framework: aws, reference: REL13-BP03}
+      - {cloud_framework: azure, reference: "RE:09"}
 
   # performance_efficiency
   - id: dp:wa/performance_targets
@@ -88,16 +88,16 @@ practices:
     label: Performance targets
     description: The main user flows have numeric latency or throughput targets that are measured.
     framework_refs:
-      - {framework: aws, reference: PERF01-BP03}
-      - {framework: azure, reference: "PE:01"}
+      - {cloud_framework: aws, reference: PERF01-BP03}
+      - {cloud_framework: azure, reference: "PE:01"}
   - id: dp:wa/capacity_and_scaling
     pillar: performance_efficiency
     label: Capacity planning and scaling
     description: Expected peak load is known, and the workload scales to meet it.
     framework_refs:
-      - {framework: aws, reference: PERF02-BP04}
-      - {framework: azure, reference: "PE:02"}
-      - {framework: azure, reference: "PE:05"}
+      - {cloud_framework: aws, reference: PERF02-BP04}
+      - {cloud_framework: azure, reference: "PE:02"}
+      - {cloud_framework: azure, reference: "PE:05"}
 
   # cost_optimization
   - id: dp:wa/cost_ownership
@@ -105,17 +105,17 @@ practices:
     label: Cost ownership and allocation
     description: Someone owns the workload's cloud cost, and costs are allocated to the workload.
     framework_refs:
-      - {framework: aws, reference: COST02-BP01}
-      - {framework: azure, reference: "CO:01"}
+      - {cloud_framework: aws, reference: COST02-BP01}
+      - {cloud_framework: azure, reference: "CO:01"}
   - id: dp:wa/budgets_and_alerts
     pillar: cost_optimization
     label: Budgets and spend alerts
     description: The workload has a budget, and spend over it alerts someone.
     framework_refs:
-      - {framework: aws, reference: COST01-BP01}
-      - {framework: aws, reference: COST02-BP03}
-      - {framework: azure, reference: "CO:02"}
-      - {framework: azure, reference: "CO:04"}
+      - {cloud_framework: aws, reference: COST01-BP01}
+      - {cloud_framework: aws, reference: COST02-BP03}
+      - {cloud_framework: azure, reference: "CO:02"}
+      - {cloud_framework: azure, reference: "CO:04"}
 
   # sustainability
   - id: dp:wa/sustainable_regions
@@ -123,14 +123,14 @@ practices:
     label: Region choice with sustainability goals
     description: Regions are chosen with sustainability goals as well as business requirements.
     framework_refs:
-      - {framework: aws, reference: SUS01-BP03}
+      - {cloud_framework: aws, reference: SUS01-BP03}
   - id: dp:wa/scale_down_idle
     pillar: sustainability
     label: Scale down idle resources
     description: Development, test and other non-production resources scale down or stop when nobody uses them.
     framework_refs:
-      - {framework: aws, reference: SUS02-BP01}
-      - {framework: aws, reference: SUS02-BP02}
+      - {cloud_framework: aws, reference: SUS02-BP01}
+      - {cloud_framework: aws, reference: SUS02-BP02}
 
 slot_templates:
   # operational_excellence
