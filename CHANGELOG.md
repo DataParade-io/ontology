@@ -1,3 +1,32 @@
+# 0.9.0 — DATAP-1037 (unreleased)
+
+Agent source for Facts, one source enum, purposes reconciled with the app, and OCSF version pins that follow the schema. Additive: 0.8.0 data stays valid. Read the [migration note](docs/migrations/0.9.0.md).
+
+### Added
+
+- `FactSource` values `agent` (a model's proposal, from a coding agent over MCP or AI inference; needs `reviewer` and `reviewed_at`) and `review` (a person's direct edit), next to `scan`, `cloud` and `interview`. `ai` ([DATAP-894](https://dataparade.atlassian.net/browse/DATAP-894)) is accepted as a deprecated alias of `agent`, **pending Ryan's confirmation**. Mapping from the app's provenance values and the reasoning are in [docs/decisions/0.9.0-fact-source.md](docs/decisions/0.9.0-fact-source.md).
+- `AgentSession` (`prov:Activity`, with `mcp_client`) and its subclass `InferenceRun` (with `was_informed_by`); `fact_source` on every activity.
+- `Purpose`: 11 values the app already uses (`technical_service_provision`, `authentication`, `payment_processing`, `customer_management`, `customer_support`, `transactional_messaging`, `performance_monitoring`, `advertising`, `direct_marketing`, `fraud_prevention`, `backup_recovery`), DPV 2.3 `meaning` or `close_mappings` on every value, and `aliases` for the app values that collapse. The app mapping, with nine open questions, is in [docs/decisions/0.9.0-purposes.md](docs/decisions/0.9.0-purposes.md) and `taxonomy/mappings/app_processing_purposes.yaml`.
+- `scripts/sync-version.py` and `tests/` (version drift, OCSF wire format, synthetic LinkML examples, purpose mapping), run in `validate.yml`.
+
+### Changed
+
+- `Discovery` renamed to `Fact` and `DiscoverySource` to `FactSource`. `answer_source` now ranges over `FactSource`.
+- OCSF `dataparade.source` enum gains `agent`, `ai` (deprecated alias of `agent`) and `review`; agent records need `reviewer` and `reviewed_at`.
+- `System.in_scope` is a string (the confirmed scope text) instead of a boolean, matching dataparade-cli and the knowledge base records. **Pending Ryan's confirmation.**
+
+### Fixed
+
+- `generated/ocsf-discovery.schema.json`, `ocsf/pin.yaml` and the extension manifest said ontology `0.3.0` in every release since 0.3.0, so the schema rejected records written by the CLI. They now carry the version in `schema/ontology.yaml`, set by the release job, and CI fails if they drift.
+
+### Deprecated (still valid)
+
+- Class `Discovery`, slot `discovery_source`, enum `AnswerSource`, and the name `DiscoverySource`, which is now an alias of `FactSource`.
+
+### Unchanged on purpose
+
+- OCSF wire names: `Architecture Discovery` (`class_uid` 900101), `record_kind: discovery`, extension `dataparade_discovery` `1.0.0`, file `generated/ocsf-discovery.schema.json`. dataparade-cli checks these exactly.
+
 # [0.8.0](https://github.com/DataParade-io/ontology/compare/v0.7.0...v0.8.0) (2026-12-10)
 
 

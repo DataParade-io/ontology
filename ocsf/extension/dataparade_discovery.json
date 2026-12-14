@@ -2,18 +2,18 @@
   "name": "dataparade_discovery",
   "version": "1.0.0",
   "uid": 9001,
-  "caption": "DataParade architecture and privacy graph Discoveries",
-  "description": "OCSF extension for DataParade Discovery records — sourced graph-fact assertions distinct from OCSF Finding security events.",
+  "caption": "DataParade architecture and privacy graph Facts",
+  "description": "OCSF extension for DataParade Fact records (named Discovery before ontology 0.9.0) — sourced graph-fact assertions distinct from OCSF Finding security events. The extension, class and record_kind names keep the word discovery for existing consumers.",
   "extends": "base",
   "ocsf_base_version": "1.7.0",
-  "linkml_ontology_version": "0.3.0",
+  "linkml_ontology_version": "0.9.0",
   "profiles": ["architecture_privacy"],
   "categories": [
     {
       "name": "Architecture",
       "uid": 9001,
       "caption": "Architecture and privacy graph facts",
-      "description": "DataParade Discoveries — not security Findings (category 2)."
+      "description": "DataParade Facts — not security Findings (category 2)."
     }
   ],
   "classes": [
@@ -23,12 +23,12 @@
       "category": "Architecture",
       "category_uid": 9001,
       "caption": "Sourced graph-fact assertion",
-      "description": "DataParade Discovery serialized for OCSF lake/interchange. Distinct from Finding.",
+      "description": "DataParade Fact serialized for OCSF lake/interchange. Distinct from Finding.",
       "attributes": {
         "dataparade": {
           "requirement": "required",
           "type": "dataparade_discovery_t",
-          "description": "DataParade Discovery payload (LinkML-aligned)."
+          "description": "DataParade Fact payload (LinkML-aligned)."
         }
       }
     }
@@ -36,11 +36,11 @@
   "types": {
     "dataparade_discovery_t": {
       "type": "object",
-      "description": "LinkML Discovery fields on the wire.",
+      "description": "LinkML Fact fields on the wire.",
       "attributes": {
         "record_kind": { "type": "string_t", "enum": ["discovery"] },
         "ontology_version": { "type": "string_t" },
-        "source": { "type": "string_t", "enum": ["scan", "cloud", "interview"] },
+        "source": { "type": "string_t", "enum": ["scan", "cloud", "agent", "ai", "interview", "review"], "description": "LinkML FactSource; ai is a deprecated alias of agent." },
         "asserted_at": { "type": "timestamp_t" },
         "asserts": { "type": "string_t" },
         "asserted_slot": { "type": "string_t" },
@@ -57,9 +57,9 @@
     }
   },
   "finding_discovery_link": {
-    "primary": "Finding.resources[].uid resolves to Discovery.asserts via entity resolution",
+    "primary": "Finding.resources[].uid resolves to Fact.asserts via entity resolution",
     "secondary_finding": "Finding.unmapped.dataparade.related_discovery_ids[]",
     "secondary_discovery": "dataparade.related_resource_refs[]",
-    "conflict_rule": "scan wins identity; interview does not overwrite scan-backed asserts+slot"
+    "conflict_rule": "scan wins identity; interview and agent (or ai) do not overwrite scan-backed asserts+slot"
   }
 }

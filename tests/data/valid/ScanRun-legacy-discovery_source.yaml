@@ -1,0 +1,5 @@
+# Synthetic. dataparade-cli writes dp:discovery_source on the ScanRun; it must stay valid.
+label: example scan
+discovery_source: scan
+fact_source: scan
+project_name: example-project
