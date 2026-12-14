@@ -1,0 +1,7 @@
+# Synthetic.
+label: example agent session
+fact_source: agent
+mcp_client: Example Assistant
+started_at_time: "2026-01-01T09:00:00Z"
+was_associated_with:
+  - dp:agent/software/example-assistant
