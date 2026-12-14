@@ -1,0 +1,3 @@
+# Synthetic. Invalid: third_country is an ISO 3166-1 alpha-2 code.
+third_country: United States
+transfer_mechanism: standard_contractual_clauses

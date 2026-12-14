@@ -1,0 +1,3 @@
+# Synthetic. Invalid: a mitigation says what the measure is.
+measure_type: technical
+control_id: tls

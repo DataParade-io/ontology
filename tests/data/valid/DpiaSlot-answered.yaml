@@ -1,0 +1,6 @@
+# Synthetic. Answered: the Facts that give the value are cited.
+dpia_slot: retention
+asserts: dp:example/flow/web_app-mailer
+slot_status: answered
+asserted_by:
+  - dp:example/fact/interview-0007

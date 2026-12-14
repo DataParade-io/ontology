@@ -1,0 +1,4 @@
+# Synthetic. Invalid: an answered slot cites the Facts that answered it.
+dpia_slot: retention
+asserts: dp:example/flow/web_app-mailer
+slot_status: answered

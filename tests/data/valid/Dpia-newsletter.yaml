@@ -1,0 +1,42 @@
+# Synthetic. A DPIA of one processing operation, part answered, part still unknown.
+id: dp:example/dpia/newsletter
+label: Newsletter sign-up and sending
+assesses:
+  - dp:example/flow/web_app-mailer
+dpia_slots:
+  - dpia_slot: purpose
+    asserts: dp:example/flow/web_app-mailer
+    slot_status: answered
+    asserted_by:
+      - dp:example/fact/scan-0003
+  - dpia_slot: lawful_basis
+    asserts: dp:example/flow/web_app-mailer
+    slot_status: unknown
+    interview_question: What is the lawful basis for sending customers' email addresses to Mailer?
+  - dpia_slot: special_category_condition
+    asserts: dp:example/flow/web_app-mailer
+    slot_status: not_applicable
+  - dpia_slot: transfer
+    asserts: dp:example/flow/web_app-mailer
+    slot_status: unknown
+    interview_question: In which country does Mailer store the email addresses, and under which transfer mechanism?
+  - dpia_slot: risks
+    asserts: dp:example/dpia/newsletter
+    slot_status: answered
+    asserted_by:
+      - dp:example/fact/review-0002
+recipients:
+  - recipient: dp:example/external/mailer
+    recipient_role: processor
+necessity_assessment: necessary_and_proportionate
+necessity_justification: Only the email address is sent, and only for people who signed up.
+risks:
+  - dp:example/threat/LinddunThreat-unawareness-interview-question
+mitigations:
+  - description: The sign-up form says that Mailer sends the newsletter.
+    measure_type: organisational
+    mitigates:
+      - dp:example/threat/LinddunThreat-unawareness-interview-question
+  - description: Email addresses reach Mailer over TLS.
+    measure_type: technical
+    control_id: tls
