@@ -12,6 +12,7 @@ default_prefix: dp
 default_range: string
 imports:
   - core
+  - dpia
 
 classes:
   NamedThing:
@@ -24,9 +25,12 @@ classes:
 
   SendsDataTo:
     is_a: Association
+    mixins:
+      - PersonalDataProcessing
     description: >-
       Data/privacy flow from source to target. data_categories and purpose
-      are vocabulary terms, not free text.
+      are vocabulary terms, not free text. The DPIA facts of the flow (lawful
+      basis, data subjects, retention, transfer) come from PersonalDataProcessing.
     slots:
       - data_categories
       - purpose

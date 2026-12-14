@@ -1,0 +1,366 @@
+id: https://w3id.org/dataparade/ontology/dpia
+name: dataparade_dpia
+title: DataParade ontology — DPIA
+description: >-
+  Terms a data protection impact assessment (DPIA, GDPR Art. 35) needs, with LINDDUN as its
+  privacy threat lens (DATAP-1064). The processing facts a DPIA asks about per flow (lawful
+  basis, Art. 9 condition, data subjects, retention, third-country transfer) are slots of the
+  PersonalDataProcessing mixin, which sends_data_to edges take, next to their data_categories
+  and purpose. The assessment itself is a Dpia record: what it assesses, its recipients, its
+  necessity and proportionality conclusion, its risks (LinddunThreat records) and mitigations.
+  Every DPIA slot on every element it applies to has a DpiaSlot record with a status: unknown
+  with the interview question that settles it, answered with the Facts that give the value, or
+  not applicable. Values reuse W3C DPV and DPV-GDPR concepts.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+  - provenance
+  - threat
+  - ../taxonomy/lawful_basis
+  - ../taxonomy/special_category_condition
+  - ../taxonomy/data_subject_category
+  - ../taxonomy/retention_duration
+  - ../taxonomy/transfer_mechanism
+  - ../taxonomy/recipient_role
+  - ../taxonomy/necessity_assessment
+  - ../taxonomy/measure_type
+  - ../taxonomy/slot_status
+
+enums:
+  DpiaSlotName:
+    description: >-
+      The slots of the DPIA interview goal. Each names the ontology slots that hold its value
+      and the element they are on. A goal skill (cli/skills/dpia/, DATAP-1062) declares its slot
+      templates with these names.
+    permissible_values:
+      purpose:
+        description: Why the flow exists (Art. 35(7)(a)). The purpose slot of a sends_data_to edge.
+      data_categories:
+        description: What personal data the flow carries. The data_categories slot of a sends_data_to edge.
+      data_subject_categories:
+        description: Whose data the flow carries. The data_subject_categories slot of a sends_data_to edge.
+      lawful_basis:
+        description: The Art. 6 lawful basis of the flow. The lawful_basis slot of a sends_data_to edge.
+      special_category_condition:
+        description: >-
+          The Art. 9(2) condition of a flow that carries special category data. The
+          special_category_condition slot of a sends_data_to edge; not applicable when the flow
+          carries none.
+      retention:
+        description: >-
+          How long the recipient keeps the data. The retention_duration, retention_period,
+          retention_trigger and retention_policy slots of a sends_data_to edge.
+      transfer:
+        description: >-
+          Whether the flow sends data to a third country, and under which mechanism. The
+          third_country and transfer_mechanism slots of a sends_data_to edge; not applicable
+          when the flow stays in the EEA.
+      recipients:
+        description: Who receives the data, and in which GDPR role. The recipients slot of a Dpia.
+      necessity:
+        description: >-
+          Whether the processing is necessary and proportionate (Art. 35(7)(b)). The
+          necessity_assessment and necessity_justification slots of a Dpia.
+      risks:
+        description: The privacy risks to data subjects (Art. 35(7)(c)), as LINDDUN threats. The risks slot of a Dpia.
+      mitigations:
+        description: The measures that address the risks (Art. 35(7)(d)). The mitigations slot of a Dpia.
+
+classes:
+  PersonalDataProcessing:
+    mixin: true
+    description: >-
+      The GDPR facts about one processing operation that a DPIA and a record of processing
+      need beyond its data categories and purpose: lawful basis, Art. 9 condition, data
+      subjects, retention, and third-country transfer. sends_data_to edges take this mixin,
+      matching the privacy and security properties of a data flow in the DataParade app
+      (legalBasis, dataSubjectCategories, dataRetention, thirdCountry, transferSafeguards).
+      Leave a slot out when its value is unknown; the DpiaSlot record says so and holds the
+      interview question.
+    slots:
+      - lawful_basis
+      - special_category_condition
+      - data_subject_categories
+      - retention_duration
+      - retention_period
+      - retention_trigger
+      - retention_policy
+      - third_country
+      - transfer_mechanism
+    rules:
+      - description: A fixed retention period states the period.
+        preconditions:
+          slot_conditions:
+            retention_duration:
+              equals_string: fixed_period
+        postconditions:
+          slot_conditions:
+            retention_period:
+              required: true
+      - description: Retention until an event or a date names the event or the date.
+        preconditions:
+          slot_conditions:
+            retention_duration:
+              equals_string_in:
+                - until_event
+                - until_date
+        postconditions:
+          slot_conditions:
+            retention_trigger:
+              required: true
+      - description: A transfer mechanism is for a transfer to a named third country.
+        preconditions:
+          slot_conditions:
+            transfer_mechanism:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            third_country:
+              required: true
+
+  Dpia:
+    is_a: ProvenanceEntity
+    mixins:
+      - Evidenced
+    description: >-
+      A data protection impact assessment (GDPR Art. 35) of the processing in assesses: its
+      recipients, its necessity and proportionality, its risks as LINDDUN threats, and the
+      mitigations. The per-flow facts it relies on stay on the flows (PersonalDataProcessing).
+      dpia_slots holds the status of every DPIA slot on every element the assessment covers,
+      so a goal skill can ask only about unknown ones. The record collects facts with
+      provenance; a person writes the assessment's conclusions.
+    close_mappings:
+      - dpv:DPIA
+    slots:
+      - assesses
+      - dpia_slots
+      - recipients
+      - necessity_assessment
+      - necessity_justification
+      - risks
+      - mitigations
+
+  DpiaSlot:
+    description: >-
+      The status of one DPIA slot (dpia_slot) on one element (asserts): unknown, with the
+      interview question that settles it; answered, with the Facts that give the value; or not
+      applicable. The same pattern as a LinddunThreat that rules cannot evidence from code:
+      status unknown and an interview_question. It mirrors a question in the dataparade-cli kb
+      brief (asserts, slot, status, question text). The value itself is on the element, not here.
+    slots:
+      - dpia_slot
+      - asserts
+      - slot_status
+      - interview_question
+      - asserted_by
+    slot_usage:
+      dpia_slot:
+        required: true
+      asserts:
+        description: >-
+          URI of the element the slot is on: a sends_data_to edge for per-flow slots, the Dpia
+          for recipients, necessity, risks and mitigations.
+      slot_status:
+        required: true
+      interview_question:
+        description: >-
+          The question an interview asks to settle the slot, for example "What is the lawful
+          basis for sending customers' email addresses to Mailer?". Required when the status is
+          unknown, and only then.
+      asserted_by:
+        range: uriorcurie
+        description: >-
+          URIs of the Facts that give the value: scan, agent, interview or review Facts
+          asserting the slot on the element. Required when the status is answered: never
+          answered without provenance. URIs rather than Fact references because Fact has no
+          identifier in the resolved schema (privacy.yaml re-declares NamedThing without id),
+          so a Fact reference does not validate.
+    rules:
+      - description: An unknown slot carries the interview question that settles it.
+        preconditions:
+          slot_conditions:
+            slot_status:
+              equals_string: unknown
+        postconditions:
+          slot_conditions:
+            interview_question:
+              required: true
+      - description: Only an unknown slot carries an interview question.
+        preconditions:
+          slot_conditions:
+            interview_question:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            slot_status:
+              equals_string: unknown
+      - description: An answered slot cites the Facts that answered it.
+        preconditions:
+          slot_conditions:
+            slot_status:
+              equals_string: answered
+        postconditions:
+          slot_conditions:
+            asserted_by:
+              required: true
+
+  Recipient:
+    description: >-
+      One recipient of the assessed personal data (GDPR Art. 4(9)) and its role. Usually the
+      target of a sends_data_to edge, such as an ExternalSystem.
+    close_mappings:
+      - dpv:Recipient
+    slots:
+      - recipient
+      - recipient_role
+
+  Mitigation:
+    description: >-
+      One measure that addresses DPIA risks (Art. 35(7)(d)): what it is, its kind, the control
+      it implements when one applies, and the LINDDUN threats it mitigates.
+    close_mappings:
+      - dpv:RiskMitigationMeasure
+    slots:
+      - description
+      - measure_type
+      - control_id
+      - mitigates
+    slot_usage:
+      description:
+        required: true
+        description: What the measure is, in a sentence, for example "Email addresses are hashed before they reach Mailer."
+      control_id:
+        description: >-
+          The control the measure implements, for example tls. The same ids as
+          ControlEvidence.control_id; the shared control vocabulary (DATAP-1065) will name them.
+
+slots:
+  lawful_basis:
+    range: LawfulBasis
+    description: The GDPR Art. 6(1) lawful basis of this processing.
+    exact_mappings:
+      - dpv:hasLegalBasis
+  special_category_condition:
+    range: SpecialCategoryCondition
+    description: >-
+      The GDPR Art. 9(2) condition for processing the special category data on this flow, in
+      addition to its lawful_basis. Only for flows that carry special category data.
+    broad_mappings:
+      - dpv:hasLegalBasis
+  data_subject_categories:
+    range: DataSubjectCategory
+    multivalued: true
+    description: Whose personal data this processing concerns.
+    exact_mappings:
+      - dpv:hasDataSubject
+  retention_duration:
+    range: RetentionDuration
+    description: >-
+      The kind of limit on how long the recipient keeps the data: transient, a fixed period,
+      until an event or date, indefinite, or indeterminate.
+    related_mappings:
+      - dpv:hasStorageCondition
+  retention_period:
+    range: string
+    pattern: "^P(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+    description: >-
+      How long the data is kept, as an ISO 8601 duration, for example P90D or P6Y. Required
+      when retention_duration is fixed_period; with until_event it is the time kept after the
+      event.
+    related_mappings:
+      - dpv:hasDuration
+  retention_trigger:
+    description: >-
+      The event or date that ends retention, in plain text or as an ISO 8601 date, for
+      example "account closure" or 2027-12-31. Required when retention_duration is until_event
+      or until_date.
+  retention_policy:
+    description: >-
+      The retention policy or schedule entry that sets the limit: a name, section or URL. Not
+      the policy text.
+  third_country:
+    range: string
+    pattern: "^[A-Z]{2}$"
+    description: >-
+      The country outside the EEA that the data is transferred to, as an ISO 3166-1 alpha-2
+      code, for example US. Leave it out when the flow stays in the EEA.
+    related_mappings:
+      - dpv:hasThirdCountry
+  transfer_mechanism:
+    range: TransferMechanism
+    description: The GDPR Chapter V mechanism for the transfer to third_country, or none.
+    broad_mappings:
+      - dpv:hasLegalBasis
+  assesses:
+    range: uriorcurie
+    multivalued: true
+    required: true
+    description: >-
+      URIs of what the DPIA covers: the System, or the sends_data_to edges of one processing
+      operation.
+  dpia_slots:
+    range: DpiaSlot
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: The status of each DPIA slot on each element the assessment covers.
+  dpia_slot:
+    range: DpiaSlotName
+    description: Which DPIA slot this status is for.
+  slot_status:
+    range: SlotStatus
+    description: Whether the slot is unknown, answered, or not applicable.
+  recipients:
+    range: Recipient
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: The recipients of the assessed personal data and their GDPR roles.
+  recipient:
+    range: uriorcurie
+    required: true
+    description: URI of the element that receives the data, such as an ExternalSystem.
+    exact_mappings:
+      - dpv:hasRecipient
+  recipient_role:
+    range: RecipientRole
+    description: The recipient's GDPR role.
+  necessity_assessment:
+    range: NecessityAssessment
+    description: The conclusion of the necessity and proportionality assessment (Art. 35(7)(b)).
+    related_mappings:
+      - dpv:hasNecessity
+  necessity_justification:
+    description: Why the processing is, or is not, necessary and proportionate, in plain text.
+    related_mappings:
+      - dpv:hasJustification
+  risks:
+    range: LinddunThreat
+    multivalued: true
+    description: >-
+      The privacy risks to data subjects that the DPIA weighs, as LINDDUN threat records. A
+      threat's triage_status says what a person decided about it.
+    related_mappings:
+      - dpv:hasRisk
+  mitigations:
+    range: Mitigation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: The measures that address the risks.
+  measure_type:
+    range: MeasureType
+    description: Whether the measure is technical, organisational, legal or physical.
+  mitigates:
+    range: LinddunThreat
+    multivalued: true
+    description: The LINDDUN threats this measure mitigates.
+    related_mappings:
+      - dpv:mitigatesRisk
