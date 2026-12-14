@@ -14,7 +14,8 @@ DATA = Path(__file__).resolve().parent / "data"
 LINKML = shutil.which("linkml")
 CORE = yaml.safe_load((ROOT / "schema" / "core.yaml").read_text())
 PROVENANCE = yaml.safe_load((ROOT / "schema" / "provenance.yaml").read_text())
-VOCAB = yaml.safe_load((ROOT / "taxonomy" / "provenance_method.yaml").read_text())
+VOCAB = CORE
+SEPARATION = "Source says who or what produced the Fact; method says how sure we are of each step that supports it."
 
 METHODS = ["read_from_code", "inferred", "ambiguous", "name_matched", "confirmed_by_person"]
 INVALID_REASONS = {
@@ -27,9 +28,21 @@ class ProvenanceMethodModelTest(unittest.TestCase):
     def test_vocabulary(self):
         self.assertEqual(list(VOCAB["enums"]["ProvenanceMethod"]["permissible_values"]), METHODS)
 
+    def test_method_is_defined_next_to_source(self):
+        self.assertEqual(list(CORE["enums"])[:2], ["FactSource", "ProvenanceMethod"])
+        self.assertIn("derived", CORE["enums"]["FactSource"]["permissible_values"])
+        self.assertFalse(set(CORE["enums"]["FactSource"]["permissible_values"]) & set(METHODS))
+
+    def test_one_sentence_separates_source_and_method(self):
+        for where in (
+            CORE["enums"]["FactSource"]["description"],
+            CORE["enums"]["ProvenanceMethod"]["description"],
+            CORE["slots"]["provenance_method"]["description"],
+            (ROOT / "schema" / "README.md").read_text(),
+        ):
+            self.assertIn(SEPARATION, " ".join(where.split()))
+
     def test_vocabulary_is_reusable_beyond_fact(self):
-        self.assertNotIn("ProvenanceMethod", CORE.get("enums", {}))
-        self.assertIn("../taxonomy/provenance_method", CORE["imports"])
         slot = CORE["slots"]["provenance_method"]
         self.assertEqual(slot["range"], "ProvenanceMethod")
         self.assertNotIn("attributes", CORE["classes"]["Fact"])

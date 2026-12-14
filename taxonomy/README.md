@@ -16,7 +16,6 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `threat_triage_status.yaml` | `ThreatTriageStatus` | Triage status a person sets on a `Threat` or `LinddunThreat`: proposed, confirmed, accepted risk, not applicable, false positive |
 | `purpose.yaml` | `Purpose` | Why a flow exists, with W3C DPV purposes as `meaning` / `close_mappings` and the app values that collapse onto each term as `aliases` |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
-| `provenance_method.yaml` | `ProvenanceMethod` | How a value is known: read from code, inferred, ambiguous, name matched, confirmed by a person. On `Fact`; meant for per-hop provenance later (hand-edited, [DATAP-1059](https://dataparade.atlassian.net/browse/DATAP-1059)) |
 | `external_system_category.yaml` | `ExternalSystemCategory` | Rollup bucket for `ExternalSystem` |
 
 These are often hierarchical (`DataCategory` uses `is_a` on permissible values). Customer-specific terms stay closed. Public seed **aliases** (package → system) belong in `../catalog/`, not here.
