@@ -176,9 +176,21 @@ class DpiaSchemaTest(unittest.TestCase):
         self.assertEqual(by_pre[("interview_question", "PRESENT")]["slot_status"]["equals_string"], "unknown")
         self.assertTrue(by_pre[("slot_status", "answered")]["asserted_by"]["required"])
 
-    def test_risks_and_mitigations_are_linddun_threats(self):
-        self.assertEqual(self.view.get_slot("risks").range, "LinddunThreat")
-        self.assertEqual(self.view.get_slot("mitigates").range, "LinddunThreat")
+    def test_risks_and_mitigations_cite_stride_and_linddun_threat_records(self):
+        self.assertEqual(self.view.get_slot("risks").range, "uriorcurie")
+        self.assertEqual(self.view.get_slot("mitigates").range, "uriorcurie")
+        threat_ids = {}
+        for path in list((DATA / "valid").glob("Threat-*.yaml")) + list((DATA / "valid").glob("LinddunThreat-*.yaml")):
+            threat_ids[yaml.safe_load(path.read_text())["id"]] = path.name.split("-")[0]
+        cited = []
+        for path in list((DATA / "valid").glob("Dpia-*.yaml")) + list((DATA / "valid").glob("Mitigation-*.yaml")):
+            record = yaml.safe_load(path.read_text())
+            cited += record.get("risks", []) + record.get("mitigates", [])
+            for mitigation in record.get("mitigations", []):
+                cited += mitigation.get("mitigates", [])
+        for threat in cited:
+            self.assertIn(threat, threat_ids, f"{threat} is not the id of a threat record example")
+        self.assertEqual({threat_ids[t] for t in cited}, {"Threat", "LinddunThreat"})
 
     def test_unknown_examples_ask_and_answered_examples_cite(self):
         records = []

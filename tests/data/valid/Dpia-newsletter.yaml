@@ -32,6 +32,7 @@ necessity_assessment: necessary_and_proportionate
 necessity_justification: Only the email address is sent, and only for people who signed up.
 risks:
   - dp:example/threat/LinddunThreat-unawareness-interview-question
+  - dp:example/threat/Threat-stride-open
 mitigations:
   - description: The sign-up form says that Mailer sends the newsletter.
     measure_type: organisational
@@ -40,3 +41,5 @@ mitigations:
   - description: Email addresses reach Mailer over TLS.
     measure_type: technical
     control_id: tls
+    mitigates:
+      - dp:example/threat/Threat-stride-open
