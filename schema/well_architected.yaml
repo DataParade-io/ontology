@@ -93,17 +93,15 @@ classes:
     is_a: ProvenanceEntity
     mixins:
       - PillarScoped
-      - Evidenced
     aliases:
       - PillarFinding
     description: >-
       Whether a workload follows one Well-Architected practice, for one pillar: the record an
       auditor, regulator or engineer reads. The same pattern as a LINDDUN threat record: the
       status starts unknown, and while it is unknown the record carries the
-      interview_question that settles it; evidence (asserted_by, the Facts that landed, such
-      as interview answers to the pillar's slots) sets met, gap or not_applicable. No
-      evidence never sets gap. Not an OCSF Finding (security event) and not a Fact: it
-      cites Facts.
+      interview_question that settles it; evidence (was_derived_from: interview Answers to
+      the pillar's slots, or scanner facts) sets met, gap or not_applicable. No evidence
+      never sets gap. Not an OCSF Finding (security event) and not a Fact: it cites them.
     slots:
       - assessment_status
       - practice
@@ -113,6 +111,7 @@ classes:
       - source
       - reviewer
       - reviewed_at
+      - was_derived_from
       - raw_evidence_ref
       - was_generated_by
       - description
@@ -134,10 +133,11 @@ classes:
         description: >-
           The question that settles an unknown assessment, usually the interview_question
           of slot_template. Present only while the status is unknown.
-      asserted_by:
+      was_derived_from:
         description: >-
-          The Facts that set the status: landed interview answers to the pillar's slots,
-          scan or cloud Facts. Required for every status except unknown.
+          The evidence that set the status (prov:wasDerivedFrom): the Answers to the
+          pillar's slots (asserted_slot is the slot_name) and scanner facts such as a
+          ComponentFact. Required for every status except unknown.
       description:
         description: A short rationale for the status, for the person reading the assessment.
     rules:
@@ -150,7 +150,7 @@ classes:
           slot_conditions:
             assessment_status:
               equals_string: unknown
-      - description: A known status (met, gap, not_applicable) cites the Facts that set it.
+      - description: A known status (met, gap, not_applicable) cites the evidence that set it.
         preconditions:
           slot_conditions:
             assessment_status:
@@ -160,7 +160,7 @@ classes:
                 - not_applicable
         postconditions:
           slot_conditions:
-            asserted_by:
+            was_derived_from:
               required: true
       - description: An agent-proposed assessment leaves unknown only through a person's review.
         preconditions:
