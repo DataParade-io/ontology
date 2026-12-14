@@ -49,13 +49,19 @@ INVALID_REASONS = {
 NIST_PF = "nist_privacy_framework_1_1"
 # Control kinds with no fitting NIST Privacy Framework 1.1 subcategory. Left empty rather
 # than forced (decision of 2026-12-14); change this set only with a reviewed mapping.
+# Ryan confirmed dependency_scanning and input_validation stay unmapped.
 NIST_PF_UNMAPPED = {
     "key_management",
-    "data_classification",
     "monitoring_and_alerting",
     "code_review",
     "dependency_scanning",
     "input_validation",
+}
+# Crosswalk entries Ryan approved on 2026-12-14.
+NIST_PF_APPROVED = {
+    "data_inventory_and_mapping": ["ID.IM-P1"],
+    "privacy_policy": ["GV.PO-P1"],
+    "data_classification": ["ID.IM-P6"],
 }
 # Privacy Framework 1.0 categories and subcategories that 1.1 withdrew or moved
 # (NIST's 1.0 to 1.1 Core mapping). The crosswalk must use the 1.1 ids instead.
@@ -151,6 +157,12 @@ class ControlKindMappingTest(unittest.TestCase):
     def test_nist_privacy_crosswalk_is_left_empty_where_nothing_fits(self):
         unmapped = {kind for kind, entry in MAPPINGS["kinds"].items() if not entry[NIST_PF]}
         self.assertEqual(unmapped, NIST_PF_UNMAPPED)
+
+    def test_nist_privacy_crosswalk_has_the_approved_entries(self):
+        for kind, criteria in NIST_PF_APPROVED.items():
+            with self.subTest(kind=kind):
+                self.assertIn(kind, KINDS)
+                self.assertEqual(MAPPINGS["kinds"][kind][NIST_PF], criteria)
 
     def test_nist_privacy_crosswalk_uses_current_ids(self):
         for kind, entry in MAPPINGS["kinds"].items():

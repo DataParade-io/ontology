@@ -30,6 +30,10 @@ enums:
         description: Encryption keys are created, stored, rotated and revoked in a managed way.
       data_classification:
         description: Data is labelled by sensitivity, so other controls know what to protect.
+      data_inventory_and_mapping:
+        description: >-
+          The systems that process data, and the data they hold and send, are listed and
+          mapped, for example a data flow diagram kept up to date.
       data_retention_and_disposal:
         description: Data is kept only as long as decided and then deleted.
       backup_and_restore:
@@ -74,6 +78,11 @@ enums:
         description: Security and privacy risks are identified and assessed on a schedule.
       privacy_notice:
         description: People are told what personal data is collected and why.
+      privacy_policy:
+        description: >-
+          The organisation has written privacy policies, such as what data it uses and
+          how long it keeps it, and its staff know them. Internal policy, unlike
+          privacy_notice, which tells the people whose data it is.
       consent_management:
         description: Consent is recorded and honoured where processing depends on it.
       data_subject_access:
