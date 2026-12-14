@@ -11,7 +11,8 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `data_action.yaml` | `DataAction` | What an element does with data: collect, store, disclose and so on, with DPV processing terms where they exist (generated) |
 | `dfd3_shape.yaml` | `Dfd3Shape` | DFD3 shape of an element: external entity, process, data store, data flow, boundary (generated) |
 | `boundary_kind.yaml` | `BoundaryKind` | Kind of `Boundary` node (generated) |
-| `threat_status.yaml` | `ThreatStatus` | Status of a `Threat`: unknown, mitigated or open (generated) |
+| `linddun_category.yaml` | `LinddunCategory` | LINDDUN privacy threat categories (L, I, Nr, D, Dd, U, Nc) of a `LinddunThreat` |
+| `threat_status.yaml` | `ThreatStatus` | Status of a `Threat` or `LinddunThreat`: unknown, mitigated or open (generated) |
 | `purpose.yaml` | `Purpose` | Why a flow exists, with W3C DPV purposes as `meaning` / `close_mappings` and the app values that collapse onto each term as `aliases` |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
 | `external_system_category.yaml` | `ExternalSystemCategory` | Rollup bucket for `ExternalSystem` |
@@ -21,6 +22,8 @@ These are often hierarchical (`DataCategory` uses `is_a` on permissible values).
 `data_category.yaml` is generated, not hand-edited. Its values are W3C [DPV](https://w3id.org/dpv) (`dpv:`) and [DPV-PD](https://w3id.org/dpv/pd) (`pd:`) concepts plus DataParade's finer `dpx:` concepts, from the scanner's `patterns/personal-data-taxonomy.yaml`. Regenerate it with `node scripts/data-categories/generate-data-category-catalog.mjs --ontology-data-category-yaml <path to this file>` in the DataParade monorepo ([DATAP-961](https://dataparade.atlassian.net/browse/DATAP-961)).
 
 `stride_category.yaml`, `data_action.yaml`, `dfd3_shape.yaml` and `boundary_kind.yaml` are generated from the scanner too ([DATAP-1005](https://dataparade.atlassian.net/browse/DATAP-1005)), and so is `threat_status.yaml` ([DATAP-1010](https://dataparade.atlassian.net/browse/DATAP-1010)). The scanner has no list of threat statuses in the STRIDE rule pack, so the values come from its `ThreatStatus` type, and the script fails when the pack and the type disagree. Each file's header names the scanner file and git ref it came from. Regenerate all five with `node scripts/ontology-vocabularies/generate-ontology-vocabularies.mjs --scanner <scanner checkout> --ontology-taxonomy-dir <path to this folder>` in the DataParade monorepo. The DFD3 and boundary vocabularies come from scanner branches that are not merged yet, so regenerate them when those merge.
+
+`linddun_category.yaml` is hand-edited, from the LINDDUN PRD in the monorepo and [linddun.org](https://linddun.org), because there is no LINDDUN rule catalog to generate it from yet ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)). Generate it once the catalog exists, as `stride_category.yaml` is.
 
 `purpose.yaml` is hand-edited. `mappings/app_processing_purposes.yaml` maps each of the DataParade app's processing purposes to a `Purpose` value, or marks it as an open question. It is a lookup table, not a LinkML module, so the `taxonomy/*.yaml` globs skip it; `tests/test_purpose_taxonomy.py` keeps it in step with `purpose.yaml`. The reasoning is in [docs/decisions/0.9.0-purposes.md](../docs/decisions/0.9.0-purposes.md) ([DATAP-1037](https://dataparade.atlassian.net/browse/DATAP-1037)).
 
