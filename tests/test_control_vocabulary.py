@@ -42,6 +42,28 @@ INVALID_REASONS = {
     "Control-mapping-text-not-id.yaml": "'Use of cryptography' does not match",
     "Control-unknown-framework.yaml": "'pci_dss' is not one of",
     "Threat-mitigated-by-inline.yaml": "is not of type 'string' in /mitigated_by/0",
+    "Control-nist-privacy-csf-style-id.yaml": "'PR.DS-01' does not match",
+    "Control-nist-privacy-category-only.yaml": "'CT.DM' does not match",
+}
+
+NIST_PF = "nist_privacy_framework_1_1"
+# Control kinds with no fitting NIST Privacy Framework 1.1 subcategory. Left empty rather
+# than forced (decision of 2026-12-14); change this set only with a reviewed mapping.
+NIST_PF_UNMAPPED = {
+    "key_management",
+    "data_classification",
+    "monitoring_and_alerting",
+    "code_review",
+    "dependency_scanning",
+    "input_validation",
+}
+# Privacy Framework 1.0 categories and subcategories that 1.1 withdrew or moved
+# (NIST's 1.0 to 1.1 Core mapping). The crosswalk must use the 1.1 ids instead.
+NIST_PF_1_0_CATEGORIES = {"ID.DE", "PR.AC", "PR.MA", "PR.PT"}
+NIST_PF_1_0_IDS = {
+    "ID.RA-P2", "GV.PO-P3", "GV.PO-P4", "GV.RM-P3", "GV.AT-P3", "GV.AT-P4",
+    "PR.PO-P1", "PR.PO-P2", "PR.PO-P3", "PR.PO-P4", "PR.PO-P6", "PR.PO-P8", "PR.PO-P9", "PR.PO-P10",
+    "PR.DS-P4", "PR.DS-P5", "PR.DS-P6", "PR.DS-P7",
 }
 
 
@@ -105,6 +127,7 @@ class ControlKindMappingTest(unittest.TestCase):
                 self.assertLessEqual(set(entry) - {"family"}, set(FRAMEWORKS))
                 self.assertIn("soc2_tsc_2017", entry)
                 self.assertIn("aws_well_architected_security", entry)
+                self.assertIsInstance(entry[NIST_PF], list)
 
     def test_criteria_match_patterns_and_reference_lists(self):
         patterns = criterion_patterns()
@@ -125,6 +148,23 @@ class ControlKindMappingTest(unittest.TestCase):
             with self.subTest(kind=kind):
                 self.assertTrue(entry["soc2_tsc_2017"])
 
+    def test_nist_privacy_crosswalk_is_left_empty_where_nothing_fits(self):
+        unmapped = {kind for kind, entry in MAPPINGS["kinds"].items() if not entry[NIST_PF]}
+        self.assertEqual(unmapped, NIST_PF_UNMAPPED)
+
+    def test_nist_privacy_crosswalk_uses_current_ids(self):
+        for kind, entry in MAPPINGS["kinds"].items():
+            for criterion in entry[NIST_PF]:
+                with self.subTest(kind=kind, criterion=criterion):
+                    self.assertNotIn(criterion, NIST_PF_1_0_IDS)
+                    self.assertNotIn(criterion.split("-")[0], NIST_PF_1_0_CATEGORIES)
+
+    def test_nist_privacy_crosswalk_has_no_ranking_fields(self):
+        # Vocabulary and crosswalk only: no severity, weight or rank on a kind.
+        for kind, entry in MAPPINGS["kinds"].items():
+            with self.subTest(kind=kind):
+                self.assertEqual(set(entry) - set(FRAMEWORKS), {"family"})
+
     def test_pattern_rejects_lookalikes(self):
         patterns = criterion_patterns()
         for framework, bad in {
@@ -132,6 +172,7 @@ class ControlKindMappingTest(unittest.TestCase):
             "aws_well_architected_security": ["SEC12", "SEC1", "REL09", "SEC08-BP2"],
             "iso_27001_2022_annex_a": ["A.9.1", "8.24", "A.8.240"],
             "nist_csf_2_0": ["PR.DS-1", "XX.DS-01", "pr.ds-01"],
+            NIST_PF: ["PR.DS-01", "PR.DS-P", "PR.DS-P0", "CT.DM", "DE.CM-P1", "ID.IM-P1a", "id.im-p1"],
         }.items():
             for value in bad:
                 with self.subTest(framework=framework, value=value):

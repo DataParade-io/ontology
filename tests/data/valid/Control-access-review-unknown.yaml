@@ -6,6 +6,8 @@ control_kind: access_review
 implementation_status: unknown
 interview_question: Who reviews access to production, and how often?
 framework_mappings:
+  - framework: nist_privacy_framework_1_1
+    criterion: PR.AA-P5
   - framework: soc2_tsc_2017
     criterion: CC6.2
   - framework: aws_well_architected_security

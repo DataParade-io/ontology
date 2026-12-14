@@ -4,6 +4,8 @@ Ticket: [DATAP-1065](https://dataparade.atlassian.net/browse/DATAP-1065). Used b
 
 Drafted by an agent. The framework references are proposals that a person has not reviewed yet (`review_status: proposed` in the lookup table).
 
+Decided 2026-12-14: the [NIST Privacy Framework](https://www.nist.gov/privacy-framework) is the reference for the shared control vocabulary. Each control term carries its matching Privacy Framework subcategory ids as a crosswalk, and none where nothing fits. It is vocabulary and crosswalk only, with no severities and no role in ranking.
+
 ## Decision
 
 One `Control` class in `schema/control.yaml`, which threats, policies and goals all point at by id.
@@ -17,7 +19,7 @@ One `Control` class in `schema/control.yaml`, which threats, policies and goals 
 | Interview question | `interview_question` (the slot LINDDUN threats use) | required when the status is `unknown`, and only then |
 | Scope | `covers` | graph element ids; absent means the whole system |
 | Evidence | `asserted_by`, `finding_refs` (the `Evidenced` mixin), `control_evidence` (the threat records' `ControlEvidence`), `scanner_control_ids` | Facts, Findings and code lines |
-| Framework references | `framework_mappings`: `FrameworkMapping` (`framework`, `criterion`, `mapping_relation`) | `ControlFramework`: `soc2_tsc_2017`, `aws_well_architected_security`, `iso_27001_2022_annex_a`, `nist_csf_2_0` |
+| Framework references | `framework_mappings`: `FrameworkMapping` (`framework`, `criterion`, `mapping_relation`) | `ControlFramework`: `nist_privacy_framework_1_1` (the reference crosswalk), `soc2_tsc_2017`, `aws_well_architected_security`, `iso_27001_2022_annex_a`, `nist_csf_2_0` |
 
 Links to controls:
 
@@ -34,6 +36,13 @@ Links to controls:
 - **Ids and short titles only.** The SOC 2 and Well-Architected reference lists (`Soc2CriteriaSeries`, `WellArchitectedSecurityQuestion`) carry ids and titles DataParade wrote. The AICPA and AWS texts are not copied. A rule per framework checks the shape of `criterion`, so free text cannot creep in.
 - **The default mappings live in a lookup table.** `taxonomy/mappings/control_kind_frameworks.yaml` maps each kind to its family, SOC 2 criteria and Well-Architected questions, as `app_processing_purposes.yaml` does for purposes. ISO/IEC 27001 and NIST CSF lists can be added under their framework keys. The SOC 2 readiness slot templates (DATAP-1062) can read it to find the kinds that bear on each criterion.
 - **Mappings are `related` by default.** A control helps meet a criterion; it rarely satisfies it alone.
+
+## NIST Privacy Framework crosswalk
+
+- **Version 1.1** (NIST CSWP 40). It is the version NIST's Privacy Framework page now presents, and its Core renumbers much of 1.0: for example, 1.0's `PR.AC-P4` is `PR.AA-P5` in 1.1, and `PR.PO-P3` (backups) is `PR.DS-P10`. The value is `nist_privacy_framework_1_1`, so a later version gets its own value instead of silently changing meaning.
+- **Subcategory ids only.** The `FrameworkMapping` rule accepts ids like `ID.IM-P1` or `CT.DM-P10`, not category ids (`CT.DM`) or Cybersecurity Framework ids (`PR.DS-01`). Every id in the lookup table was checked against NIST's 1.1 Core spreadsheet: all 23 are live subcategories, and none is one that 1.1 withdrew or moved. A test keeps the withdrawn and moved 1.0 ids out.
+- **Empty where nothing fits.** Six kinds have no Privacy Framework subcategory: `key_management`, `data_classification`, `monitoring_and_alerting`, `code_review`, `dependency_scanning` and `input_validation`. A test pins that set, so a mapping can only be added deliberately.
+- **No severity or ranking.** The crosswalk is a list of ids per kind. Nothing in it weights, scores or orders controls. Risk ranking stays with [DATAP-916](https://dataparade.atlassian.net/browse/DATAP-916).
 
 ## Not done here
 
@@ -53,3 +62,5 @@ Links to controls:
 4. Is `name` acceptable as the control's title, or should there be a separate `title` slot?
 5. Should `implemented` require evidence, meaning at least one of `asserted_by`, `control_evidence` or `finding_refs`? LinkML rules cannot express "one of these" cleanly, so there is no such rule today.
 6. Should the ontology model operating effectiveness (SOC 2 Type II) or evidence freshness on a control, or is that out of scope?
+7. Three of the six kinds without a Privacy Framework id have borderline candidates that were left out rather than forced: `data_classification` and `ID.IM-P6` (data elements inventoried), `dependency_scanning` and `PR.DS-P8` (software integrity assessed before use), `input_validation` and `CT.DM-P10` (data processing measures tested). Should any of them be added?
+8. There is no control term for data inventory and mapping (`ID.IM-P1` to `ID.IM-P8`) or for privacy policies (`GV.PO-P1`), though DataParade's own graph is an inventory. Should the vocabulary add such terms?

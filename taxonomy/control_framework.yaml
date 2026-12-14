@@ -45,6 +45,14 @@ enums:
         description: >-
           Function, category or subcategory ids such as PR, PR.DS or PR.DS-01. Room for
           mappings; DataParade does not map control kinds to it yet.
+      nist_privacy_framework_1_1:
+        title: NIST Privacy Framework 1.1
+        description: >-
+          The reference crosswalk for the control vocabulary (decided 2026-12-14,
+          DATAP-1065). Subcategory ids of the Privacy Framework 1.1 Core (NIST CSWP 40),
+          such as ID.IM-P1, GV.PO-P1, CT.DM-P1 or PR.DS-P1. Use 1.1 ids, not the 1.0 ids
+          that 1.1 withdrew or moved (for example PR.AC-P4 is PR.AA-P5 in 1.1). A
+          crosswalk only: it carries no severity and plays no part in ranking.
 
   Soc2CriteriaSeries:
     description: >-

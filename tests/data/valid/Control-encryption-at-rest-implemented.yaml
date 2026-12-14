@@ -1,5 +1,5 @@
-# Synthetic. A control the scanner's evidence shows in place, with SOC 2,
-# Well-Architected and ISO/IEC 27001 references.
+# Synthetic. A control the scanner's evidence shows in place, with NIST Privacy
+# Framework, SOC 2, Well-Architected and ISO/IEC 27001 references.
 id: dp:example/control/encryption-at-rest
 name: Encryption at rest for customer databases
 description: The orders and accounts databases use storage encryption with AES-256.
@@ -16,6 +16,8 @@ control_evidence:
     file_path: infra/databases.tf
     line: 42
 framework_mappings:
+  - framework: nist_privacy_framework_1_1
+    criterion: PR.DS-P1
   - framework: soc2_tsc_2017
     criterion: CC6.1
   - framework: soc2_tsc_2017

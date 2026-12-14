@@ -5,8 +5,10 @@ description: >-
   One shared control concept for policies, goals and threat mitigations (DATAP-1065).
   A Control is one organisation's instance of a control kind (encryption_at_rest,
   role_based_access_control, ...) with its implementation status, its evidence and its
-  references to external frameworks: the SOC 2 Trust Services Criteria, the AWS
-  Well-Architected security pillar, and later ISO/IEC 27001 Annex A and NIST CSF.
+  references to external frameworks: the NIST Privacy Framework 1.1 (the reference
+  crosswalk), the SOC 2 Trust Services Criteria, the AWS Well-Architected security
+  pillar, and later ISO/IEC 27001 Annex A and NIST CSF. References are vocabulary
+  crosswalks only: they carry no severity and play no part in ranking.
   Framework references attach to the control, and the control's evidence to the
   control, so one encryption-at-rest control carries a SOC 2 criterion and a
   Well-Architected question at once. Code proves a control is present, never that it
@@ -172,6 +174,15 @@ classes:
           slot_conditions:
             criterion:
               pattern: "^(GV|ID|PR|DE|RS|RC)(\\.[A-Z]{2}(-[0-9]{2})?)?$"
+      - description: A NIST Privacy Framework 1.1 id is a subcategory id, for example ID.IM-P1, CT.DM-P10 or PR.DS-P1.
+        preconditions:
+          slot_conditions:
+            framework:
+              equals_string: nist_privacy_framework_1_1
+        postconditions:
+          slot_conditions:
+            criterion:
+              pattern: "^(ID|GV|CT|CM|PR)\\.[A-Z]{2}-P[1-9][0-9]?$"
 
   ControlReferencing:
     mixin: true
@@ -218,8 +229,8 @@ slots:
     description: The external framework of the criterion.
   criterion:
     description: >-
-      The criterion's id in its framework, for example CC6.1, SEC08 or A.8.24. Ids
-      only, never the framework's text.
+      The criterion's id in its framework, for example PR.DS-P1, CC6.1, SEC08 or
+      A.8.24. Ids only, never the framework's text.
   mapping_relation:
     range: MappingRelation
     ifabsent: string(related)
