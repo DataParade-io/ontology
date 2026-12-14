@@ -1,0 +1,109 @@
+# DataParade app property-panel purposes -> ontology Purpose (taxonomy/purpose.yaml).
+# Not a LinkML schema: a lookup table for the app's migration (DATAP-1037).
+# Reasoning and the questions for Ryan: docs/decisions/0.9.0-purposes.md.
+# tests/test_purpose_taxonomy.py checks this file against taxonomy/purpose.yaml.
+#
+# kind:
+#   same           the app value is already an ontology value
+#   new_term       added to the ontology in 0.9.0 under the app's name
+#   collapse       maps onto an ontology value with another name (listed in its aliases)
+#   open_question  not decided; purpose is null and the app keeps the value until Ryan decides.
+#                  proposed is a suggestion only, not a mapping.
+app_source:
+  repository: DataParade-io/dataparade
+  file: backend/src/config/property-definitions.ts
+  field: processingPurposes
+  checked_at: [main@eaf679920f, develop@059aa598fd, feat/mcp-milestone-1@86026c373a]
+  count: 31
+mappings:
+  authentication: {kind: new_term, purpose: authentication}
+  service_provision: {kind: same, purpose: service_provision}
+  customer_support: {kind: new_term, purpose: customer_support}
+  payment_processing: {kind: new_term, purpose: payment_processing}
+  fraud_prevention: {kind: new_term, purpose: fraud_prevention}
+  analytics: {kind: same, purpose: analytics}
+  marketing: {kind: same, purpose: marketing}
+  advertising: {kind: new_term, purpose: advertising}
+  development_testing:
+    kind: open_question
+    purpose: null
+    proposed: debugging
+    question: >-
+      DPV has no development or testing purpose. Is copying data into development and test
+      environments its own purpose (a new term with no DPV meaning), or does it fold into
+      debugging or research?
+  debugging: {kind: same, purpose: debugging}
+  security_monitoring: {kind: collapse, purpose: security}
+  compliance:
+    kind: open_question
+    purpose: null
+    proposed: compliance_management (new, dpv:OrganisationComplianceManagement)
+    question: >-
+      The app has both compliance and legal_compliance. If compliance means internal policy and
+      certification work (SOC 2, ISO 27001), it is dpv:OrganisationComplianceManagement and needs
+      a new term; if it means the law, it collapses into legal_obligation. Which did the app intend?
+  audit:
+    kind: open_question
+    purpose: null
+    proposed: compliance_management, or record_keeping (new, dpv:RecordManagement)
+    question: >-
+      DPV has no audit purpose. Audit logs fit dpv:RecordManagement; external audits fit
+      dpv:OrganisationComplianceManagement. Which, or both?
+  data_migration:
+    kind: open_question
+    purpose: null
+    proposed: remove; use the purpose the migrated data already has
+    question: >-
+      Migration is an operation, not a purpose (DPV models moving data as a processing action).
+      Drop it from the panel and migrate stored values to the flow's real purpose (unspecified
+      when unknown), or keep it as a new term?
+  backup_recovery: {kind: new_term, purpose: backup_recovery}
+  research: {kind: same, purpose: research}
+  infrastructure_management: {kind: collapse, purpose: technical_service_provision}
+  hosting_services: {kind: collapse, purpose: technical_service_provision}
+  data_storage:
+    kind: open_question
+    purpose: null
+    proposed: technical_service_provision
+    question: >-
+      Storing is a data action (DataAction store), not a purpose. Collapse into
+      technical_service_provision, or drop and use the purpose the stored data serves?
+  email_delivery:
+    kind: open_question
+    purpose: null
+    proposed: transactional_messaging
+    question: >-
+      An email provider can carry transactional mail, marketing mail, or both. Collapse into
+      transactional_messaging (and let direct_marketing be set separately), or keep a
+      channel-level term?
+  security: {kind: same, purpose: security}
+  user_insights:
+    kind: open_question
+    purpose: null
+    proposed: analytics
+    question: >-
+      Session recording and behaviour tools (dpv:ServiceUsageAnalytics) or customer profiling
+      (dpv:CustomerRelationshipManagement, dpv:Personalisation)? Collapse into analytics?
+  performance_monitoring: {kind: new_term, purpose: performance_monitoring}
+  customer_management: {kind: new_term, purpose: customer_management}
+  sales_automation:
+    kind: open_question
+    purpose: null
+    proposed: customer_management
+    question: >-
+      Sales tools manage customer relationships (dpv:CustomerRelationshipManagement, under
+      customer_management) but also sell (dpv:SellProducts, under marketing in some readings).
+      Collapse into customer_management?
+  legal_compliance: {kind: collapse, purpose: legal_obligation}
+  transactional_emails: {kind: collapse, purpose: transactional_messaging}
+  marketing_communications: {kind: collapse, purpose: direct_marketing}
+  backup_services: {kind: collapse, purpose: backup_recovery}
+  disaster_recovery: {kind: collapse, purpose: backup_recovery}
+  other:
+    kind: open_question
+    purpose: null
+    proposed: keep in the app only
+    question: >-
+      other means a purpose is known but not in the list; unspecified means nobody has asserted
+      one. They must not merge. Add other to the ontology (with a required free-text note), or
+      keep it app-only and map it to unspecified on export?
