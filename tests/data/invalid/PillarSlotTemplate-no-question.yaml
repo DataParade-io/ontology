@@ -1,0 +1,5 @@
+# Synthetic. Every slot template carries the question the interview asks.
+slot_name: wa_rel_example
+pillar: reliability
+slot_target: system
+value_kind: text

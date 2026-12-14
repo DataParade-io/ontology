@@ -1,0 +1,6 @@
+# Synthetic. Well-Architected slot names start with wa_ and a pillar code.
+slot_name: rel_recovery_time_objective
+pillar: reliability
+slot_target: system
+value_kind: duration
+interview_question: How long can the system be down?

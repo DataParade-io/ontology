@@ -1,0 +1,8 @@
+# Synthetic. A known assessment must not carry an interview question.
+id: dp:example/wa/assessment/x
+pillar: reliability
+assessment_status: met
+source: interview
+was_derived_from:
+  - dp:example/answer/rto-answer
+interview_question: How long can the system be down?
