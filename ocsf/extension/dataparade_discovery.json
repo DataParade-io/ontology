@@ -6,7 +6,7 @@
   "description": "OCSF extension for DataParade Fact records (named Discovery before ontology 0.9.0) — sourced graph-fact assertions distinct from OCSF Finding security events. The extension, class and record_kind names keep the word discovery for existing consumers.",
   "extends": "base",
   "ocsf_base_version": "1.7.0",
-  "linkml_ontology_version": "0.8.0",
+  "linkml_ontology_version": "0.9.0",
   "profiles": ["architecture_privacy"],
   "categories": [
     {

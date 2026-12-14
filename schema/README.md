@@ -5,33 +5,38 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | File | Contents |
 |------|----------|
 | `ontology.yaml` | Root schema (imports the modules below) |
-| `core.yaml` | `NamedThing`, `Discovery`, `Finding`, `Evidenced`, `Association`, shared slots |
+| `core.yaml` | `NamedThing`, `Fact` (and deprecated `Discovery`), `FactSource`, `Finding`, `Evidenced`, `Association`, shared slots |
 | `static.yaml` | `System`, `Actor`, `ExternalSystem`, `Container`, `Component` |
 | `portfolio.yaml` | `Scope`, `in_portfolio` |
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
 | `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
-| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
+| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `threat.yaml` | `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `ControlEvidence` |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
-`CodeElement` is omitted for v1 (use `Discovery.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
+`CodeElement` is omitted for v1 (use `Fact.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
 
-## Discovery vs Finding (not synonyms)
+## Fact vs Finding (not synonyms)
 
 | Name | Means | In ontology? |
 |------|--------|----------------|
-| **Discovery** | **Sourced assertion of a graph fact** — a learning record with mandatory immutable `source` ∈ {`scan`, `cloud`, `interview`}. Asserts an entity or association (`asserts`); optional `asserted_slot` / `asserted_value` for attribute fills. Entities (`System`, `Actor`, `SendsDataTo`, …) stay entities — not subclasses of Discovery. | Yes — class `Discovery` |
-| **Finding** | Security-event / OCSF-ish record (GuardDuty, Security Lake, etc.). Not scanner output or interview answers. Do **not** map Discovery → Finding. | Yes — class `Finding` |
-| Kanbus issue type **"finding"** | Gold-review cards. Neither Discovery nor OCSF Finding. | No — docs quarantine only |
+| **Fact** | **Sourced assertion of a graph fact** — a learning record with mandatory immutable `source` (`FactSource`: `scan`, `cloud`, `ai`, `agent`, `interview`, `review`). Asserts an entity or association (`asserts`); optional `asserted_slot` / `asserted_value` for attribute fills. Entities (`System`, `Actor`, `SendsDataTo`, …) stay entities — not subclasses of Fact. Called **Discovery** before 0.9.0; on the OCSF wire it is still an *Architecture Discovery* record. | Yes — class `Fact` (`Discovery` is a deprecated alias) |
+| **Finding** | Security-event / OCSF-ish record (GuardDuty, Security Lake, etc.). Not scanner output or interview answers. Do **not** map Fact → Finding. | Yes — class `Finding` |
+| Kanbus issue type **"finding"** | Gold-review cards. Neither Fact nor OCSF Finding. | No — docs quarantine only |
 
-Graph facts cite supporting Discoveries via `asserted_by` on the `Evidenced` mixin. Security-event citations use `finding_refs` → `Finding`.
+Graph facts cite supporting Facts via `asserted_by` on the `Evidenced` mixin. Security-event citations use `finding_refs` → `Finding`.
 
-### Discovery source rules (0.2+)
+`ScanFact` and its subclasses (`ComponentFact`, `DataFlowFact`, `DataItemFact`, `Threat`) are the scanner's records of what it found, with their own provenance. They are not subclasses of `Fact` (an open question in [docs/decisions/0.9.0-fact-source.md](../docs/decisions/0.9.0-fact-source.md)).
 
-- `source` is **immutable after create** — never retcon `interview` → `scan`. Corrections use a new `Discovery` with `supersedes`.
-- Interview-sourced Discoveries require human `reviewer` + `raw_evidence_ref` to land in living KB.
-- Scan-sourced identity wins conflicts; interview/cloud assertions that would rewrite scan-known identity → escalate, do not land.
+### Fact source rules (0.2+, sources extended in 0.9.0)
+
+- `source` is **immutable after create** — never retcon `interview` → `scan`. Corrections use a new `Fact` with `supersedes`.
+- Each source names the activity that generates it: `scan` → `ScanRun`, `cloud` → `CloudObservation`, `ai` → `InferenceRun`, `agent` → `AgentSession`, `interview` → `InterviewSession`, `review` → `ReviewSession`.
+- Interview-sourced Facts require human `reviewer` + `raw_evidence_ref` to land in living KB.
+- Agent-sourced Facts require human `reviewer` + `reviewed_at` (a rule on `Fact`); the agent only proposes. Accepting the proposal does not change the source.
+- Scan-sourced identity wins conflicts; interview, cloud, agent or ai assertions that would rewrite scan-known identity → escalate, do not land.
+- For attribute values, stores usually let a person (`interview`, `review`) win over `agent`, and `agent` win over `scan`, `cloud` and `ai`. That is store policy, not schema. See [docs/decisions/0.9.0-fact-source.md](../docs/decisions/0.9.0-fact-source.md), which also maps the app's provenance values onto `FactSource`.
 
 ## Edges
 
@@ -60,13 +65,14 @@ A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATA
 
 | DataParade | PROV |
 |------------|------|
-| `ScanRun`, `CloudObservation`, `InterviewSession`, `ReviewSession` | `prov:Activity` (one per `DiscoverySource` value, plus review) |
-| CLI, AI inference (`SoftwareAgent`); a person (`PersonAgent`) | `prov:SoftwareAgent`, `prov:Person` |
+| `ScanRun`, `CloudObservation`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` | `prov:Activity` (one per `FactSource` value) |
+| `InferenceRun.was_informed_by` | `prov:wasInformedBy` (the `ScanRun` it read) |
+| CLI, AI inference, a coding agent over MCP (`SoftwareAgent`); a person (`PersonAgent`) | `prov:SoftwareAgent`, `prov:Person` |
 | Pattern catalog, interview skill | `prov:Plan`, via `prov:qualifiedAssociation` / `prov:hadPlan` |
 | `Rule` (scanner rule, id `<pack>/<rule>`); `ScanFact.produced_by_rules` | `prov:Plan`; shortcut for the `prov:hadPlan` of the association of the generating `ScanRun` (optional, multivalued) |
 | `ComponentFact`, `DataFlowFact`, `DataItemFact` | `prov:Entity`, `prov:wasGeneratedBy` a `ScanRun`, `prov:wasDerivedFrom` their `SourceRegion`s |
 | `Answer` | `prov:Entity`, `prov:wasAttributedTo` a person, `prov:wasRevisionOf` the earlier answer |
-| `Discovery.asserted_at` / `supersedes` / `asserted_by` | `prov:generatedAtTime` / `prov:wasRevisionOf` / `prov:wasDerivedFrom` |
+| `Fact.asserted_at` / `supersedes` / `asserted_by` | `prov:generatedAtTime` / `prov:wasRevisionOf` / `prov:wasDerivedFrom` |
 | `has_data` | `dpv:hasData`, values from the DataCategory (W3C DPV) vocabulary |
 
 Code, infrastructure as code (Terraform) and cloud APIs share this model; `evidence_channel` on a fact or source region says which one the evidence came from.
