@@ -13,6 +13,8 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `DerivationRun`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `threat.yaml` | `ThreatRecord` (the shared pattern), `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `LinddunThreat` (one LINDDUN category on an element or the whole diagram, with `property_evidence` and, on `U`, `Nr` and `Nc` threats, `interview_question`), `ControlEvidence`, `PropertyEvidence` |
+| `interview_goal.yaml` | `SlotTemplate`: a slot an interview goal adds (`slot_name` = the `asserted_slot` of its answers, `slot_target`, `value_kind`, `interview_question`) ([DATAP-1062](https://dataparade.atlassian.net/browse/DATAP-1062)) |
+| `well_architected.yaml` | Well-Architected goal ([DATAP-1063](https://dataparade.atlassian.net/browse/DATAP-1063)): `WellArchitectedPractice` (a best practice tied to a `pillar`), `PillarSlotTemplate` (a design question per pillar), `PillarAssessment` (status unknown, met, gap or not applicable, with `interview_question` while unknown and `was_derived_from` evidence) |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Fact.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
