@@ -1,0 +1,78 @@
+id: https://w3id.org/dataparade/ontology/taxonomy/control-kind
+name: dataparade_control_kind
+title: ControlKind vocabulary
+description: >-
+  The control terms that policies, the SOC 2 readiness goal, the Well-Architected
+  security pillar and threat mitigations share (DATAP-1065). Hand-edited. A control
+  kind is what a control does, for example encryption_at_rest; a Control is one
+  organisation's instance of it, with its own status and evidence. Each kind's family
+  and its SOC 2 and Well-Architected references are in
+  mappings/control_kind_frameworks.yaml.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  ControlKind:
+    description: What a control does. One value per control.
+    permissible_values:
+      encryption_at_rest:
+        description: Stored data is encrypted, for example a database or bucket with AES-256 turned on.
+      encryption_in_transit:
+        description: Data is encrypted on the wire, for example TLS on every flow.
+      key_management:
+        description: Encryption keys are created, stored, rotated and revoked in a managed way.
+      data_classification:
+        description: Data is labelled by sensitivity, so other controls know what to protect.
+      data_retention_and_disposal:
+        description: Data is kept only as long as decided and then deleted.
+      backup_and_restore:
+        description: Data is backed up and restores are tested.
+      role_based_access_control:
+        description: >-
+          Access is granted to roles, not people one by one, for example only the ops
+          role can read production.
+      least_privilege:
+        description: Each identity has only the permissions it needs.
+      access_review:
+        description: Access rights are reviewed on a schedule and removed when no longer needed.
+      multi_factor_authentication:
+        description: People sign in with more than one factor.
+      secrets_management:
+        description: Credentials and keys are kept in a secrets store, not in code or config.
+      network_segmentation:
+        description: Networks are split so that a component reaches only what it needs.
+      environment_separation:
+        description: Production is separate from development and test.
+      vulnerability_management:
+        description: Systems are scanned and patched for known vulnerabilities.
+      audit_logging:
+        description: Security-relevant actions, such as reads of sensitive records, are logged.
+      monitoring_and_alerting:
+        description: Logs and metrics are watched and raise alerts on security events.
+      incident_response:
+        description: There is a practised plan for handling security incidents.
+      change_management:
+        description: Changes are reviewed, approved and tested before they reach production.
+      code_review:
+        description: A second person reviews code changes before they merge.
+      dependency_scanning:
+        description: Third-party dependencies are checked for known vulnerabilities.
+      input_validation:
+        description: Inputs are checked so that processing is complete and accurate.
+      vendor_risk_review:
+        description: Vendors and sub-processors are reviewed before use and on a schedule.
+      security_awareness_training:
+        description: People are trained on security and privacy duties.
+      risk_assessment:
+        description: Security and privacy risks are identified and assessed on a schedule.
+      privacy_notice:
+        description: People are told what personal data is collected and why.
+      consent_management:
+        description: Consent is recorded and honoured where processing depends on it.
+      data_subject_access:
+        description: People can see, correct and delete their personal data.
