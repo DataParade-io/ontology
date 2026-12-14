@@ -86,8 +86,11 @@ slots:
     range: string
     pattern: "^[a-z][a-z0-9_]*$"
     description: >-
-      The token answers use as asserted_slot, in snake case and prefixed by the goal, for
-      example wa_rel_recovery_time_objective. Stable: renaming it orphans landed answers.
+      The token answers use as asserted_slot, in snake case. A slot the goal adds takes the
+      goal's prefix, for example wa_rel_recovery_time_objective; a slot that asks for an
+      existing shared ontology slot keeps that slot's name, for example purpose, so its
+      answers land on the same slot as answers from other goals. Stable: renaming it
+      orphans landed answers.
   slot_target:
     range: SlotTarget
     required: true

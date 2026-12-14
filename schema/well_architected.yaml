@@ -80,14 +80,13 @@ classes:
       - PillarScoped
     description: >-
       A design question of the Well-Architected goal: a slot template that belongs to one
-      pillar and cites the practices its answer is evidence for. Slot names start with wa_
-      and a pillar code (ops, sec, rel, perf, cost, sus), for example
-      wa_rel_recovery_time_objective. An answer lands as a Fact with that asserted_slot.
+      pillar and cites the practices its answer is evidence for. A new slot's name starts
+      with wa_ and the code of its pillar (ops, sec, rel, perf, cost, sus), for example
+      wa_rel_recovery_time_objective; a slot that asks for an existing shared ontology slot,
+      such as purpose, keeps that slot's name. An answer lands as a Fact with that
+      asserted_slot.
     slots:
       - practices
-    slot_usage:
-      slot_name:
-        pattern: "^wa_(ops|sec|rel|perf|cost|sus)_[a-z0-9_]+$"
 
   PillarAssessment:
     is_a: ProvenanceEntity

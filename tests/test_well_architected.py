@@ -51,11 +51,35 @@ INVALID_REASONS = {
     "PillarAssessment-no-source.yaml": "'source' is a required property",
     "PillarAssessment-known-status.yaml": "'known' is not one of",
     "PillarSlotTemplate-enum-without-value-enum.yaml": "'value_enum' is a required property",
-    "PillarSlotTemplate-slot-name-prefix.yaml": "does not match",
+    "PillarSlotTemplate-slot-name-not-snake-case.yaml": "does not match",
     "PillarSlotTemplate-no-question.yaml": "'interview_question' is a required property",
     "PillarSlotTemplate-no-pillar.yaml": "'pillar' is a required property",
     "WellArchitectedPractice-unknown-framework.yaml": "'oracle' is not one of",
 }
+
+
+GOAL_MODULES = ("/interview_goal", "/well_architected")
+
+
+def shared_slot_names():
+    """Slots of the ontology that a goal slot may reuse: all but the goal modules' own."""
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    view = SchemaView(str(ROOT / "schema" / "ontology.yaml"))
+    return {name for name, slot in view.all_slots().items() if not (slot.from_schema or "").endswith(GOAL_MODULES)}
+
+
+def slot_name_problem(template, shared):
+    """Why a PillarSlotTemplate's slot_name breaks the naming rule, or None."""
+    name = template["slot_name"]
+    if name.startswith("wa_"):
+        code = name.split("_")[1]
+        if PILLAR_CODES.get(code) != template["pillar"]:
+            return f"{name}: wa_{code}_ is not the prefix of pillar {template['pillar']}"
+        return None
+    if name not in shared:
+        return f"{name}: a new slot needs the wa_<pillar>_ prefix; only existing shared slots keep their name"
+    return None
 
 
 def linkml_validate(target_class, path):
@@ -96,13 +120,9 @@ class StarterSlotTemplatesTest(unittest.TestCase):
             with self.subTest(pillar=pillar):
                 self.assertGreaterEqual(sum(t["pillar"] == pillar for t in TEMPLATES), 2)
 
-    def test_slot_names_are_unique_and_carry_their_pillar_code(self):
+    def test_slot_names_are_unique(self):
         names = [t["slot_name"] for t in TEMPLATES]
         self.assertEqual(len(names), len(set(names)))
-        for t in TEMPLATES:
-            with self.subTest(slot=t["slot_name"]):
-                code = t["slot_name"].split("_")[1]
-                self.assertEqual(PILLAR_CODES[code], t["pillar"])
 
     def test_templates_cite_practices_of_their_pillar(self):
         for t in TEMPLATES:
@@ -151,6 +171,31 @@ class WellArchitectedValidationTest(unittest.TestCase):
             if t.get("value_enum"):
                 with self.subTest(slot=t["slot_name"]):
                     self.assertIn(t["value_enum"], enums)
+
+    def test_slot_names_follow_the_naming_rule(self):
+        shared = shared_slot_names()
+        examples = [yaml.safe_load(p.read_text()) for p in sorted((DATA / "valid").glob("PillarSlotTemplate-*.yaml"))]
+        for t in TEMPLATES + examples:
+            with self.subTest(slot=t["slot_name"]):
+                self.assertIsNone(slot_name_problem(t, shared))
+
+    def test_naming_rule_cases(self):
+        shared = shared_slot_names()
+        self.assertIn("purpose", shared)
+        self.assertNotIn("pillar", shared)
+        allowed = [("wa_rel_recovery_time_objective", "reliability"), ("purpose", "security"), ("data_categories", "security")]
+        refused = [
+            ("rel_recovery_time_objective", "reliability"),
+            ("wa_cost_recovery_time_objective", "reliability"),
+            ("wa_xyz_example", "reliability"),
+            ("pillar", "reliability"),
+        ]
+        for name, pillar in allowed:
+            with self.subTest(allowed=name):
+                self.assertIsNone(slot_name_problem({"slot_name": name, "pillar": pillar}, shared))
+        for name, pillar in refused:
+            with self.subTest(refused=name):
+                self.assertIsNotNone(slot_name_problem({"slot_name": name, "pillar": pillar}, shared))
 
     def test_invalid_examples_fail_for_their_reason(self):
         for name, reason in INVALID_REASONS.items():
