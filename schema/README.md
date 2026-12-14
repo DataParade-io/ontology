@@ -13,6 +13,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `DerivationRun`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `threat.yaml` | `ThreatRecord` (the shared pattern), `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `LinddunThreat` (one LINDDUN category on an element or the whole diagram, with `property_evidence` and, on `U`, `Nr` and `Nc` threats, `interview_question`), `ControlEvidence`, `PropertyEvidence` |
+| `control.yaml` | `Control` (one control with `control_kind`, `control_family`, `implementation_status`, `interview_question` while unknown, evidence and `framework_mappings`), `FrameworkMapping`, `ControlReferencing` (mixin for policies and goals), `mitigated_by` on `ThreatRecord`. See [docs/decisions/control-vocabulary.md](../docs/decisions/control-vocabulary.md) |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Fact.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
