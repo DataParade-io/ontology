@@ -96,6 +96,21 @@ class ProvenanceMethodWireTest(unittest.TestCase):
         self.assertTrue(errors(record("scan", provenance_method="guessed")))
 
 
+@unittest.skipUnless(shutil.which("gen-shacl") and shutil.which("gen-owl"), "linkml generators not installed")
+class ProvenanceMethodRdfCommentTest(unittest.TestCase):
+    def test_sentence_reaches_rdfs_comment_and_shacl_description(self):
+        for command, predicate in (
+            (["gen-owl", "--metadata-profile", "rdfs"], "rdfs:comment"),
+            (["gen-shacl"], "sh:description"),
+        ):
+            with self.subTest(generator=command[0]):
+                result = subprocess.run([*command, "schema/ontology.yaml"], capture_output=True, text=True, cwd=ROOT)
+                self.assertEqual(result.returncode, 0, result.stderr[-500:])
+                lines = [line for line in result.stdout.splitlines() if SEPARATION in line]
+                self.assertTrue(lines)
+                self.assertTrue(all(predicate in line for line in lines))
+
+
 @unittest.skipUnless(LINKML, "linkml CLI not installed (pip install -r requirements.txt)")
 class ProvenanceMethodInvalidReasonTest(unittest.TestCase):
     def test_invalid_examples_fail_for_their_reason(self):
