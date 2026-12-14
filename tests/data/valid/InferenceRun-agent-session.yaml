@@ -1,0 +1,5 @@
+# Synthetic. AI inference is a kind of AgentSession, so it generates source agent.
+label: example inference run
+fact_source: agent
+was_informed_by:
+  - dp:scan/run/example-0001

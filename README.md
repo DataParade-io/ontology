@@ -4,7 +4,7 @@ Public **LinkML** schema, **taxonomy**, and **catalog** for DataParade architect
 
 Instance knowledge, ingest, diagram generation, and customer-specific aliases stay in closed intelligence (Papyrus); this repo is the public contract.
 
-**Fact** (sourced assertion of a graph fact — `scan` | `cloud` | `ai` | `agent` | `interview` | `review`; called **Discovery** before 0.9.0) and **Finding** (security-event / OCSF-ish) are different types — not synonyms.
+**Fact** (sourced assertion of a graph fact — `scan` | `cloud` | `agent` | `interview` | `review`, with `ai` a deprecated alias of `agent`; called **Discovery** before 0.9.0) and **Finding** (security-event / OCSF-ish) are different types — not synonyms.
 
 Prefer the full word **vocabulary** in prose. The folder for controlled term sets is **`taxonomy/`**.
 
@@ -41,7 +41,7 @@ Pushes to `main` run [Semantic Release](https://github.com/semantic-release/sema
 
 ## Status
 
-Schema **0.9.0** ([DATAP-1037](https://dataparade.atlassian.net/browse/DATAP-1037)): `Discovery` is now `Fact`, and its source enum `FactSource` adds `agent` (coding agent over MCP, reviewed by a person), `ai` and `review`, with matching `AgentSession` and `InferenceRun` activities. `System.in_scope` is text. `Purpose` grows to 19 DPV-grounded values reconciled with the app. OCSF artifacts carry the schema version. See the [migration note](docs/migrations/0.9.0.md).
+Schema **0.9.0** ([DATAP-1037](https://dataparade.atlassian.net/browse/DATAP-1037)): `Discovery` is now `Fact`, and its source enum `FactSource` adds `agent` (a model's proposal, reviewed by a person; `ai` is a deprecated alias, pending confirmation) and `review`, with matching `AgentSession` and `InferenceRun` activities. `System.in_scope` is text. `Purpose` grows to 19 DPV-grounded values reconciled with the app. OCSF artifacts carry the schema version. See the [migration note](docs/migrations/0.9.0.md).
 
 Schema **0.5.0** ([DATAP-952](https://dataparade.atlassian.net/browse/DATAP-952)): provenance follows **W3C PROV-O**. `schema/provenance.yaml` models scans, cloud observations, interviews and reviews as `prov:Activity`, the CLI, AI inference and people as `prov:Agent`, and facts, answers, source revisions and source regions as `prov:Entity`. `Discovery` and its slots carry PROV mappings (`asserted_at` = `prov:generatedAtTime`, `supersedes` = `prov:wasRevisionOf`, `asserted_by` ⊂ `prov:wasDerivedFrom`), and Discovery gains `was_generated_by`. Data categories stay W3C DPV concepts (0.4.0, [DATAP-961](https://dataparade.atlassian.net/browse/DATAP-961)) and are linked with `dpv:hasData`. The CLI writes instances as JSON-LD in `provenance.jsonld`.
 

@@ -50,7 +50,7 @@ def record(source, **payload):
 
 REVIEW = {"reviewer": "person:example-reviewer", "reviewed_at": "2026-01-02T00:00:00Z"}
 INTERVIEW = {**REVIEW, "raw_evidence_ref": "evidence/example-transcript.md", "brief_sha": SHA, "skill_sha": SHA}
-VALID_PAYLOAD = {"scan": {}, "cloud": {}, "ai": {}, "agent": REVIEW, "interview": INTERVIEW, "review": REVIEW}
+VALID_PAYLOAD = {"scan": {}, "cloud": {}, "agent": REVIEW, "ai": {}, "interview": INTERVIEW, "review": REVIEW}
 
 
 def errors(instance):
@@ -87,6 +87,25 @@ class OcsfFactRecordTest(unittest.TestCase):
             with self.subTest(missing=missing):
                 payload = {k: v for k, v in REVIEW.items() if k != missing}
                 self.assertTrue(errors(record("agent", **payload)))
+
+    def test_deprecated_sources_name_a_live_replacement(self):
+        values = CORE["enums"]["FactSource"]["permissible_values"]
+        for source, pv in values.items():
+            if not (pv or {}).get("deprecated"):
+                continue
+            with self.subTest(source=source):
+                replacement = pv.get("deprecated_element_has_exact_replacement")
+                self.assertIn(replacement, values)
+                self.assertFalse((values[replacement] or {}).get("deprecated"))
+                wire = SCHEMA["properties"]["dataparade"]["properties"]["source"]["description"]
+                self.assertIn(f"{source} is a deprecated alias of {replacement}", wire)
+                manifest = MANIFEST["types"]["dataparade_discovery_t"]["attributes"]["source"]["description"]
+                self.assertIn(f"{source} is a deprecated alias of {replacement}", manifest)
+
+    def test_ai_is_a_deprecated_alias_of_agent(self):
+        ai = CORE["enums"]["FactSource"]["permissible_values"]["ai"]
+        self.assertEqual(ai.get("deprecated_element_has_exact_replacement"), "agent")
+        self.assertEqual(errors(record("ai")), [], "legacy unreviewed ai records stay valid")
 
     def test_interview_fact_still_needs_its_pins(self):
         payload = {k: v for k, v in INTERVIEW.items() if k != "skill_sha"}

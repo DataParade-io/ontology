@@ -1,5 +1,6 @@
-# Synthetic. An AI inference proposal kept in the answers layer (DATAP-894).
+# Synthetic. ai is a deprecated alias of agent (pending Ryan's confirmation, DATAP-1037).
 # id is omitted: LinkML 1.12 JSON Schema validation rejects it on Fact (also on 0.8.0 Discovery).
+# Legacy ai records have no reviewer and must stay valid; the agent review rule does not apply.
 source: ai
 asserted_at: "2026-01-01T10:00:00Z"
 asserts: dp:example/flow/flow_0002
