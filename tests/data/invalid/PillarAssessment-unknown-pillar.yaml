@@ -1,0 +1,5 @@
+# Synthetic. availability is not a pillar (it belongs to reliability).
+id: dp:example/wa/assessment/x
+pillar: availability
+assessment_status: unknown
+source: derived

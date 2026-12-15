@@ -1,0 +1,9 @@
+# Synthetic. A slot that asks for an existing shared ontology slot keeps its name (purpose),
+# without the wa_ prefix, so its answers land on the same slot as other goals' answers.
+slot_name: purpose
+pillar: security
+label: Why data leaves the system
+slot_target: flow
+value_kind: enum
+value_enum: Purpose
+interview_question: Why does this service send data to that vendor?

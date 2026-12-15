@@ -13,6 +13,8 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `boundary_kind.yaml` | `BoundaryKind` | Kind of `Boundary` node (generated) |
 | `linddun_category.yaml` | `LinddunCategory` | LINDDUN privacy threat categories (L, I, Nr, D, Dd, U, Nc) of a `LinddunThreat` |
 | `threat_status.yaml` | `ThreatStatus` | Status of a `Threat` or `LinddunThreat`: unknown, mitigated or open (generated) |
+| `well_architected_pillar.yaml` | `WellArchitectedPillar` | The six cloud-neutral Well-Architected pillars, mapped to the AWS, Azure and Google Cloud frameworks |
+| `pillar_assessment_status.yaml` | `PillarAssessmentStatus` | Status of a `PillarAssessment`: unknown, met, gap, not applicable |
 | `threat_triage_status.yaml` | `ThreatTriageStatus` | Triage status a person sets on a `Threat` or `LinddunThreat`: proposed, confirmed, accepted risk, not applicable, false positive |
 | `control_kind.yaml` | `ControlKind` | Control terms shared by policies, goals and threat mitigations: encryption at rest, role-based access control, access review, … |
 | `control_family.yaml` | `ControlFamily` | Family of a `Control`: identity and access, data protection, change management, … |
@@ -32,6 +34,7 @@ These are often hierarchical (`DataCategory` uses `is_a` on permissible values).
 `linddun_category.yaml` is hand-edited, from the LINDDUN PRD in the monorepo and [linddun.org](https://linddun.org), because there is no LINDDUN rule catalog to generate it from yet ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)). Generate it once the catalog exists, as `stride_category.yaml` is. `threat_triage_status.yaml` is hand-edited too, from the PRD's threat lifecycle: it holds what a person decides, which no scanner type has.
 
 The four `control_*.yaml` files are hand-edited ([DATAP-1065](https://dataparade.atlassian.net/browse/DATAP-1065)). `mappings/control_kind_frameworks.yaml` gives each `ControlKind` its family and its NIST Privacy Framework 1.1 (the reference crosswalk, empty where no subcategory fits), SOC 2 and Well-Architected references; `tests/test_control_vocabulary.py` keeps it in step with the vocabularies. The framework files hold ids and titles DataParade wrote, never the frameworks' criteria text. The reasoning is in [docs/decisions/control-vocabulary.md](../docs/decisions/control-vocabulary.md).
+`linddun_category.yaml` is hand-edited, from the LINDDUN PRD in the monorepo and [linddun.org](https://linddun.org), because there is no LINDDUN rule catalog to generate it from yet ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)). Generate it once the catalog exists, as `stride_category.yaml` is. `threat_triage_status.yaml` is hand-edited too, from the PRD's threat lifecycle: it holds what a person decides, which no scanner type has.
 
 `purpose.yaml` is hand-edited. `mappings/app_processing_purposes.yaml` maps each of the DataParade app's processing purposes to a `Purpose` value, or marks it as an open question. It is a lookup table, not a LinkML module, so the `taxonomy/*.yaml` globs skip it; `tests/test_purpose_taxonomy.py` keeps it in step with `purpose.yaml`. The reasoning is in [docs/decisions/0.9.0-purposes.md](../docs/decisions/0.9.0-purposes.md) ([DATAP-1037](https://dataparade.atlassian.net/browse/DATAP-1037)).
 

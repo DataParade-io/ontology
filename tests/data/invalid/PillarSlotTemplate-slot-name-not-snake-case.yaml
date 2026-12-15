@@ -1,0 +1,6 @@
+# Synthetic. Slot names are snake case, because answers use them as asserted_slot.
+slot_name: WaRelRecoveryTimeObjective
+pillar: reliability
+slot_target: system
+value_kind: duration
+interview_question: How long can the system be down?

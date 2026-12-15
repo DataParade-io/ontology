@@ -1,0 +1,6 @@
+# Synthetic. An enum-valued slot must name its enum.
+slot_name: wa_sec_example
+pillar: security
+slot_target: system
+value_kind: enum
+interview_question: Which one?
