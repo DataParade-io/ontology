@@ -86,7 +86,7 @@ slots:
       or services it covers. A System with in_scope is the focus of the system-context
       diagram; leave it out until the scope is confirmed. Was a boolean until 0.9.0;
       dataparade-cli and knowledge base records always held text (interview slot shape
-      D2). Text, not a flag, is pending Ryan's confirmation (DATAP-1037).
+      D2). Text, not a flag (DATAP-1037; decided by the lead on the owner's delegation (2026-12-15): kept, because scope is often partial (e.g. one sub-application)).
   kind:
     range: ActorKind
     description: Person, role, or persona.
