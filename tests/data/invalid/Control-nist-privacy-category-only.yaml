@@ -1,0 +1,9 @@
+# Synthetic. Invalid: the NIST Privacy Framework crosswalk uses subcategory ids, not a
+# category id such as CT.DM.
+id: dp:example/control/deletion
+name: Account deletion on request
+control_kind: data_subject_access
+implementation_status: planned
+framework_mappings:
+  - framework: nist_privacy_framework_1_1
+    criterion: CT.DM

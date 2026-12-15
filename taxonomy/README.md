@@ -25,6 +25,10 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `necessity_assessment.yaml` | `NecessityAssessment` | Conclusion of a DPIA's necessity and proportionality assessment |
 | `measure_type.yaml` | `MeasureType` | Kind of DPIA mitigation: technical, organisational, legal, physical (DPV) |
 | `slot_status.yaml` | `SlotStatus` | Status of an interview goal's slot: unknown, answered, not applicable |
+| `control_kind.yaml` | `ControlKind` | Control terms shared by policies, goals and threat mitigations: encryption at rest, role-based access control, access review, … |
+| `control_family.yaml` | `ControlFamily` | Family of a `Control`: identity and access, data protection, change management, … |
+| `control_implementation_status.yaml` | `ControlImplementationStatus` | Status of a `Control`: unknown, implemented, partially implemented, planned, not implemented, not applicable |
+| `control_framework.yaml` | `ControlFramework`, `Soc2CriteriaSeries`, `WellArchitectedSecurityQuestion` | Frameworks a `Control` maps to, and the SOC 2 and Well-Architected security ids (ids and short titles only) |
 | `owasp_risk_rating.yaml` | `OwaspLevel`, `OwaspSeverity`, `ImpactBasis` | OWASP Risk Rating levels (low, medium, high), overall severity (note to critical) and impact basis of a `RiskRating` (hand-edited, from the OWASP method) |
 | `purpose.yaml` | `Purpose` | Why a flow exists, with W3C DPV purposes as `meaning` / `close_mappings` and the app values that collapse onto each term as `aliases` |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
@@ -38,6 +42,7 @@ These are often hierarchical (`DataCategory` uses `is_a` on permissible values).
 
 `linddun_category.yaml` is hand-edited, from the LINDDUN PRD in the monorepo and [linddun.org](https://linddun.org), because there is no LINDDUN rule catalog to generate it from yet ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)). Generate it once the catalog exists, as `stride_category.yaml` is. `threat_triage_status.yaml` is hand-edited too, from the PRD's threat lifecycle: it holds what a person decides, which no scanner type has.
 
+The four `control_*.yaml` files are hand-edited ([DATAP-1065](https://dataparade.atlassian.net/browse/DATAP-1065)). `mappings/control_kind_frameworks.yaml` gives each `ControlKind` its family and its NIST Privacy Framework 1.1 (the reference crosswalk, empty where no subcategory fits), SOC 2 and Well-Architected references; `tests/test_control_vocabulary.py` keeps it in step with the vocabularies. The framework files hold ids and titles DataParade wrote, never the frameworks' criteria text. The reasoning is in [docs/decisions/control-vocabulary.md](../docs/decisions/control-vocabulary.md).
 `linddun_category.yaml` is hand-edited, from the LINDDUN PRD in the monorepo and [linddun.org](https://linddun.org), because there is no LINDDUN rule catalog to generate it from yet ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)). Generate it once the catalog exists, as `stride_category.yaml` is. `threat_triage_status.yaml` is hand-edited too, from the PRD's threat lifecycle: it holds what a person decides, which no scanner type has.
 
 The DPIA vocabularies (`lawful_basis.yaml` to `slot_status.yaml` in the table) are hand-edited ([DATAP-1064](https://dataparade.atlassian.net/browse/DATAP-1064)). Their values name W3C DPV or DPV-GDPR (`eu-gdpr:`) concepts, and `aliases` hold the DataParade app's values where they differ; `tests/test_dpia.py` checks both. None has an `unknown` or `other` value: an unknown is a `DpiaSlot` with status `unknown`. See [docs/decisions/0.9.0-dpia.md](../docs/decisions/0.9.0-dpia.md).

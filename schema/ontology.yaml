@@ -22,6 +22,7 @@ imports:
   - provenance
   - threat
   - dpia
+  - control
   - interview_goal
   - well_architected
   - risk_rating

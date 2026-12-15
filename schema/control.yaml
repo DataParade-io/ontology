@@ -1,0 +1,247 @@
+id: https://w3id.org/dataparade/ontology/control
+name: dataparade_control
+title: DataParade ontology — controls
+description: >-
+  One shared control concept for policies, goals and threat mitigations (DATAP-1065).
+  A Control is one organisation's instance of a control kind (encryption_at_rest,
+  role_based_access_control, ...) with its implementation status, its evidence and its
+  references to external frameworks: the NIST Privacy Framework 1.1 (the reference
+  crosswalk), the SOC 2 Trust Services Criteria, the AWS Well-Architected security
+  pillar, and later ISO/IEC 27001 Annex A and NIST CSF. References are vocabulary
+  crosswalks only: they carry no severity and play no part in ranking.
+  Framework references attach to the control, and the control's evidence to the
+  control, so one encryption-at-rest control carries a SOC 2 criterion and a
+  Well-Architected question at once. Code proves a control is present, never that it
+  operates effectively. Threat records point at the controls that mitigate them
+  (mitigated_by); policies and goals point at the controls they claim or ask about
+  (ControlReferencing). This module imports threat.yaml for interview_question and
+  ControlEvidence, and threat.yaml imports it for Control; LinkML resolves the cycle.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  skos: http://www.w3.org/2004/02/skos/core#
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+  - threat
+  - ../taxonomy/control_kind
+  - ../taxonomy/control_family
+  - ../taxonomy/control_implementation_status
+  - ../taxonomy/control_framework
+
+enums:
+  MappingRelation:
+    description: >-
+      How a control relates to a framework criterion, as the SKOS mapping properties
+      say it. Most references are related: the control helps meet the criterion.
+    permissible_values:
+      related:
+        meaning: skos:relatedMatch
+        description: The control helps meet the criterion but does not cover it alone.
+      close:
+        meaning: skos:closeMatch
+        description: The control and the criterion mean nearly the same thing.
+      exact:
+        meaning: skos:exactMatch
+        description: The control and the criterion mean the same thing.
+      narrow:
+        meaning: skos:narrowMatch
+        description: The control covers part of the criterion.
+      broad:
+        meaning: skos:broadMatch
+        description: The control covers the criterion and more.
+
+classes:
+  Control:
+    mixins:
+      - Evidenced
+    description: >-
+      One control of one organisation or system: what it is (control_kind,
+      control_family), how far it is implemented (implementation_status), the evidence
+      for that status, and its references to external frameworks. Every control starts
+      as unknown and carries the interview question that would settle it; code
+      evidence, a cloud observation, a policy claim or a person's answer moves it. The
+      evidence is the Facts that assert its status (asserted_by, with
+      asserted_slot implementation_status), security Findings (finding_refs) and the
+      code lines the scanner cited (control_evidence). Not a NamedThing: NamedThing's
+      id, name and description do not reach instances in LinkML 1.12 (see
+      tests/data/valid/System-in_scope-text.yaml), so Control lists them itself.
+    slots:
+      - id
+      - name
+      - description
+      - control_kind
+      - control_family
+      - implementation_status
+      - interview_question
+      - covers
+      - scanner_control_ids
+      - control_evidence
+      - framework_mappings
+    slot_usage:
+      name:
+        required: true
+        description: >-
+          The control's short title, for example "Encryption at rest for customer
+          databases".
+      description:
+        description: What the control does in this organisation, in a sentence or two.
+      control_kind:
+        required: true
+      implementation_status:
+        required: true
+      interview_question:
+        description: >-
+          The question an interview asks to settle a control whose status is unknown,
+          for example "Is the orders database encrypted at rest?". Required while the
+          status is unknown, and only then.
+      control_evidence:
+        description: >-
+          The code lines the scanner cited for this control, as on a threat record.
+          Their control_id is one of scanner_control_ids.
+    rules:
+      - description: A control whose status is unknown carries the question that settles it.
+        preconditions:
+          slot_conditions:
+            implementation_status:
+              equals_string: unknown
+        postconditions:
+          slot_conditions:
+            interview_question:
+              required: true
+      - description: Only a control whose status is unknown carries an interview question.
+        preconditions:
+          slot_conditions:
+            interview_question:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            implementation_status:
+              equals_string: unknown
+
+  FrameworkMapping:
+    description: >-
+      A reference from a control to one criterion of an external framework: the
+      framework, the criterion's own id, and how the two relate. Ids only; the
+      frameworks' criteria text belongs to their publishers. A rule per framework
+      checks the shape of the id.
+    slots:
+      - framework
+      - criterion
+      - mapping_relation
+    slot_usage:
+      framework:
+        required: true
+      criterion:
+        required: true
+    rules:
+      - description: A SOC 2 criterion id is a series id (CC1 to CC9, A1, C1, PI1, P1 to P8), optionally with a criterion number.
+        preconditions:
+          slot_conditions:
+            framework:
+              equals_string: soc2_tsc_2017
+        postconditions:
+          slot_conditions:
+            criterion:
+              pattern: "^(CC[1-9]|A1|C1|PI1|P[1-8])(\\.[0-9]+)?$"
+      - description: A Well-Architected security id is a question id (SEC01 to SEC11), optionally with a best practice number.
+        preconditions:
+          slot_conditions:
+            framework:
+              equals_string: aws_well_architected_security
+        postconditions:
+          slot_conditions:
+            criterion:
+              pattern: "^SEC(0[1-9]|1[01])(-BP[0-9]{2})?$"
+      - description: An ISO/IEC 27001:2022 Annex A id is A.5 to A.8, optionally with a control number.
+        preconditions:
+          slot_conditions:
+            framework:
+              equals_string: iso_27001_2022_annex_a
+        postconditions:
+          slot_conditions:
+            criterion:
+              pattern: "^A\\.[5-8](\\.[0-9]{1,2})?$"
+      - description: A NIST CSF 2.0 id is a function, category or subcategory id, for example PR, PR.DS or PR.DS-01.
+        preconditions:
+          slot_conditions:
+            framework:
+              equals_string: nist_csf_2_0
+        postconditions:
+          slot_conditions:
+            criterion:
+              pattern: "^(GV|ID|PR|DE|RS|RC)(\\.[A-Z]{2}(-[0-9]{2})?)?$"
+      - description: A NIST Privacy Framework 1.1 id is a subcategory id, for example ID.IM-P1, CT.DM-P10 or PR.DS-P1.
+        preconditions:
+          slot_conditions:
+            framework:
+              equals_string: nist_privacy_framework_1_1
+        postconditions:
+          slot_conditions:
+            criterion:
+              pattern: "^(ID|GV|CT|CM|PR)\\.[A-Z]{2}-P[1-9][0-9]?$"
+
+  ControlReferencing:
+    mixin: true
+    description: >-
+      For anything that claims, requires or asks about controls: a policy claim
+      (DATAP-1060), a goal and its slots, such as SOC 2 readiness or the Well-Architected
+      security pillar (DATAP-1062, DATAP-1063). Add the mixin and the controls slot
+      points at Control records by id. Threat records use mitigated_by instead.
+    slots:
+      - controls
+
+slots:
+  control_kind:
+    range: ControlKind
+    description: What the control does, from the shared ControlKind vocabulary.
+  control_family:
+    range: ControlFamily
+    description: >-
+      The family of the control. Optional: the family of each control kind is in
+      taxonomy/mappings/control_kind_frameworks.yaml; set it to group a control
+      differently.
+  implementation_status:
+    range: ControlImplementationStatus
+    description: How far the control is implemented, as far as the evidence shows.
+  covers:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      The graph elements this control covers, for example the data stores that are
+      encrypted at rest. Absent means the whole system.
+  scanner_control_ids:
+    multivalued: true
+    description: >-
+      The scanner's control ids that are evidence of this control, as written in
+      ControlEvidence.control_id, for example tls or auth:signed_request.
+  framework_mappings:
+    range: FrameworkMapping
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: The control's references to external framework criteria.
+  framework:
+    range: ControlFramework
+    description: The external framework of the criterion.
+  criterion:
+    description: >-
+      The criterion's id in its framework, for example PR.DS-P1, CC6.1, SEC08 or
+      A.8.24. Ids only, never the framework's text.
+  mapping_relation:
+    range: MappingRelation
+    ifabsent: string(related)
+    description: How the control relates to the criterion. Absent means related.
+  controls:
+    range: Control
+    multivalued: true
+    description: The controls this policy claim, goal or goal slot is about.
+  mitigated_by:
+    range: Control
+    multivalued: true
+    description: >-
+      The controls that mitigate this threat, by id. Separate from control_evidence,
+      the code lines that set threat_status: a mitigated threat usually cites both.

@@ -1,0 +1,19 @@
+# Synthetic. A policy claim says only the ops role can read production; the scanner
+# found one service account outside the role. Facts (asserted_by) and Findings
+# (finding_refs) are left out: references to them do not validate in LinkML 1.12,
+# because NamedThing's id does not reach Fact or Finding.
+id: dp:example/control/prod-read-ops-only
+name: Only the ops role can read production
+control_kind: role_based_access_control
+implementation_status: partially_implemented
+covers:
+  - dp:example/data_store/orders-db
+scanner_control_ids:
+  - iam_role_binding
+control_evidence:
+  - control_id: iam_role_binding
+    file_path: infra/iam.tf
+    line: 12
+  - control_id: iam_role_binding
+    file_path: infra/reporting.tf
+    line: 7

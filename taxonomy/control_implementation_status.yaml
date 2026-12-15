@@ -1,0 +1,43 @@
+id: https://w3id.org/dataparade/ontology/taxonomy/control-implementation-status
+name: dataparade_control_implementation_status
+title: ControlImplementationStatus vocabulary
+description: >-
+  How far a control is implemented, as far as the evidence shows (DATAP-1065).
+  Hand-edited. Code and configuration prove that a control is present, and often its
+  coverage, never that it operates effectively over time; that is the SOC 2 line
+  between the design of a control and its operation. A status therefore says what is
+  in place, not whether an auditor would find it effective.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  ControlImplementationStatus:
+    description: >-
+      The implementation status of a control. Every control starts as unknown; evidence
+      or a person's answer moves it. No evidence never sets not_implemented.
+    permissible_values:
+      unknown:
+        description: >-
+          No evidence either way yet. This does not mean the control is missing. A
+          control with this status carries the interview question that would settle it.
+      implemented:
+        description: The evidence shows the control in place for everything it covers.
+      partially_implemented:
+        description: >-
+          The evidence shows the control in place for some of what it covers, for
+          example encryption at rest on one data store but not another.
+      planned:
+        description: A person said the control is not in place yet but is planned.
+      not_implemented:
+        description: >-
+          Evidence or a person's answer shows the control is not in place, for example
+          a data store with encryption turned off.
+      not_applicable:
+        description: >-
+          A person decided the control does not apply to this system, for example
+          physical access controls for a team with no premises.

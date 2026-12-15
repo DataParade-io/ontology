@@ -1,0 +1,90 @@
+id: https://w3id.org/dataparade/ontology/taxonomy/control-family
+name: dataparade_control_family
+title: ControlFamily vocabulary
+description: >-
+  The family a security or privacy control belongs to (DATAP-1065). DataParade's own
+  grouping, hand-edited. The families follow the areas of the AWS Well-Architected
+  security pillar where they overlap and add the SOC 2 areas the pillar does not cover
+  (change management, vendors, people, privacy, processing integrity, availability).
+  A family is not a framework criterion: framework references are on the control or in
+  mappings/control_kind_frameworks.yaml.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  ControlFamily:
+    description: The family of a control. One value per control.
+    permissible_values:
+      governance_and_risk:
+        title: Governance and risk
+        description: >-
+          Security ownership, policies, risk assessment and the oversight that keeps
+          the other controls working. Well-Architected security foundations (SEC01);
+          SOC 2 CC1 to CC5.
+      identity_and_access:
+        title: Identity and access
+        description: >-
+          Who and what can sign in, and what each identity may do: authentication,
+          roles, least privilege, access reviews, secrets. Well-Architected SEC02 and
+          SEC03; SOC 2 CC6.
+      detection_and_monitoring:
+        title: Detection and monitoring
+        description: >-
+          Logs, audit trails, monitoring and alerts that show security events.
+          Well-Architected SEC04; SOC 2 CC7.
+      infrastructure_protection:
+        title: Infrastructure protection
+        description: >-
+          Network and compute protection: segmentation, separate environments,
+          patching and vulnerability management. Well-Architected SEC05 and SEC06;
+          SOC 2 CC6 and CC7.
+      data_protection:
+        title: Data protection
+        description: >-
+          Classification, encryption at rest and in transit, key management,
+          retention and disposal. Well-Architected SEC07 to SEC09; SOC 2 CC6 and C1.
+      incident_response:
+        title: Incident response
+        description: >-
+          Preparing for, handling and learning from security incidents.
+          Well-Architected SEC10; SOC 2 CC7.
+      application_security:
+        title: Application security
+        description: >-
+          Secure development: code review, dependency and code scanning, input
+          handling. Well-Architected SEC11; SOC 2 CC8.
+      change_management:
+        title: Change management
+        description: >-
+          How changes to code and infrastructure are proposed, approved, tested and
+          deployed. SOC 2 CC8.
+      vendor_management:
+        title: Vendor management
+        description: >-
+          Choosing and reviewing third parties and sub-processors. SOC 2 CC9.
+      personnel_security:
+        title: Personnel security
+        description: >-
+          People-side controls: security awareness training, onboarding and
+          offboarding. SOC 2 CC1 and CC2.
+      availability_and_resilience:
+        title: Availability and resilience
+        description: >-
+          Backups, restore tests, capacity and recovery plans. SOC 2 Availability (A1).
+          The Well-Architected reliability pillar, not the security pillar, covers
+          most of it.
+      processing_integrity:
+        title: Processing integrity
+        description: >-
+          Processing that is complete, valid, accurate and timely.
+          SOC 2 Processing Integrity (PI1).
+      privacy:
+        title: Privacy
+        description: >-
+          Notice, choice and consent, use and retention, access and disclosure of
+          personal information. SOC 2 Privacy (P1 to P8).

@@ -1,0 +1,8 @@
+# Synthetic. Invalid: CC10 is not a SOC 2 series.
+id: dp:example/control/tls
+name: TLS everywhere
+control_kind: encryption_in_transit
+implementation_status: implemented
+framework_mappings:
+  - framework: soc2_tsc_2017
+    criterion: CC10.1
