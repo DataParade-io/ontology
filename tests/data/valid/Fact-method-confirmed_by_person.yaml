@@ -1,0 +1,9 @@
+# Synthetic. id is omitted: LinkML 1.12 JSON Schema validation rejects it on Fact (also on 0.8.0 Discovery).
+source: review
+asserted_at: "2026-01-02T10:00:00Z"
+asserts: dp:example/flow/flow_0003
+asserted_slot: purpose
+asserted_value: customer_support
+provenance_method: confirmed_by_person
+reviewer: person:example-reviewer
+reviewed_at: "2026-01-02T10:00:00Z"
