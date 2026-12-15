@@ -1,0 +1,34 @@
+# Written by hand (DATAP-1064). DPV has no concepts for the outcome of a necessity and
+# proportionality assessment, so the values carry related_mappings only.
+id: https://w3id.org/dataparade/ontology/taxonomy/necessity-assessment
+name: dataparade_necessity_assessment
+title: NecessityAssessment vocabulary
+description: >-
+  The conclusion of the necessity and proportionality assessment a DPIA must contain (GDPR
+  Art. 35(7)(b)): whether the processing is necessary for its purposes, and whether the data,
+  the retention and the recipients are limited to what those purposes need (data minimisation
+  and storage limitation, Art. 5(1)(c) and (e)). The reasoning goes in necessity_justification.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  NecessityAssessment:
+    description: Conclusion of a DPIA's necessity and proportionality assessment.
+    related_mappings:
+      - dpv:Necessity
+    permissible_values:
+      necessary_and_proportionate:
+        description: The processing is necessary for its purposes, and limited to what they need.
+      not_proportionate:
+        description: >-
+          The processing is necessary, but takes more data, keeps it longer or shares it more
+          widely than the purposes need. A risk to mitigate, often a LINDDUN data disclosure (Dd)
+          threat.
+      not_necessary:
+        description: The purposes can be met without this processing, or with clearly less intrusive processing.

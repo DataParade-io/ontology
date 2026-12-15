@@ -1,0 +1,64 @@
+# Written by hand (DATAP-1064). Values are the ten GDPR Art. 9(2) conditions; meaning is the
+# DPV-GDPR concept for the article point.
+id: https://w3id.org/dataparade/ontology/taxonomy/special-category-condition
+name: dataparade_special_category_condition
+title: SpecialCategoryCondition vocabulary
+description: >-
+  The GDPR Art. 9(2) condition that lifts the ban on processing special category personal
+  data (health, biometric, genetic, racial or ethnic origin, political opinions, religious or
+  philosophical beliefs, trade union membership, sex life or sexual orientation). It is needed
+  in addition to an Art. 6 lawful basis (LawfulBasis), not instead of one. Each value names its
+  W3C DPV-GDPR concept (eu-gdpr:A9-2-a to A9-2-j) as meaning.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  eu-gdpr: https://w3id.org/dpv/legal/eu/gdpr#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  SpecialCategoryCondition:
+    description: GDPR Art. 9(2) condition for processing special category personal data.
+    permissible_values:
+      explicit_consent:
+        title: Explicit consent
+        description: "Art. 9(2)(a): the data subject gave explicit consent for one or more specified purposes."
+        meaning: eu-gdpr:A9-2-a
+      employment_social_security:
+        title: Employment, social security and social protection law
+        description: "Art. 9(2)(b): necessary for obligations and rights in employment, social security and social protection law."
+        meaning: eu-gdpr:A9-2-b
+      vital_interest:
+        title: Vital interest
+        description: "Art. 9(2)(c): necessary to protect vital interests when the data subject cannot give consent."
+        meaning: eu-gdpr:A9-2-c
+      not_for_profit_body:
+        title: Not-for-profit body
+        description: "Art. 9(2)(d): legitimate activities of a foundation, association or other not-for-profit body, about its members or regular contacts."
+        meaning: eu-gdpr:A9-2-d
+      made_public_by_data_subject:
+        title: Made public by the data subject
+        description: "Art. 9(2)(e): the data subject has manifestly made the data public."
+        meaning: eu-gdpr:A9-2-e
+      legal_claims:
+        title: Legal claims
+        description: "Art. 9(2)(f): necessary to establish, exercise or defend legal claims, or for courts acting in their judicial capacity."
+        meaning: eu-gdpr:A9-2-f
+      substantial_public_interest:
+        title: Substantial public interest
+        description: "Art. 9(2)(g): necessary for reasons of substantial public interest, on the basis of Union or Member State law."
+        meaning: eu-gdpr:A9-2-g
+      health_or_social_care:
+        title: Health or social care
+        description: "Art. 9(2)(h): preventive or occupational medicine, medical diagnosis, health or social care or treatment."
+        meaning: eu-gdpr:A9-2-h
+      public_health:
+        title: Public health
+        description: "Art. 9(2)(i): public interest in the area of public health."
+        meaning: eu-gdpr:A9-2-i
+      archiving_research_statistics:
+        title: Archiving, research or statistics
+        description: "Art. 9(2)(j): archiving in the public interest, scientific or historical research, or statistical purposes."
+        meaning: eu-gdpr:A9-2-j

@@ -1,0 +1,40 @@
+# Written by hand (DATAP-1064). Values are W3C DPV recipient roles.
+id: https://w3id.org/dataparade/ontology/taxonomy/recipient-role
+name: dataparade_recipient_role
+title: RecipientRole vocabulary
+description: >-
+  The GDPR role of an organisation that receives personal data (a recipient, Art. 4(9)):
+  controller, joint controller, processor, sub-processor, third party or public authority. The
+  role decides which contract a DPIA expects (for example an Art. 28 processing agreement for a
+  processor). Each value names its W3C DPV concept as meaning.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  RecipientRole:
+    description: GDPR role of a recipient of personal data.
+    permissible_values:
+      controller:
+        description: Decides the purposes and means of its own processing of the data it receives (Art. 4(7)).
+        meaning: dpv:DataController
+      joint_controller:
+        description: Decides the purposes and means together with the organisation doing the DPIA (Art. 26).
+        meaning: dpv:JointDataControllers
+      processor:
+        description: Processes the data on behalf of the controller, under an Art. 28 agreement (Art. 4(8)).
+        meaning: dpv:DataProcessor
+      sub_processor:
+        description: A processor that a processor engaged, with the controller's authorisation (Art. 28(2) and (4)).
+        meaning: dpv:DataSubProcessor
+      third_party:
+        description: Neither controller nor processor, nor a person under their direct authority (Art. 4(10)).
+        meaning: dpv:ThirdParty
+      public_authority:
+        description: A public authority, such as a regulator or a tax office, that receives data under the law.
+        meaning: dpv:Authority

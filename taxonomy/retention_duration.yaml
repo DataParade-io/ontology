@@ -1,0 +1,48 @@
+# Written by hand (DATAP-1064). Values follow the W3C DPV Duration concepts that a
+# dpv:StorageDuration can take.
+id: https://w3id.org/dataparade/ontology/taxonomy/retention-duration
+name: dataparade_retention_duration
+title: RetentionDuration vocabulary
+description: >-
+  What kind of limit applies to how long personal data is kept (storage limitation, GDPR
+  Art. 5(1)(e)): a fixed period, until an event, until a date, kept only while it is processed,
+  or no limit. Each value names the W3C DPV Duration concept that a dpv:StorageDuration of that
+  kind has, when DPV has one. The period, the event and the policy go in their own slots
+  (retention_period, retention_trigger, retention_policy).
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  RetentionDuration:
+    description: Kind of retention limit on personal data. Use it with retention_period, retention_trigger or both.
+    permissible_values:
+      transient:
+        description: >-
+          Not stored: the data is deleted as soon as the processing it was sent for is done,
+          for example a request a service handles in memory. DPV has no concept for it.
+      fixed_period:
+        description: Kept for a fixed period, such as 90 days or 6 years. retention_period holds the period.
+        meaning: dpv:TemporalDuration
+      until_event:
+        description: >-
+          Kept until an event happens, such as account closure or the end of a contract,
+          sometimes plus a fixed period. retention_trigger names the event.
+        meaning: dpv:UntilEventDuration
+      until_date:
+        description: Kept until a fixed date. retention_trigger holds the date.
+        meaning: dpv:UntilTimeDuration
+      indefinite:
+        description: Kept with no end, on purpose. A DPIA should justify it or treat it as a risk.
+        meaning: dpv:EndlessDuration
+      indeterminate:
+        description: >-
+          The organisation cannot say how long the data is kept, for example because the
+          recipient sets its own retention. Not the same as an unknown slot: someone answered,
+          and the answer is that no limit can be determined.
+        meaning: dpv:IndeterminateDuration

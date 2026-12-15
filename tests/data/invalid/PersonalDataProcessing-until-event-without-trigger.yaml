@@ -1,0 +1,2 @@
+# Synthetic. Invalid: retention until an event names the event.
+retention_duration: until_event
