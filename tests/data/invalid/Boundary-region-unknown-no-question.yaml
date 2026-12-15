@@ -1,0 +1,4 @@
+# Synthetic. An unknown country needs the interview question that settles it.
+# id and name are omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances.
+boundary_kind: region
+country_code: unknown
