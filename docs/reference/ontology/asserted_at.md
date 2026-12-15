@@ -25,7 +25,8 @@ URI: [dp:asserted_at](https://w3id.org/dataparade/ontology/asserted_at)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -39,7 +40,7 @@ URI: [dp:asserted_at](https://w3id.org/dataparade/ontology/asserted_at)
 | Property | Value |
 | --- | --- |
 | Range | [Datetime](Datetime.md) |
-| Domain Of | [Discovery](Discovery.md) |
+| Domain Of | [Fact](Fact.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -93,7 +94,7 @@ exact_mappings:
 - prov:generatedAtTime
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 range: datetime
 required: true
 

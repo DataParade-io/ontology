@@ -26,6 +26,10 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
  classDiagram
     class ProvenanceEntity
     click ProvenanceEntity href "../ProvenanceEntity/"
+      ProvenanceEntity <|-- LinddunThreat
+        click LinddunThreat href "../LinddunThreat/"
+      ProvenanceEntity <|-- Dpia
+        click Dpia href "../Dpia/"
       ProvenanceEntity <|-- SourceRevision
         click SourceRevision href "../SourceRevision/"
       ProvenanceEntity <|-- SourceRegion
@@ -44,6 +48,10 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
         click ScanFact href "../ScanFact/"
       ProvenanceEntity <|-- Answer
         click Answer href "../Answer/"
+      ProvenanceEntity <|-- PillarAssessment
+        click PillarAssessment href "../PillarAssessment/"
+      ProvenanceEntity <|-- RiskRating
+        click RiskRating href "../RiskRating/"
       
       ProvenanceEntity : id
         
@@ -58,6 +66,8 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
 
 ## Inheritance
 * **ProvenanceEntity**
+    * [LinddunThreat](LinddunThreat.md) [ [ThreatRecord](ThreatRecord.md)]
+    * [Dpia](Dpia.md) [ [Evidenced](Evidenced.md)]
     * [SourceRevision](SourceRevision.md)
     * [SourceRegion](SourceRegion.md)
     * [ScanConfiguration](ScanConfiguration.md)
@@ -67,6 +77,8 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
     * [InterviewSkill](InterviewSkill.md)
     * [ScanFact](ScanFact.md)
     * [Answer](Answer.md)
+    * [PillarAssessment](PillarAssessment.md) [ [PillarScoped](PillarScoped.md)]
+    * [RiskRating](RiskRating.md)
 
 
 ## Slots
@@ -84,9 +96,13 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
 
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
+| [Threat](Threat.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [ProvenanceActivity](ProvenanceActivity.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [ScanRun](ScanRun.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [CloudObservation](CloudObservation.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [DerivationRun](DerivationRun.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [AgentSession](AgentSession.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [InferenceRun](InferenceRun.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [InterviewSession](InterviewSession.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [ReviewSession](ReviewSession.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [QualifiedAssociation](QualifiedAssociation.md) | [had_plan](had_plan.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
@@ -94,7 +110,7 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
 | [ComponentFact](ComponentFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [DataFlowFact](DataFlowFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [DataItemFact](DataItemFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
-| [Threat](Threat.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [PillarAssessment](PillarAssessment.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 
 
 
@@ -178,6 +194,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -191,6 +209,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 
 ```

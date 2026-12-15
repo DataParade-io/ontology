@@ -132,7 +132,7 @@ attributes:
     rank: 1000
     owner: InterviewSkill
     domain_of:
-    - Discovery
+    - Fact
     - InterviewSkill
     range: string
   id:
@@ -147,6 +147,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -160,6 +162,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 
 ```

@@ -74,12 +74,16 @@ URI: [prov:Plan](http://www.w3.org/ns/prov#Plan)
 
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
+| [Fact](Fact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [Discovery](Discovery.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [Threat](Threat.md) | [status_rule](status_rule.md) | range | [Rule](Rule.md) |
+| [Threat](Threat.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [LinddunThreat](LinddunThreat.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [ScanFact](ScanFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [ComponentFact](ComponentFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [DataFlowFact](DataFlowFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [DataItemFact](DataItemFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
-| [Threat](Threat.md) | [status_rule](status_rule.md) | range | [Rule](Rule.md) |
-| [Threat](Threat.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [RiskFactorRating](RiskFactorRating.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 
 
 
@@ -167,6 +171,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   reason:
@@ -210,6 +216,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 class_uri: prov:Plan
 

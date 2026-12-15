@@ -31,7 +31,7 @@ URI: [dp:ThreatStatus](https://w3id.org/dataparade/ontology/ThreatStatus)
 
 | Name | Description |
 | ---  | --- |
-| [threat_status](threat_status.md) | The status the scanner rules gave this threat |
+| [threat_status](threat_status.md) | The status the rules gave this threat: unknown, or mitigated or open when evi... |
 
 
 

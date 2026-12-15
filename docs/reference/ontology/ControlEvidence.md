@@ -55,6 +55,8 @@ URI: [dp:ControlEvidence](https://w3id.org/dataparade/ontology/ControlEvidence)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Threat](Threat.md) | [control_evidence](control_evidence.md) | range | [ControlEvidence](ControlEvidence.md) |
+| [LinddunThreat](LinddunThreat.md) | [control_evidence](control_evidence.md) | range | [ControlEvidence](ControlEvidence.md) |
+| [Control](Control.md) | [control_evidence](control_evidence.md) | range | [ControlEvidence](ControlEvidence.md) |
 
 
 
@@ -138,6 +140,7 @@ attributes:
     owner: ControlEvidence
     domain_of:
     - ControlEvidence
+    - Mitigation
     range: string
   file_path:
     name: file_path
@@ -145,8 +148,8 @@ attributes:
     rank: 1000
     owner: ControlEvidence
     domain_of:
-    - SourceRegion
     - ControlEvidence
+    - SourceRegion
     range: string
   line:
     name: line

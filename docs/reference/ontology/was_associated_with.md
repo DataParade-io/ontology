@@ -28,8 +28,11 @@ URI: [prov:wasAssociatedWith](http://www.w3.org/ns/prov#wasAssociatedWith)
 | [ProvenanceActivity](ProvenanceActivity.md) | Something that happened over time and produced or changed graph facts |  no  |
 | [ScanRun](ScanRun.md) | One run of the DataParade scanner over a source revision |  no  |
 | [CloudObservation](CloudObservation.md) | An observation of cloud infrastructure through a provider API |  no  |
+| [DerivationRun](DerivationRun.md) | A run of deterministic rules over the properties already on a diagram, for ex... |  no  |
+| [AgentSession](AgentSession.md) | A model's work proposing property values for elements or flows |  no  |
+| [InferenceRun](InferenceRun.md) | DataParade's own AI inference over the output of a scan: a model proposes val... |  no  |
 | [InterviewSession](InterviewSession.md) | The interview that produced a developer-confirmed answer |  no  |
-| [ReviewSession](ReviewSession.md) | A person's review of a scanned fact |  no  |
+| [ReviewSession](ReviewSession.md) | A person's review of graph facts: a decision about a scanned fact or an agent... |  no  |
 
 
 

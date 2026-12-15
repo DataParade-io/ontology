@@ -26,8 +26,8 @@ URI: [dp:NamedThing](https://w3id.org/dataparade/ontology/NamedThing)
  classDiagram
     class NamedThing
     click NamedThing href "../NamedThing/"
-      NamedThing <|-- Discovery
-        click Discovery href "../Discovery/"
+      NamedThing <|-- Fact
+        click Fact href "../Fact/"
       NamedThing <|-- Finding
         click Finding href "../Finding/"
       NamedThing <|-- System
@@ -68,7 +68,7 @@ URI: [dp:NamedThing](https://w3id.org/dataparade/ontology/NamedThing)
 
 ## Inheritance
 * **NamedThing**
-    * [Discovery](Discovery.md)
+    * [Fact](Fact.md)
     * [Finding](Finding.md)
     * [System](System.md) [ [Evidenced](Evidenced.md)]
     * [Actor](Actor.md) [ [Evidenced](Evidenced.md)]
@@ -195,6 +195,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   name:
@@ -204,6 +206,7 @@ attributes:
     owner: NamedThing
     domain_of:
     - NamedThing
+    - Control
     range: string
   description:
     name: description
@@ -212,6 +215,11 @@ attributes:
     owner: NamedThing
     domain_of:
     - NamedThing
+    - Mitigation
+    - Control
+    - SlotTemplate
+    - WellArchitectedPractice
+    - PillarAssessment
     range: string
 
 ```

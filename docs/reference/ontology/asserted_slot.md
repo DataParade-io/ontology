@@ -6,7 +6,7 @@ search:
 # Slot: asserted_slot 
 
 
-_Which attribute on asserts is being set (e.g. actor_kind, data_categories, purpose, in_scope). Omit when the Discovery asserts entity existence only._
+_Which attribute on asserts is being set (e.g. actor_kind, data_categories, purpose, in_scope). Omit when the Fact asserts entity existence only._
 
 
 
@@ -25,8 +25,9 @@ URI: [dp:asserted_slot](https://w3id.org/dataparade/ontology/asserted_slot)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +41,7 @@ URI: [dp:asserted_slot](https://w3id.org/dataparade/ontology/asserted_slot)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md), [Answer](Answer.md) |
+| Domain Of | [Fact](Fact.md), [Answer](Answer.md) |
 
 
 
@@ -81,11 +82,11 @@ URI: [dp:asserted_slot](https://w3id.org/dataparade/ontology/asserted_slot)
 ```yaml
 name: asserted_slot
 description: Which attribute on asserts is being set (e.g. actor_kind, data_categories,
-  purpose, in_scope). Omit when the Discovery asserts entity existence only.
+  purpose, in_scope). Omit when the Fact asserts entity existence only.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 - Answer
 range: string
 

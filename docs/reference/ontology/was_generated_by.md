@@ -6,7 +6,7 @@ search:
 # Slot: was_generated_by 
 
 
-_The activity that produced this entity (prov:wasGeneratedBy): a ScanRun, CloudObservation, InterviewSession or ReviewSession (provenance.yaml)._
+_The activity that produced this entity (prov:wasGeneratedBy): a ScanRun, CloudObservation, DerivationRun, AgentSession (including InferenceRun), InterviewSession or ReviewSession (provenance.yaml)._
 
 
 
@@ -25,13 +25,17 @@ URI: [prov:wasGeneratedBy](http://www.w3.org/ns/prov#wasGeneratedBy)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  no  |
 | [ScanFact](ScanFact.md) | A node or edge the scanner found |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
+| [RiskRating](RiskRating.md) | The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates) |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 
 
 
@@ -45,7 +49,7 @@ URI: [prov:wasGeneratedBy](http://www.w3.org/ns/prov#wasGeneratedBy)
 | Property | Value |
 | --- | --- |
 | Range | [Uriorcurie](Uriorcurie.md) |
-| Domain Of | [Discovery](Discovery.md), [ScanFact](ScanFact.md), [Answer](Answer.md) |
+| Domain Of | [Fact](Fact.md), [LinddunThreat](LinddunThreat.md), [ScanFact](ScanFact.md), [Answer](Answer.md), [PillarAssessment](PillarAssessment.md), [RiskRating](RiskRating.md) |
 | Slot URI | [prov:wasGeneratedBy](http://www.w3.org/ns/prov#wasGeneratedBy) |
 
 
@@ -87,14 +91,18 @@ URI: [prov:wasGeneratedBy](http://www.w3.org/ns/prov#wasGeneratedBy)
 ```yaml
 name: was_generated_by
 description: 'The activity that produced this entity (prov:wasGeneratedBy): a ScanRun,
-  CloudObservation, InterviewSession or ReviewSession (provenance.yaml).'
+  CloudObservation, DerivationRun, AgentSession (including InferenceRun), InterviewSession
+  or ReviewSession (provenance.yaml).'
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 slot_uri: prov:wasGeneratedBy
 domain_of:
-- Discovery
+- Fact
+- LinddunThreat
 - ScanFact
 - Answer
+- PillarAssessment
+- RiskRating
 range: uriorcurie
 
 ```

@@ -6,7 +6,7 @@ search:
 # Class: Boundary 
 
 
-_A boundary across which the level of trust changes (for example "user's browser", "AWS account", "Stripe"). Can itself be inside another boundary._
+_A boundary across which the level of trust changes (for example "user's browser", "AWS account", "Stripe"). Can itself be inside another boundary. A region boundary (boundary_kind region) is a country, cloud region or legal jurisdiction; a flow between elements in two different region boundaries crosses a border, and each side's region is on its region boundary._
 
 
 
@@ -35,8 +35,8 @@ URI: [dp:Boundary](https://w3id.org/dataparade/ontology/Boundary)
     
         
         
-        Boundary --> "*" Discovery : asserted_by
-        click Discovery href "../Discovery/"
+        Boundary --> "*" Fact : asserted_by
+        click Fact href "../Fact/"
     
 
         
@@ -50,6 +50,10 @@ URI: [dp:Boundary](https://w3id.org/dataparade/ontology/Boundary)
         click BoundaryKind href "../BoundaryKind/"
     
 
+        
+      Boundary : cloud_region
+        
+      Boundary : country_code
         
       Boundary : description
         
@@ -77,6 +81,10 @@ URI: [dp:Boundary](https://w3id.org/dataparade/ontology/Boundary)
     
 
         
+      Boundary : interview_question
+        
+      Boundary : jurisdiction
+        
       Boundary : name
         
       
@@ -97,7 +105,11 @@ URI: [dp:Boundary](https://w3id.org/dataparade/ontology/Boundary)
 | ---  | --- | --- | --- |
 | [boundary_kind](boundary_kind.md) | 0..1 <br/> [BoundaryKind](BoundaryKind.md) |  | direct |
 | [inside](inside.md) | * <br/> [Inside](Inside.md) | The inside edge from this node to its innermost containing Boundary | direct |
-| [asserted_by](asserted_by.md) | * <br/> [Discovery](Discovery.md) | Discoveries that assert this graph fact | [Evidenced](Evidenced.md) |
+| [country_code](country_code.md) | 0..1 <br/> [String](String.md) | ISO 3166-1 alpha-2 code of the country a region boundary is in, for example D... | direct |
+| [cloud_region](cloud_region.md) | 0..1 <br/> [String](String.md) | The cloud provider's region id of a region boundary, for example eu-central-1... | direct |
+| [jurisdiction](jurisdiction.md) | 0..1 <br/> [String](String.md) | Optional legal-jurisdiction grouping of a region boundary, as an uppercase co... | direct |
+| [interview_question](interview_question.md) | 0..1 <br/> [String](String.md) | On a region boundary whose country is unknown, the question an interview asks... | direct |
+| [asserted_by](asserted_by.md) | * <br/> [Fact](Fact.md) | Facts that assert this graph fact | [Evidenced](Evidenced.md) |
 | [finding_refs](finding_refs.md) | * <br/> [Finding](Finding.md) | Security-event Findings (OCSF-ish) that support this node or edge | [Evidenced](Evidenced.md) |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) |  | [NamedThing](NamedThing.md) |
 | [name](name.md) | 0..1 <br/> [String](String.md) |  | [NamedThing](NamedThing.md) |
@@ -112,6 +124,59 @@ URI: [dp:Boundary](https://w3id.org/dataparade/ontology/Boundary)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Inside](Inside.md) | [target](target.md) | range | [Boundary](Boundary.md) |
+
+
+
+
+## Rules
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'boundary_kind': {'equals_string': 'region'}}``` | | |
+| any_of | |```[{'slot_conditions': {'country_code': {'required': True}}}, {'slot_conditions': {'cloud_region': {'required': True}}}, {'slot_conditions': {'jurisdiction': {'required': True}}}]``` | |
+
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'country_code': {'equals_string': 'unknown'}}``` |```{'interview_question': {'required': True}}``` | |
+
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'interview_question': {'value_presence': 'PRESENT'}}``` |```{'country_code': {'equals_string': 'unknown'}}``` | |
+
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'country_code': {'value_presence': 'PRESENT'}}``` |```{'boundary_kind': {'equals_string': 'region'}}``` | |
+
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'cloud_region': {'value_presence': 'PRESENT'}}``` |```{'boundary_kind': {'equals_string': 'region'}}``` | |
+
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'jurisdiction': {'value_presence': 'PRESENT'}}``` |```{'boundary_kind': {'equals_string': 'region'}}``` | |
 
 
 
@@ -160,7 +225,10 @@ URI: [dp:Boundary](https://w3id.org/dataparade/ontology/Boundary)
 ```yaml
 name: Boundary
 description: A boundary across which the level of trust changes (for example "user's
-  browser", "AWS account", "Stripe"). Can itself be inside another boundary.
+  browser", "AWS account", "Stripe"). Can itself be inside another boundary. A region
+  boundary (boundary_kind region) is a country, cloud region or legal jurisdiction;
+  a flow between elements in two different region boundaries crosses a border, and
+  each side's region is on its region boundary.
 from_schema: https://w3id.org/dataparade/ontology
 is_a: NamedThing
 mixins:
@@ -168,6 +236,93 @@ mixins:
 slots:
 - boundary_kind
 - inside
+- country_code
+- cloud_region
+- jurisdiction
+- interview_question
+slot_usage:
+  interview_question:
+    name: interview_question
+    description: On a region boundary whose country is unknown, the question an interview
+      asks to settle it, for example which country the data of a vendor or a cloud
+      account is stored in. Present only when country_code is unknown.
+rules:
+- preconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  postconditions:
+    any_of:
+    - slot_conditions:
+        country_code:
+          name: country_code
+          required: true
+    - slot_conditions:
+        cloud_region:
+          name: cloud_region
+          required: true
+    - slot_conditions:
+        jurisdiction:
+          name: jurisdiction
+          required: true
+  description: A region boundary says where it is, or says that the country is unknown.
+- preconditions:
+    slot_conditions:
+      country_code:
+        name: country_code
+        equals_string: unknown
+  postconditions:
+    slot_conditions:
+      interview_question:
+        name: interview_question
+        required: true
+  description: An unknown country carries the interview question that settles it.
+- preconditions:
+    slot_conditions:
+      interview_question:
+        name: interview_question
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      country_code:
+        name: country_code
+        equals_string: unknown
+  description: Only a region boundary whose country is unknown carries an interview
+    question.
+- preconditions:
+    slot_conditions:
+      country_code:
+        name: country_code
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  description: Only a region boundary has a country code.
+- preconditions:
+    slot_conditions:
+      cloud_region:
+        name: cloud_region
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  description: Only a region boundary has a cloud region.
+- preconditions:
+    slot_conditions:
+      jurisdiction:
+        name: jurisdiction
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  description: Only a region boundary has a jurisdiction.
 
 ```
 </details>
@@ -178,11 +333,20 @@ slots:
 ```yaml
 name: Boundary
 description: A boundary across which the level of trust changes (for example "user's
-  browser", "AWS account", "Stripe"). Can itself be inside another boundary.
+  browser", "AWS account", "Stripe"). Can itself be inside another boundary. A region
+  boundary (boundary_kind region) is a country, cloud region or legal jurisdiction;
+  a flow between elements in two different region boundaries crosses a border, and
+  each side's region is on its region boundary.
 from_schema: https://w3id.org/dataparade/ontology
 is_a: NamedThing
 mixins:
 - Evidenced
+slot_usage:
+  interview_question:
+    name: interview_question
+    description: On a region boundary whose country is unknown, the question an interview
+      asks to settle it, for example which country the data of a vendor or a cloud
+      account is stored in. Present only when country_code is unknown.
 attributes:
   boundary_kind:
     name: boundary_kind
@@ -205,11 +369,70 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  country_code:
+    name: country_code
+    description: ISO 3166-1 alpha-2 code of the country a region boundary is in, for
+      example DE or IE, or unknown when the code shows that data leaves for another
+      region but not which country (then interview_question is required). Only on
+      region boundaries. Uses the codes DPV's location extension uses (loc:DE).
+    from_schema: https://w3id.org/dataparade/ontology
+    close_mappings:
+    - dpv:hasCountry
+    rank: 1000
+    owner: Boundary
+    domain_of:
+    - Boundary
+    range: string
+    pattern: ^([A-Z]{2}|unknown)$
+  cloud_region:
+    name: cloud_region
+    description: The cloud provider's region id of a region boundary, for example
+      eu-central-1 (AWS), europe-west3 (Google Cloud) or westeurope (Azure). Only
+      on region boundaries. Omit it when it is not known; do not write unknown.
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    owner: Boundary
+    domain_of:
+    - Boundary
+    range: string
+    pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+  jurisdiction:
+    name: jurisdiction
+    description: Optional legal-jurisdiction grouping of a region boundary, as an
+      uppercase code, for example EEA, EU, GB or US. DPV's legal extension uses the
+      same codes (loc:EU). Consumers use it to tell a transfer inside one jurisdiction
+      (DE to IE, both EEA) from one out of it. Only on region boundaries.
+    from_schema: https://w3id.org/dataparade/ontology
+    close_mappings:
+    - dpv:hasJurisdiction
+    rank: 1000
+    owner: Boundary
+    domain_of:
+    - Boundary
+    range: string
+    pattern: ^[A-Z][A-Z0-9-]*$
+  interview_question:
+    name: interview_question
+    description: On a region boundary whose country is unknown, the question an interview
+      asks to settle it, for example which country the data of a vendor or a cloud
+      account is stored in. Present only when country_code is unknown.
+    from_schema: https://w3id.org/dataparade/ontology
+    rank: 1000
+    owner: Boundary
+    domain_of:
+    - LinddunThreat
+    - Boundary
+    - DpiaSlot
+    - Control
+    - SlotTemplate
+    - PillarAssessment
+    - RiskFactorRating
+    range: string
   asserted_by:
     name: asserted_by
-    description: Discoveries that assert this graph fact. Filter by Discovery.source
-      (scan, cloud, interview). Replaces evidenced_by (0.1). In W3C PROV the graph
-      fact prov:wasDerivedFrom each Discovery.
+    description: Facts that assert this graph fact. Filter by Fact.source (FactSource).
+      Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom
+      each Fact.
     from_schema: https://w3id.org/dataparade/ontology
     broad_mappings:
     - prov:wasDerivedFrom
@@ -217,12 +440,13 @@ attributes:
     owner: Boundary
     domain_of:
     - Evidenced
-    range: Discovery
+    - DpiaSlot
+    range: Fact
     multivalued: true
   finding_refs:
     name: finding_refs
     description: Security-event Findings (OCSF-ish) that support this node or edge.
-      Not a substitute for asserted_by / Discovery.
+      Not a substitute for asserted_by / Fact.
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     owner: Boundary
@@ -242,6 +466,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   name:
@@ -251,6 +477,7 @@ attributes:
     owner: Boundary
     domain_of:
     - NamedThing
+    - Control
     range: string
   description:
     name: description
@@ -259,7 +486,89 @@ attributes:
     owner: Boundary
     domain_of:
     - NamedThing
+    - Mitigation
+    - Control
+    - SlotTemplate
+    - WellArchitectedPractice
+    - PillarAssessment
     range: string
+rules:
+- preconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  postconditions:
+    any_of:
+    - slot_conditions:
+        country_code:
+          name: country_code
+          required: true
+    - slot_conditions:
+        cloud_region:
+          name: cloud_region
+          required: true
+    - slot_conditions:
+        jurisdiction:
+          name: jurisdiction
+          required: true
+  description: A region boundary says where it is, or says that the country is unknown.
+- preconditions:
+    slot_conditions:
+      country_code:
+        name: country_code
+        equals_string: unknown
+  postconditions:
+    slot_conditions:
+      interview_question:
+        name: interview_question
+        required: true
+  description: An unknown country carries the interview question that settles it.
+- preconditions:
+    slot_conditions:
+      interview_question:
+        name: interview_question
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      country_code:
+        name: country_code
+        equals_string: unknown
+  description: Only a region boundary whose country is unknown carries an interview
+    question.
+- preconditions:
+    slot_conditions:
+      country_code:
+        name: country_code
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  description: Only a region boundary has a country code.
+- preconditions:
+    slot_conditions:
+      cloud_region:
+        name: cloud_region
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  description: Only a region boundary has a cloud region.
+- preconditions:
+    slot_conditions:
+      jurisdiction:
+        name: jurisdiction
+        value_presence: PRESENT
+  postconditions:
+    slot_conditions:
+      boundary_kind:
+        name: boundary_kind
+        equals_string: region
+  description: Only a region boundary has a jurisdiction.
 
 ```
 </details></div>

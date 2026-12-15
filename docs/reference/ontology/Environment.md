@@ -139,6 +139,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   name:
@@ -148,6 +150,7 @@ attributes:
     owner: Environment
     domain_of:
     - NamedThing
+    - Control
     range: string
   description:
     name: description
@@ -156,6 +159,11 @@ attributes:
     owner: Environment
     domain_of:
     - NamedThing
+    - Mitigation
+    - Control
+    - SlotTemplate
+    - WellArchitectedPractice
+    - PillarAssessment
     range: string
 
 ```

@@ -6,7 +6,7 @@ search:
 # Class: Finding 
 
 
-_Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security Lake, etc.). Distinct from Discovery (sourced graph-fact assertions). Do not use Finding as a synonym for scanner output or interview answers._
+_Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security Lake, etc.). Distinct from Fact (sourced graph-fact assertions). Do not use Finding as a synonym for scanner output or interview answers._
 
 
 
@@ -83,7 +83,9 @@ URI: [dp:Finding](https://w3id.org/dataparade/ontology/Finding)
 | [Instance](Instance.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 | [Boundary](Boundary.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 | [Inside](Inside.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
+| [Dpia](Dpia.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 | [SendsDataTo](SendsDataTo.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
+| [Control](Control.md) | [finding_refs](finding_refs.md) | range | [Finding](Finding.md) |
 
 
 
@@ -132,8 +134,8 @@ URI: [dp:Finding](https://w3id.org/dataparade/ontology/Finding)
 ```yaml
 name: Finding
 description: Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security
-  Lake, etc.). Distinct from Discovery (sourced graph-fact assertions). Do not use
-  Finding as a synonym for scanner output or interview answers.
+  Lake, etc.). Distinct from Fact (sourced graph-fact assertions). Do not use Finding
+  as a synonym for scanner output or interview answers.
 from_schema: https://w3id.org/dataparade/ontology
 is_a: NamedThing
 slots:
@@ -150,8 +152,8 @@ slots:
 ```yaml
 name: Finding
 description: Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security
-  Lake, etc.). Distinct from Discovery (sourced graph-fact assertions). Do not use
-  Finding as a synonym for scanner output or interview answers.
+  Lake, etc.). Distinct from Fact (sourced graph-fact assertions). Do not use Finding
+  as a synonym for scanner output or interview answers.
 from_schema: https://w3id.org/dataparade/ontology
 is_a: NamedThing
 attributes:
@@ -164,7 +166,7 @@ attributes:
     rank: 1000
     owner: Finding
     domain_of:
-    - Discovery
+    - Fact
     - Finding
     range: string
   ocsf_class_uid:
@@ -197,6 +199,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   name:
@@ -206,6 +210,7 @@ attributes:
     owner: Finding
     domain_of:
     - NamedThing
+    - Control
     range: string
   description:
     name: description
@@ -214,6 +219,11 @@ attributes:
     owner: Finding
     domain_of:
     - NamedThing
+    - Mitigation
+    - Control
+    - SlotTemplate
+    - WellArchitectedPractice
+    - PillarAssessment
     range: string
 
 ```

@@ -70,6 +70,9 @@ URI: [prov:Association](http://www.w3.org/ns/prov#Association)
 | [ProvenanceActivity](ProvenanceActivity.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 | [ScanRun](ScanRun.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 | [CloudObservation](CloudObservation.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
+| [DerivationRun](DerivationRun.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
+| [AgentSession](AgentSession.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
+| [InferenceRun](InferenceRun.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 | [InterviewSession](InterviewSession.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 | [ReviewSession](ReviewSession.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 

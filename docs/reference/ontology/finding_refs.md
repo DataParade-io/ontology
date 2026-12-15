@@ -6,7 +6,7 @@ search:
 # Slot: finding_refs 
 
 
-_Security-event Findings (OCSF-ish) that support this node or edge. Not a substitute for asserted_by / Discovery._
+_Security-event Findings (OCSF-ish) that support this node or edge. Not a substitute for asserted_by / Fact._
 
 
 
@@ -38,7 +38,9 @@ URI: [dp:finding_refs](https://w3id.org/dataparade/ontology/finding_refs)
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |  no  |
 | [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |  no  |
 | [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  no  |
+| [Dpia](Dpia.md) | A data protection impact assessment (GDPR Art |  no  |
 | [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  no  |
+| [Control](Control.md) | One control of one organisation or system: what it is (control_kind, control_... |  no  |
 
 
 
@@ -100,7 +102,7 @@ URI: [dp:finding_refs](https://w3id.org/dataparade/ontology/finding_refs)
 ```yaml
 name: finding_refs
 description: Security-event Findings (OCSF-ish) that support this node or edge. Not
-  a substitute for asserted_by / Discovery.
+  a substitute for asserted_by / Fact.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:

@@ -25,8 +25,9 @@ URI: [dp:asserted_value](https://w3id.org/dataparade/ontology/asserted_value)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +41,7 @@ URI: [dp:asserted_value](https://w3id.org/dataparade/ontology/asserted_value)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md), [Answer](Answer.md) |
+| Domain Of | [Fact](Fact.md), [Answer](Answer.md) |
 
 
 
@@ -85,7 +86,7 @@ description: Ontology-shaped value for asserted_slot (enum token, JSON-encoded e
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 - Answer
 range: string
 

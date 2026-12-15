@@ -21,7 +21,9 @@ URI: [dp:name](https://w3id.org/dataparade/ontology/name)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [NamedThing](NamedThing.md) | Identifiable node in the architecture or privacy graph |  no  |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Control](Control.md) | One control of one organisation or system: what it is (control_kind, control_... |  yes  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 | [Finding](Finding.md) | Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security La... |  no  |
 | [System](System.md) | A software system |  no  |
 | [Actor](Actor.md) | Person, role, or persona that interacts with systems |  no  |
@@ -47,7 +49,7 @@ URI: [dp:name](https://w3id.org/dataparade/ontology/name)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [NamedThing](NamedThing.md) |
+| Domain Of | [NamedThing](NamedThing.md), [Control](Control.md) |
 
 
 
@@ -91,6 +93,7 @@ from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - NamedThing
+- Control
 range: string
 
 ```

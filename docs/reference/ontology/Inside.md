@@ -33,8 +33,8 @@ URI: [dp:Inside](https://w3id.org/dataparade/ontology/Inside)
     
         
         
-        Inside --> "*" Discovery : asserted_by
-        click Discovery href "../Discovery/"
+        Inside --> "*" Fact : asserted_by
+        click Fact href "../Fact/"
     
 
         
@@ -104,7 +104,7 @@ URI: [dp:Inside](https://w3id.org/dataparade/ontology/Inside)
 | [evidence](evidence.md) | * <br/> [BoundaryEvidence](BoundaryEvidence.md) | Evidence for this edge (file path, package, deployment config, section) | direct |
 | [source](source.md) | 1 <br/> [NamedThing](NamedThing.md) | Origin of a reified association (Association | [Association](Association.md) |
 | [target](target.md) | 1 <br/> [Boundary](Boundary.md) | Destination of a reified association | [Association](Association.md) |
-| [asserted_by](asserted_by.md) | * <br/> [Discovery](Discovery.md) | Discoveries that assert this graph fact | [Evidenced](Evidenced.md) |
+| [asserted_by](asserted_by.md) | * <br/> [Fact](Fact.md) | Facts that assert this graph fact | [Evidenced](Evidenced.md) |
 | [finding_refs](finding_refs.md) | * <br/> [Finding](Finding.md) | Security-event Findings (OCSF-ish) that support this node or edge | [Evidenced](Evidenced.md) |
 
 
@@ -232,8 +232,10 @@ attributes:
     owner: Inside
     domain_of:
     - Association
-    - Discovery
+    - Fact
+    - ThreatRecord
     - DataFlowFact
+    - PillarAssessment
     range: NamedThing
     required: true
   target:
@@ -249,9 +251,9 @@ attributes:
     required: true
   asserted_by:
     name: asserted_by
-    description: Discoveries that assert this graph fact. Filter by Discovery.source
-      (scan, cloud, interview). Replaces evidenced_by (0.1). In W3C PROV the graph
-      fact prov:wasDerivedFrom each Discovery.
+    description: Facts that assert this graph fact. Filter by Fact.source (FactSource).
+      Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom
+      each Fact.
     from_schema: https://w3id.org/dataparade/ontology
     broad_mappings:
     - prov:wasDerivedFrom
@@ -259,12 +261,13 @@ attributes:
     owner: Inside
     domain_of:
     - Evidenced
-    range: Discovery
+    - DpiaSlot
+    range: Fact
     multivalued: true
   finding_refs:
     name: finding_refs
     description: Security-event Findings (OCSF-ish) that support this node or edge.
-      Not a substitute for asserted_by / Discovery.
+      Not a substitute for asserted_by / Fact.
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     owner: Inside

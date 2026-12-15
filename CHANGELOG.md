@@ -1,3 +1,25 @@
+# [0.9.0](https://github.com/DataParade-io/ontology/compare/v0.8.0...v0.9.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ocsf:** stamp ontology_version from schema/ontology.yaml and fail CI on drift (DATAP-1037) ([09c981a](https://github.com/DataParade-io/ontology/commit/09c981a4d38c7328c8a18d43eeea611aeed843b1))
+* **schema:** make System.in_scope the confirmed scope text, not a boolean ([c6da36e](https://github.com/DataParade-io/ontology/commit/c6da36ebb9a809aa3cca2acbf87d5b796945caea)), closes [#4](https://github.com/DataParade-io/ontology/issues/4)
+
+
+### Features
+
+* **schema:** DPIA vocabularies and slots — lawful basis, retention, data subjects (DATAP-1064) ([#17](https://github.com/DataParade-io/ontology/issues/17)) ([631b8f7](https://github.com/DataParade-io/ontology/commit/631b8f7b3303609cd3082ee38fb9bc6b4e7f34aa))
+* **schema:** Fact and FactSource with agent, ai and review sources (DATAP-1037, DATAP-894) ([252f2c8](https://github.com/DataParade-io/ontology/commit/252f2c8a038aed2618e44184f9897f67c31d9c9b))
+* **schema:** LINDDUN threat records sharing the STRIDE threat pattern (DATAP-575) ([#10](https://github.com/DataParade-io/ontology/issues/10)) ([9fa3226](https://github.com/DataParade-io/ontology/commit/9fa32264e5b4b2165ea02538185b61ba224f515b))
+* **schema:** make ai a deprecated alias of the agent FactSource ([63d82f7](https://github.com/DataParade-io/ontology/commit/63d82f78f80d51507923cca6d50f34484da9fa31))
+* **schema:** OWASP risk rating of threat records with question priority (DATAP-916) ([#14](https://github.com/DataParade-io/ontology/issues/14)) ([5976e43](https://github.com/DataParade-io/ontology/commit/5976e433c342702b9c440eda53389981cbe2b232))
+* **schema:** record how a Fact is known — ProvenanceMethod (DATAP-1059) ([#11](https://github.com/DataParade-io/ontology/issues/11)) ([608e7ec](https://github.com/DataParade-io/ontology/commit/608e7ecc3ef26923ffadfcdd1cf7576bd7e46320))
+* **schema:** region (jurisdiction) trust-boundary kind for cross-border flows (DATAP-1071) ([#12](https://github.com/DataParade-io/ontology/issues/12)) ([a6576bf](https://github.com/DataParade-io/ontology/commit/a6576bf32bfa3fc4926c87d675a8213d9e68830d))
+* **schema:** shared Control concept and control vocabulary with SOC 2 and Well-Architected references (DATAP-1065) ([#16](https://github.com/DataParade-io/ontology/issues/16)) ([4ec285b](https://github.com/DataParade-io/ontology/commit/4ec285bc724d5cd8ae3d2bcc86a27c87e337ad52))
+* **schema:** Well-Architected goal pillars, slot templates and pillar assessments (DATAP-1063) ([#15](https://github.com/DataParade-io/ontology/issues/15)) ([bcde090](https://github.com/DataParade-io/ontology/commit/bcde090db906175e5e6168085e969ce952b4df52))
+* **taxonomy:** reconcile Purpose with the app's processing purposes, grounded in DPV (DATAP-1037) ([3f6ec64](https://github.com/DataParade-io/ontology/commit/3f6ec64e6a509ce8f1df7c454bb05409650bbde4))
+
 # 0.9.0 — DATAP-1037, DATAP-575 (unreleased)
 
 Agent source for Facts, one source enum, purposes reconciled with the app, LINDDUN threat records next to STRIDE, and OCSF version pins that follow the schema. Additive: 0.8.0 data stays valid. Read the [migration note](docs/migrations/0.9.0.md).

@@ -35,8 +35,8 @@ URI: [dp:InfrastructureNode](https://w3id.org/dataparade/ontology/Infrastructure
     
         
         
-        InfrastructureNode --> "*" Discovery : asserted_by
-        click Discovery href "../Discovery/"
+        InfrastructureNode --> "*" Fact : asserted_by
+        click Fact href "../Fact/"
     
 
         
@@ -121,7 +121,7 @@ URI: [dp:InfrastructureNode](https://w3id.org/dataparade/ontology/Infrastructure
 | [exposes](exposes.md) | * <br/> [NamedThing](NamedThing.md) | Endpoints or nodes this infrastructure makes reachable | direct |
 | [routes_to](routes_to.md) | * <br/> [NamedThing](NamedThing.md) | Where this infrastructure forwards traffic | direct |
 | [environment](environment.md) | 0..1 <br/> [Environment](Environment.md) | Environment this node or instance belongs to | direct |
-| [asserted_by](asserted_by.md) | * <br/> [Discovery](Discovery.md) | Discoveries that assert this graph fact | [Evidenced](Evidenced.md) |
+| [asserted_by](asserted_by.md) | * <br/> [Fact](Fact.md) | Facts that assert this graph fact | [Evidenced](Evidenced.md) |
 | [finding_refs](finding_refs.md) | * <br/> [Finding](Finding.md) | Security-event Findings (OCSF-ish) that support this node or edge | [Evidenced](Evidenced.md) |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) |  | [NamedThing](NamedThing.md) |
 | [name](name.md) | 0..1 <br/> [String](String.md) |  | [NamedThing](NamedThing.md) |
@@ -242,9 +242,9 @@ attributes:
     range: Environment
   asserted_by:
     name: asserted_by
-    description: Discoveries that assert this graph fact. Filter by Discovery.source
-      (scan, cloud, interview). Replaces evidenced_by (0.1). In W3C PROV the graph
-      fact prov:wasDerivedFrom each Discovery.
+    description: Facts that assert this graph fact. Filter by Fact.source (FactSource).
+      Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom
+      each Fact.
     from_schema: https://w3id.org/dataparade/ontology
     broad_mappings:
     - prov:wasDerivedFrom
@@ -252,12 +252,13 @@ attributes:
     owner: InfrastructureNode
     domain_of:
     - Evidenced
-    range: Discovery
+    - DpiaSlot
+    range: Fact
     multivalued: true
   finding_refs:
     name: finding_refs
     description: Security-event Findings (OCSF-ish) that support this node or edge.
-      Not a substitute for asserted_by / Discovery.
+      Not a substitute for asserted_by / Fact.
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     owner: InfrastructureNode
@@ -277,6 +278,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   name:
@@ -286,6 +289,7 @@ attributes:
     owner: InfrastructureNode
     domain_of:
     - NamedThing
+    - Control
     range: string
   description:
     name: description
@@ -294,6 +298,11 @@ attributes:
     owner: InfrastructureNode
     domain_of:
     - NamedThing
+    - Mitigation
+    - Control
+    - SlotTemplate
+    - WellArchitectedPractice
+    - PillarAssessment
     range: string
 
 ```

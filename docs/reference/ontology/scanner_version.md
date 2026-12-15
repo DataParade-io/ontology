@@ -20,7 +20,7 @@ URI: [dp:scanner_version](https://w3id.org/dataparade/ontology/scanner_version)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SoftwareAgent](SoftwareAgent.md) | Software that ran an activity, such as dataparade-cli or AI inference |  no  |
+| [SoftwareAgent](SoftwareAgent.md) | Software that ran an activity, such as dataparade-cli, AI inference or a codi... |  no  |
 
 
 

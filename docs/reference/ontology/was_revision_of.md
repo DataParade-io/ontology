@@ -20,7 +20,7 @@ URI: [prov:wasRevisionOf](http://www.w3.org/ns/prov#wasRevisionOf)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 
 
 
