@@ -1,0 +1,4 @@
+# Synthetic.
+# ai is the deprecated alias of agent and needs the same review.
+factor_score: 6
+factor_source: ai

@@ -1,0 +1,3 @@
+# Synthetic.
+id: dp:example/risk/no-rates
+threat_agent_size: {factor_score: 9, factor_source: derived}

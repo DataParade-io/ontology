@@ -18,6 +18,7 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `control_family.yaml` | `ControlFamily` | Family of a `Control`: identity and access, data protection, change management, … |
 | `control_implementation_status.yaml` | `ControlImplementationStatus` | Status of a `Control`: unknown, implemented, partially implemented, planned, not implemented, not applicable |
 | `control_framework.yaml` | `ControlFramework`, `Soc2CriteriaSeries`, `WellArchitectedSecurityQuestion` | Frameworks a `Control` maps to, and the SOC 2 and Well-Architected security ids (ids and short titles only) |
+| `owasp_risk_rating.yaml` | `OwaspLevel`, `OwaspSeverity`, `ImpactBasis` | OWASP Risk Rating levels (low, medium, high), overall severity (note to critical) and impact basis of a `RiskRating` (hand-edited, from the OWASP method) |
 | `purpose.yaml` | `Purpose` | Why a flow exists, with W3C DPV purposes as `meaning` / `close_mappings` and the app values that collapse onto each term as `aliases` |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
 | `external_system_category.yaml` | `ExternalSystemCategory` | Rollup bucket for `ExternalSystem` |
