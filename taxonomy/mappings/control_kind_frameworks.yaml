@@ -38,12 +38,12 @@ kinds:
     family: data_protection
     soc2_tsc_2017: [C1.1]
     aws_well_architected_security: [SEC07]
-    nist_privacy_framework_1_1: [ID.IM-P6]  # approved by Ryan 2026-12-14
+    nist_privacy_framework_1_1: [ID.IM-P6]  # decided by the lead on the owner's delegation 2026-12-14; the owner can reverse it
   data_inventory_and_mapping:
     family: privacy
     soc2_tsc_2017: [CC6.1]
     aws_well_architected_security: [SEC07]
-    nist_privacy_framework_1_1: [ID.IM-P1]  # approved by Ryan 2026-12-14
+    nist_privacy_framework_1_1: [ID.IM-P1]  # decided by the lead on the owner's delegation 2026-12-14; the owner can reverse it
   data_retention_and_disposal:
     family: data_protection
     soc2_tsc_2017: [C1.2, P4.2, P4.3]
@@ -153,7 +153,7 @@ kinds:
     family: governance_and_risk
     soc2_tsc_2017: [CC5.3]
     aws_well_architected_security: []
-    nist_privacy_framework_1_1: [GV.PO-P1]  # approved by Ryan 2026-12-14
+    nist_privacy_framework_1_1: [GV.PO-P1]  # decided by the lead on the owner's delegation 2026-12-14; the owner can reverse it
   consent_management:
     family: privacy
     soc2_tsc_2017: [P2.1]

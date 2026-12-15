@@ -49,7 +49,7 @@ INVALID_REASONS = {
 NIST_PF = "nist_privacy_framework_1_1"
 # Control kinds with no fitting NIST Privacy Framework 1.1 subcategory. Left empty rather
 # than forced (decision of 2026-12-14); change this set only with a reviewed mapping.
-# Ryan confirmed dependency_scanning and input_validation stay unmapped.
+# dependency_scanning and input_validation stay unmapped (decided by the lead on the owner's delegation; the owner can reverse it).
 NIST_PF_UNMAPPED = {
     "key_management",
     "monitoring_and_alerting",
@@ -57,7 +57,7 @@ NIST_PF_UNMAPPED = {
     "dependency_scanning",
     "input_validation",
 }
-# Crosswalk entries Ryan approved on 2026-12-14.
+# Crosswalk entries decided by the lead on the owner's delegation on 2026-12-14; the owner can reverse them.
 NIST_PF_APPROVED = {
     "data_inventory_and_mapping": ["ID.IM-P1"],
     "privacy_policy": ["GV.PO-P1"],

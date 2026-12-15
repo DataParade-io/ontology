@@ -42,7 +42,7 @@ Links to controls:
 - **Version 1.1** (NIST CSWP 40). It is the version NIST's Privacy Framework page now presents, and its Core renumbers much of 1.0: for example, 1.0's `PR.AC-P4` is `PR.AA-P5` in 1.1, and `PR.PO-P3` (backups) is `PR.DS-P10`. The value is `nist_privacy_framework_1_1`, so a later version gets its own value instead of silently changing meaning.
 - **Subcategory ids only.** The `FrameworkMapping` rule accepts ids like `ID.IM-P1` or `CT.DM-P10`, not category ids (`CT.DM`) or Cybersecurity Framework ids (`PR.DS-01`). Every id in the lookup table was checked against NIST's 1.1 Core spreadsheet: all 26 are live subcategories, and none is one that 1.1 withdrew or moved. A test keeps the withdrawn and moved 1.0 ids out.
 - **Empty where nothing fits.** Five kinds have no Privacy Framework subcategory: `key_management`, `monitoring_and_alerting`, `code_review`, `dependency_scanning` and `input_validation`. A test pins that set, so a mapping can only be added deliberately.
-- **Ryan's decisions of 2026-12-14** (answers to the two crosswalk questions on PR #16):
+- **Decisions of 2026-12-14, by the lead on the owner's delegation (the owner can reverse them)** (answers to the two crosswalk questions on PR #16):
   - Two new control terms: `data_inventory_and_mapping`, mapped to `ID.IM-P1`, and `privacy_policy`, mapped to `GV.PO-P1`. `privacy_policy` is the organisation's internal policy; `privacy_notice` stays the notice to the people whose data it is.
   - `data_classification` maps to `ID.IM-P6`.
   - `dependency_scanning` and `input_validation` stay unmapped. Their candidates (`PR.DS-P8`, `CT.DM-P10`) were considered and rejected.
