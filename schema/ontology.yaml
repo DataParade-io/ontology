@@ -22,3 +22,4 @@ imports:
   - provenance
   - threat
   - dpia
+  - risk_rating

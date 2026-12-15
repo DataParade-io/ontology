@@ -3,6 +3,8 @@
 # Source: src/boundaries/boundaries.ts at origin/feat/DATAP-913-trust-boundaries (c12b2742d1)
 # Source: patterns/boundaries.rules.yaml at origin/feat/DATAP-913-trust-boundaries (c12b2742d1)
 # Regenerate when the scanner branches it names are merged.
+# Exception: "region" is hand-added (DATAP-1071) until the scanner's BOUNDARY_KINDS has it;
+# add it there before regenerating, or regeneration drops it.
 id: https://w3id.org/dataparade/ontology/taxonomy/boundary-kind
 name: dataparade_boundary_kind
 title: BoundaryKind vocabulary
@@ -36,5 +38,7 @@ enums:
         description: "A vendor, third-party API or SDK outside the system."
       "external_actor":
         description: "People and other actors outside the system."
+      "region":
+        description: "A geographic region or legal jurisdiction (a country, a cloud region, or a grouping such as the EEA) that the elements inside it run or store data in. A flow between two region boundaries crosses a border. The region is in country_code, cloud_region and jurisdiction on the Boundary (DATAP-1071)."
       "other":
         description: "Code that fits no other kind."

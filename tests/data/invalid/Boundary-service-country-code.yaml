@@ -1,0 +1,4 @@
+# Synthetic. Region slots belong on region boundaries only.
+# id and name are omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances.
+boundary_kind: service
+country_code: DE

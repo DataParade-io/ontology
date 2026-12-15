@@ -1,0 +1,60 @@
+# Written by hand from the OWASP Risk Rating Methodology
+# (https://owasp.org/www-community/OWASP_Risk_Rating_Methodology), DATAP-916.
+id: https://w3id.org/dataparade/ontology/taxonomy/owasp-risk-rating
+name: dataparade_owasp_risk_rating
+title: OWASP Risk Rating vocabularies
+description: >-
+  The levels of the OWASP Risk Rating Methodology: the likelihood and impact level of a
+  0 to 9 score, the overall risk severity the OWASP matrix gives for a likelihood level
+  and an impact level, and which impact (technical or business) a rating used. Used by
+  RiskRating, the risk rating of a STRIDE or LINDDUN threat record.
+license: MIT
+see_also:
+  - https://owasp.org/www-community/OWASP_Risk_Rating_Methodology
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  OwaspLevel:
+    description: >-
+      Level of an OWASP likelihood or impact score (the mean of its factors, 0 to 9).
+    permissible_values:
+      "low":
+        description: "Score from 0 up to, but not including, 3."
+      "medium":
+        description: "Score from 3 up to, but not including, 6."
+      "high":
+        description: "Score from 6 to 9."
+
+  OwaspSeverity:
+    description: >-
+      Overall risk severity from the OWASP matrix of likelihood level and impact level.
+      Impact low gives note, low or medium for likelihood low, medium or high; impact
+      medium gives low, medium or high; impact high gives medium, high or critical.
+      Values are ordered from least to most severe.
+    permissible_values:
+      "note":
+        description: "Likelihood low and impact low. OWASP's lowest severity, below low."
+      "low":
+        description: "Likelihood medium and impact low, or likelihood low and impact medium."
+      "medium":
+        description: "Likelihood high and impact low, both medium, or likelihood low and impact high."
+      "high":
+        description: "Likelihood high and impact medium, or likelihood medium and impact high."
+      "critical":
+        description: "Likelihood high and impact high."
+
+  ImpactBasis:
+    description: >-
+      Which OWASP impact factors gave the impact score of a rating. OWASP prefers the
+      business impact when the business factors are known, and falls back to the
+      technical impact.
+    permissible_values:
+      "technical":
+        description: "The mean of the four technical impact factors (loss of confidentiality, integrity, availability, accountability)."
+      "business":
+        description: "The mean of the four business impact factors (financial damage, reputation damage, non-compliance, privacy violation)."

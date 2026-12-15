@@ -1,0 +1,5 @@
+# Synthetic.
+id: dp:example/risk/levels-without-severity
+rates: dp:example/threat/Threat-stride-open
+likelihood_level: medium
+impact_level: low

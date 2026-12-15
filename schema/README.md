@@ -9,11 +9,12 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `static.yaml` | `System`, `Actor`, `ExternalSystem`, `Container`, `Component` |
 | `portfolio.yaml` | `Scope`, `in_portfolio` |
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
-| `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
+| `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind`; region boundaries carry `country_code`, `cloud_region`, `jurisdiction` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `DerivationRun`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `threat.yaml` | `ThreatRecord` (the shared pattern), `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `LinddunThreat` (one LINDDUN category on an element or the whole diagram, with `property_evidence` and, on `U`, `Nr` and `Nc` threats, `interview_question`), `ControlEvidence`, `PropertyEvidence` |
 | `dpia.yaml` | `PersonalDataProcessing` (the DPIA facts of a `SendsDataTo` flow: lawful basis, Art. 9 condition, data subjects, retention, transfer), `Dpia`, `DpiaSlot` (status of one DPIA slot on one element, with `interview_question` when unknown), `Recipient`, `Mitigation` |
+| `risk_rating.yaml` | `RiskRating` (the OWASP Risk Rating of one `Threat` or `LinddunThreat`: 16 factors 0–9 or unknown, derived likelihood, impact and severity, severity floor and ceiling) and `RiskFactorRating` (score, `factor_source`, and for an unknown factor `interview_question` and `question_priority`). See [docs/decisions/0.9.0-owasp-risk-rating.md](../docs/decisions/0.9.0-owasp-risk-rating.md) ([DATAP-916](https://dataparade.atlassian.net/browse/DATAP-916)) |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Fact.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
@@ -36,6 +37,7 @@ Graph facts cite supporting Facts via `asserted_by` on the `Evidenced` mixin. Se
 - Each source names the activity that generates it: `scan` → `ScanRun`, `cloud` → `CloudObservation`, `derived` → `DerivationRun`, `agent` → `AgentSession` (AI inference: its subclass `InferenceRun`), `interview` → `InterviewSession`, `review` → `ReviewSession`.
 - Interview-sourced Facts require human `reviewer` + `raw_evidence_ref` to land in living KB.
 - Agent-sourced Facts require human `reviewer` + `reviewed_at` (a rule on `Fact`); the agent only proposes. Accepting the proposal does not change the source.
+- Source says who or what produced the Fact; method says how sure we are of each step that supports it. `provenance_method` (optional, `ProvenanceMethod`, defined next to `FactSource` in `core.yaml`) says how the value is known: `read_from_code`, `inferred`, `ambiguous`, `name_matched` or `confirmed_by_person`. `produced_by_rules` names the rules that fired. `confirmed_by_person` requires `reviewer` + `reviewed_at`, the person who confirmed it. See [docs/decisions/0.9.0-provenance-method.md](../docs/decisions/0.9.0-provenance-method.md).
 - Scan-sourced identity wins conflicts; interview, cloud, agent or ai assertions that would rewrite scan-known identity → escalate, do not land.
 - For attribute values, stores usually let a person (`interview`, `review`) win over an accepted `agent` value, and that win over `scan` and `cloud`; unreviewed proposals win over nothing. That is store policy, not schema. See [docs/decisions/0.9.0-fact-source.md](../docs/decisions/0.9.0-fact-source.md), which also maps the app's provenance values onto `FactSource`.
 
@@ -55,6 +57,8 @@ See [DATAP-641](https://dataparade.atlassian.net/browse/DATAP-641), [DATAP-681](
 ## Boundaries
 
 A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATAP-913)). Each element has one `Inside` edge to its innermost boundary, and a boundary can be inside another boundary. Each edge carries `confidence` and `evidence` (file path, section, package, deployment config). Crossings are never stored. A flow crosses a boundary when its two ends are in different innermost boundaries; consumers calculate this.
+
+A region boundary (`boundary_kind: region`, [DATAP-1071](https://dataparade.atlassian.net/browse/DATAP-1071)) is a country, cloud region or legal jurisdiction that other boundaries sit inside. It carries at least one of `country_code` (ISO 3166-1 alpha-2, close to `dpv:hasCountry`), `cloud_region` (the provider's region id, such as `eu-central-1`) and `jurisdiction` (an uppercase grouping such as `EEA`, close to `dpv:hasJurisdiction`). These slots are only allowed on region boundaries. When the code shows that data goes to another region but not which country, `country_code` is `unknown` and the boundary carries the `interview_question` that settles it, as an unknown LINDDUN threat does. Cross-border crossings are calculated like any other: a flow is cross-border when its two ends sit in different region boundaries, and each side's region is on its region boundary. A crossing that leaves a `jurisdiction` is a transfer out of it (`dpv:CrossBorderTransfer`).
 
 ## Threats
 
