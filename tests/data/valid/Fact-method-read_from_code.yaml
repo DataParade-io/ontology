@@ -1,0 +1,11 @@
+# Synthetic. id is omitted: LinkML 1.12 JSON Schema validation rejects it on Fact (also on 0.8.0 Discovery).
+# The scanner read the value from code; the rule that fired is named.
+source: scan
+asserted_at: "2026-01-01T10:00:00Z"
+asserts: dp:example/flow/flow_0001
+asserted_slot: data_categories
+asserted_value: "[\"dpv:EmailAddress\"]"
+location: src/example/mailer.ts:12-14
+provenance_method: read_from_code
+produced_by_rules:
+  - dp:rule/example-pack/email-sdk-call
