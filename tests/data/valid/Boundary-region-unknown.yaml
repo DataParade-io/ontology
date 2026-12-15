@@ -1,0 +1,7 @@
+# Synthetic. The code shows data leaving for a vendor region but not which country:
+# id and name are omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances.
+# country_code is unknown and the boundary carries the interview question.
+boundary_kind: region
+country_code: unknown
+interview_question: >-
+  In which country does the example email vendor store the messages and addresses it receives?

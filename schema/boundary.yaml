@@ -10,11 +10,13 @@ license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
   dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
 default_prefix: dp
 default_range: string
 imports:
   - linkml:types
   - core
+  - threat
   - ../taxonomy/boundary_kind
 
 enums:
@@ -36,9 +38,84 @@ classes:
     description: >-
       A boundary across which the level of trust changes (for example "user's
       browser", "AWS account", "Stripe"). Can itself be inside another boundary.
+      A region boundary (boundary_kind region) is a country, cloud region or legal
+      jurisdiction; a flow between elements in two different region boundaries
+      crosses a border, and each side's region is on its region boundary.
     slots:
       - boundary_kind
       - inside
+      - country_code
+      - cloud_region
+      - jurisdiction
+      - interview_question
+    slot_usage:
+      interview_question:
+        description: >-
+          On a region boundary whose country is unknown, the question an interview
+          asks to settle it, for example which country the data of a vendor or a
+          cloud account is stored in. Present only when country_code is unknown.
+    rules:
+      - description: A region boundary says where it is, or says that the country is unknown.
+        preconditions:
+          slot_conditions:
+            boundary_kind:
+              equals_string: region
+        postconditions:
+          any_of:
+            - slot_conditions:
+                country_code:
+                  required: true
+            - slot_conditions:
+                cloud_region:
+                  required: true
+            - slot_conditions:
+                jurisdiction:
+                  required: true
+      - description: An unknown country carries the interview question that settles it.
+        preconditions:
+          slot_conditions:
+            country_code:
+              equals_string: unknown
+        postconditions:
+          slot_conditions:
+            interview_question:
+              required: true
+      - description: Only a region boundary whose country is unknown carries an interview question.
+        preconditions:
+          slot_conditions:
+            interview_question:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            country_code:
+              equals_string: unknown
+      - description: Only a region boundary has a country code.
+        preconditions:
+          slot_conditions:
+            country_code:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            boundary_kind:
+              equals_string: region
+      - description: Only a region boundary has a cloud region.
+        preconditions:
+          slot_conditions:
+            cloud_region:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            boundary_kind:
+              equals_string: region
+      - description: Only a region boundary has a jurisdiction.
+        preconditions:
+          slot_conditions:
+            jurisdiction:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            boundary_kind:
+              equals_string: region
 
   BoundaryEvidence:
     description: One piece of evidence for an inside edge.
@@ -88,3 +165,30 @@ slots:
   evidence_ref:
     range: string
     description: The file path, package name, deployment resource or section id.
+  country_code:
+    range: string
+    pattern: "^([A-Z]{2}|unknown)$"
+    close_mappings:
+      - dpv:hasCountry
+    description: >-
+      ISO 3166-1 alpha-2 code of the country a region boundary is in, for example DE
+      or IE, or unknown when the code shows that data leaves for another region but
+      not which country (then interview_question is required). Only on region
+      boundaries. Uses the codes DPV's location extension uses (loc:DE).
+  cloud_region:
+    range: string
+    pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+    description: >-
+      The cloud provider's region id of a region boundary, for example eu-central-1
+      (AWS), europe-west3 (Google Cloud) or westeurope (Azure). Only on region
+      boundaries. Omit it when it is not known; do not write unknown.
+  jurisdiction:
+    range: string
+    pattern: "^[A-Z][A-Z0-9-]*$"
+    close_mappings:
+      - dpv:hasJurisdiction
+    description: >-
+      Optional legal-jurisdiction grouping of a region boundary, as an uppercase
+      code, for example EEA, EU, GB or US. DPV's legal extension uses the same codes
+      (loc:EU). Consumers use it to tell a transfer inside one jurisdiction (DE to
+      IE, both EEA) from one out of it. Only on region boundaries.
