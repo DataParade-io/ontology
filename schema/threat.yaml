@@ -37,8 +37,9 @@ classes:
       evidence. A threat record exists for every category that applies, so it does not
       mean a threat is present: status unknown means no evidence either way, and no
       evidence never sets open. threat_status is what rules and evidence say;
-      triage_status is what a person decided. Severity, mitigation notes and the
-      other triage fields of the LINDDUN PRD wait for DATAP-916.
+      triage_status is what a person decided. Severity comes from the OWASP risk
+      rating (RiskRating, DATAP-916); mitigation notes and the other triage fields
+      of the LINDDUN PRD are not in the schema yet.
     slots:
       - applies_to
       - element_shape

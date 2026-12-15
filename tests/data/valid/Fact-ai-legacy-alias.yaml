@@ -1,4 +1,4 @@
-# Synthetic. ai is a deprecated alias of agent (pending Ryan's confirmation, DATAP-1037).
+# Synthetic. ai is a deprecated alias of agent (DATAP-1037; decided by the lead on the owner's delegation (2026-12-15): kept so older data stays readable; new data uses `agent`).
 # id is omitted: LinkML 1.12 JSON Schema validation rejects it on Fact (also on 0.8.0 Discovery).
 # Legacy ai records have no reviewer and must stay valid; the agent review rule does not apply.
 source: ai

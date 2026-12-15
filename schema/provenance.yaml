@@ -126,7 +126,7 @@ classes:
       that no scanner rule produced. Informed by the ScanRun whose output it read
       (was_informed_by) and associated with the dataparade-ai-inference SoftwareAgent.
       A kind of AgentSession, so its proposals have source agent (DATAP-894's ai is a
-      deprecated alias, pending Ryan's confirmation).
+      deprecated alias, decided by the lead on the owner's delegation (2026-12-15): kept so older data stays readable; new data uses `agent`).
     broad_mappings:
       - prov:Activity
     slots:

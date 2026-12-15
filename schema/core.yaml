@@ -59,7 +59,7 @@ enums:
           required, as for interview.
       ai:
         deprecated: >-
-          Alias of agent since 0.9.0, pending Ryan's confirmation (DATAP-1037). Map ai to
+          Alias of agent since 0.9.0 (DATAP-1037; decided by the lead on the owner's delegation (2026-12-15): kept so older data stays readable; new data uses `agent`). Map ai to
           agent when reading. Still accepted so existing records validate.
         deprecated_element_has_exact_replacement: agent
         description: >-
