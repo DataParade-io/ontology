@@ -69,9 +69,11 @@ Aligns 1:1 with LinkML `Fact` (`schema/core.yaml`).
 | `brief_sha` | interview land | Brief pin SHA |
 | `skill_sha` | interview land | Skill pin SHA |
 | `supersedes` | no | Prior Fact id |
+| `provenance_method` | no | `ProvenanceMethod`: `read_from_code` \| `inferred` \| `ambiguous` \| `name_matched` \| `confirmed_by_person` |
+| `produced_by_rules` | no | Ids of the rules that fired (DATAP-1009) |
 | `related_resource_refs` | no | Join hints for Finding↔Fact (ARNs, `cmp_*`, `flow_*`) |
 
-Conditional requirements in the schema: `source: interview` needs `raw_evidence_ref`, `reviewer`, `reviewed_at`, `brief_sha` and `skill_sha`; `source: agent` needs `reviewer` and `reviewed_at` (a person accepted the agent's proposal).
+Conditional requirements in the schema: `source: interview` needs `raw_evidence_ref`, `reviewer`, `reviewed_at`, `brief_sha` and `skill_sha`; `source: agent` needs `reviewer` and `reviewed_at` (a person accepted the agent's proposal); `provenance_method: confirmed_by_person` needs `reviewer` and `reviewed_at`.
 
 ## Finding ↔ Fact join rules
 

@@ -52,6 +52,8 @@
         "brief_sha": { "type": "string_t" },
         "skill_sha": { "type": "string_t" },
         "supersedes": { "type": "string_t" },
+        "provenance_method": { "type": "string_t", "enum": ["read_from_code", "inferred", "ambiguous", "name_matched", "confirmed_by_person"], "description": "LinkML ProvenanceMethod: how the value is known." },
+        "produced_by_rules": { "type": "array", "items": { "type": "string_t" }, "description": "Ids of the rules that fired." },
         "related_resource_refs": { "type": "array", "items": { "type": "string_t" } }
       }
     }

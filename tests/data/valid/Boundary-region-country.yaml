@@ -1,0 +1,6 @@
+# Synthetic. A region boundary with a country, a cloud region and a jurisdiction (DATAP-1071).
+# id and name are omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances.
+boundary_kind: region
+country_code: DE
+cloud_region: eu-central-1
+jurisdiction: EEA

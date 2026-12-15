@@ -98,6 +98,15 @@
         "brief_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
         "skill_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
         "supersedes": { "type": "string", "minLength": 1 },
+        "provenance_method": {
+          "description": "LinkML ProvenanceMethod: how the value is known (DATAP-1059). confirmed_by_person needs reviewer and reviewed_at.",
+          "enum": ["read_from_code", "inferred", "ambiguous", "name_matched", "confirmed_by_person"]
+        },
+        "produced_by_rules": {
+          "description": "Ids of the rules that fired to produce this Fact (DATAP-1009).",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
         "related_resource_refs": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
@@ -123,6 +132,15 @@
           "if": {
             "properties": { "source": { "const": "agent" } },
             "required": ["source"]
+          },
+          "then": {
+            "required": ["reviewer", "reviewed_at"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "provenance_method": { "const": "confirmed_by_person" } },
+            "required": ["provenance_method"]
           },
           "then": {
             "required": ["reviewer", "reviewed_at"]
