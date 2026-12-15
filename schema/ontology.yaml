@@ -21,6 +21,7 @@ imports:
   - privacy
   - provenance
   - threat
+  - control
   - interview_goal
   - well_architected
   - risk_rating

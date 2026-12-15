@@ -65,7 +65,16 @@ class ThreatRecordPatternTest(unittest.TestCase):
         self.assertTrue(pattern["mixin"])
         self.assertEqual(
             set(pattern["slots"]),
-            {"applies_to", "element_shape", "threat_status", "triage_status", "source", "reviewer", "reviewed_at"},
+            {
+                "applies_to",
+                "element_shape",
+                "threat_status",
+                "triage_status",
+                "source",
+                "reviewer",
+                "reviewed_at",
+                "mitigated_by",
+            },
         )
         self.assertEqual(pattern["slot_usage"]["source"]["range"], "FactSource")
         for name in ("Threat", "LinddunThreat"):

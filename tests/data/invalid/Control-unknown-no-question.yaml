@@ -1,0 +1,5 @@
+# Synthetic. Invalid: an unknown control carries an interview question.
+id: dp:example/control/backups
+name: Daily database backups
+control_kind: backup_and_restore
+implementation_status: unknown

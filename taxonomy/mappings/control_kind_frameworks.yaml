@@ -1,0 +1,166 @@
+# ControlKind (taxonomy/control_kind.yaml) -> ControlFamily and framework references (DATAP-1065).
+# Not a LinkML schema: a lookup table that the SOC 2 readiness and Well-Architected goals
+# can read to know which control kinds bear on which criteria.
+# Reasoning and the questions for a person: docs/decisions/control-vocabulary.md.
+# tests/test_control_vocabulary.py checks this file against the control vocabularies.
+#
+# Each kind has a family (ControlFamily) and, per framework, a list of criterion ids.
+# The keys after family are ControlFramework values, so ISO/IEC 27001 Annex A
+# (iso_27001_2022_annex_a) and NIST CSF (nist_csf_2_0) lists can be added the same way.
+# Every reference is "related" (FrameworkMapping.mapping_relation): the control helps meet
+# the criterion, it does not satisfy it alone. An empty list means the framework has no
+# matching criterion in scope (the Well-Architected security pillar does not cover
+# backups, vendors or privacy notices); no match is forced.
+#
+# nist_privacy_framework_1_1 is the reference crosswalk for this vocabulary (decided
+# 2026-12-14): Privacy Framework 1.1 Core subcategory ids (NIST CSWP 40), checked against
+# NIST's 1.1 Core spreadsheet. Only ids 1.1 keeps: none of the 1.0 ids it withdrew or moved.
+# Vocabulary and crosswalk only: no severities and no role in ranking.
+# Ids only. No criteria text: read the frameworks for the wording.
+review_status: proposed  # drafted by an agent; a person has not reviewed the references yet
+kinds:
+  encryption_at_rest:
+    family: data_protection
+    soc2_tsc_2017: [CC6.1, C1.1]
+    aws_well_architected_security: [SEC08]
+    nist_privacy_framework_1_1: [PR.DS-P1]
+  encryption_in_transit:
+    family: data_protection
+    soc2_tsc_2017: [CC6.7]
+    aws_well_architected_security: [SEC09]
+    nist_privacy_framework_1_1: [PR.DS-P2]
+  key_management:
+    family: data_protection
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC08, SEC09]
+    nist_privacy_framework_1_1: []
+  data_classification:
+    family: data_protection
+    soc2_tsc_2017: [C1.1]
+    aws_well_architected_security: [SEC07]
+    nist_privacy_framework_1_1: [ID.IM-P6]  # decided by the lead on the owner's delegation 2026-12-14; the owner can reverse it
+  data_inventory_and_mapping:
+    family: privacy
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC07]
+    nist_privacy_framework_1_1: [ID.IM-P1]  # decided by the lead on the owner's delegation 2026-12-14; the owner can reverse it
+  data_retention_and_disposal:
+    family: data_protection
+    soc2_tsc_2017: [C1.2, P4.2, P4.3]
+    aws_well_architected_security: [SEC07]
+    nist_privacy_framework_1_1: [CT.PO-P2, CT.DM-P5]
+  backup_and_restore:
+    family: availability_and_resilience
+    soc2_tsc_2017: [A1.2, A1.3]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [PR.DS-P10]
+  role_based_access_control:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.1, CC6.3]
+    aws_well_architected_security: [SEC03]
+    nist_privacy_framework_1_1: [PR.AA-P5]
+  least_privilege:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.3]
+    aws_well_architected_security: [SEC03]
+    nist_privacy_framework_1_1: [PR.AA-P5]
+  access_review:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.2, CC6.3]
+    aws_well_architected_security: [SEC03]
+    nist_privacy_framework_1_1: [PR.AA-P5]
+  multi_factor_authentication:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC02]
+    nist_privacy_framework_1_1: [PR.AA-P3]
+  secrets_management:
+    family: identity_and_access
+    soc2_tsc_2017: [CC6.1]
+    aws_well_architected_security: [SEC02]
+    nist_privacy_framework_1_1: [PR.AA-P1]
+  network_segmentation:
+    family: infrastructure_protection
+    soc2_tsc_2017: [CC6.6]
+    aws_well_architected_security: [SEC05]
+    nist_privacy_framework_1_1: [PR.IR-P1]
+  environment_separation:
+    family: infrastructure_protection
+    soc2_tsc_2017: [CC8.1]
+    aws_well_architected_security: [SEC01]
+    nist_privacy_framework_1_1: [PR.IR-P1]
+  vulnerability_management:
+    family: infrastructure_protection
+    soc2_tsc_2017: [CC7.1]
+    aws_well_architected_security: [SEC06]
+    nist_privacy_framework_1_1: [PR.PS-P2]
+  audit_logging:
+    family: detection_and_monitoring
+    soc2_tsc_2017: [CC7.2]
+    aws_well_architected_security: [SEC04]
+    nist_privacy_framework_1_1: [CT.DM-P9]
+  monitoring_and_alerting:
+    family: detection_and_monitoring
+    soc2_tsc_2017: [CC7.2, CC7.3]
+    aws_well_architected_security: [SEC04]
+    nist_privacy_framework_1_1: []
+  incident_response:
+    family: incident_response
+    soc2_tsc_2017: [CC7.3, CC7.4, CC7.5]
+    aws_well_architected_security: [SEC10]
+    nist_privacy_framework_1_1: [PR.PO-P7, CM.AW-P7]
+  change_management:
+    family: change_management
+    soc2_tsc_2017: [CC8.1]
+    aws_well_architected_security: [SEC11]
+    nist_privacy_framework_1_1: [PR.PS-P1]
+  code_review:
+    family: application_security
+    soc2_tsc_2017: [CC8.1]
+    aws_well_architected_security: [SEC11]
+    nist_privacy_framework_1_1: []
+  dependency_scanning:
+    family: application_security
+    soc2_tsc_2017: [CC7.1]
+    aws_well_architected_security: [SEC11]
+    nist_privacy_framework_1_1: []
+  input_validation:
+    family: processing_integrity
+    soc2_tsc_2017: [PI1.2]
+    aws_well_architected_security: [SEC11]
+    nist_privacy_framework_1_1: []
+  vendor_risk_review:
+    family: vendor_management
+    soc2_tsc_2017: [CC9.2]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [ID.RA-P6, GV.DE-P4]
+  security_awareness_training:
+    family: personnel_security
+    soc2_tsc_2017: [CC1.4, CC2.2]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [GV.AT-P1]
+  risk_assessment:
+    family: governance_and_risk
+    soc2_tsc_2017: [CC3.1, CC3.2]
+    aws_well_architected_security: [SEC01]
+    nist_privacy_framework_1_1: [ID.RA-P3, ID.RA-P4]
+  privacy_notice:
+    family: privacy
+    soc2_tsc_2017: [P1.1]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [CM.AW-P1]
+  privacy_policy:
+    family: governance_and_risk
+    soc2_tsc_2017: [CC5.3]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [GV.PO-P1]  # decided by the lead on the owner's delegation 2026-12-14; the owner can reverse it
+  consent_management:
+    family: privacy
+    soc2_tsc_2017: [P2.1]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [CT.PO-P1, CT.PO-P3]
+  data_subject_access:
+    family: privacy
+    soc2_tsc_2017: [P5.1, P5.2]
+    aws_well_architected_security: []
+    nist_privacy_framework_1_1: [CT.PO-P3, CT.DM-P1]
