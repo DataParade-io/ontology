@@ -9,7 +9,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `static.yaml` | `System`, `Actor`, `ExternalSystem`, `Container`, `Component` |
 | `portfolio.yaml` | `Scope`, `in_portfolio` |
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
-| `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
+| `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind`; region boundaries carry `country_code`, `cloud_region`, `jurisdiction` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
 | `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `DerivationRun`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
 | `threat.yaml` | `ThreatRecord` (the shared pattern), `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `LinddunThreat` (one LINDDUN category on an element or the whole diagram, with `property_evidence` and, on `U`, `Nr` and `Nc` threats, `interview_question`), `ControlEvidence`, `PropertyEvidence` |
@@ -55,6 +55,8 @@ See [DATAP-641](https://dataparade.atlassian.net/browse/DATAP-641), [DATAP-681](
 ## Boundaries
 
 A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATAP-913)). Each element has one `Inside` edge to its innermost boundary, and a boundary can be inside another boundary. Each edge carries `confidence` and `evidence` (file path, section, package, deployment config). Crossings are never stored. A flow crosses a boundary when its two ends are in different innermost boundaries; consumers calculate this.
+
+A region boundary (`boundary_kind: region`, [DATAP-1071](https://dataparade.atlassian.net/browse/DATAP-1071)) is a country, cloud region or legal jurisdiction that other boundaries sit inside. It carries at least one of `country_code` (ISO 3166-1 alpha-2, close to `dpv:hasCountry`), `cloud_region` (the provider's region id, such as `eu-central-1`) and `jurisdiction` (an uppercase grouping such as `EEA`, close to `dpv:hasJurisdiction`). These slots are only allowed on region boundaries. When the code shows that data goes to another region but not which country, `country_code` is `unknown` and the boundary carries the `interview_question` that settles it, as an unknown LINDDUN threat does. Cross-border crossings are calculated like any other: a flow is cross-border when its two ends sit in different region boundaries, and each side's region is on its region boundary. A crossing that leaves a `jurisdiction` is a transfer out of it (`dpv:CrossBorderTransfer`).
 
 ## Threats
 
