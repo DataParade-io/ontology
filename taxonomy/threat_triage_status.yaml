@@ -1,0 +1,35 @@
+# Written by hand from PRD_LINDDUN_Threat_Modeling.md §4.1 in DataParade-io/dataparade (DATAP-575).
+# mitigated is left out on purpose: ThreatStatus already has it, as a status that evidence sets.
+id: https://w3id.org/dataparade/ontology/taxonomy/threat-triage-status
+name: dataparade_threat_triage_status
+title: ThreatTriageStatus vocabulary
+description: >-
+  Where a STRIDE or LINDDUN threat record is in triage: proposed, confirmed, accepted risk,
+  not applicable or false positive. A second status next to ThreatStatus: ThreatStatus is
+  what rules and evidence say (unknown, mitigated, open), and the triage status is what a
+  person decided. Rules never set a triage status other than proposed.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  ThreatTriageStatus:
+    description: "Triage status of a threat record. Every threat starts as proposed; a person moves it to one of the other values."
+    permissible_values:
+      "proposed":
+        description: "Not triaged yet. The starting status of every threat, and the only one a rule or an agent can set."
+      "confirmed":
+        description: "A person confirmed the threat applies and needs action."
+      "accepted_risk":
+        title: "Accepted risk"
+        description: "A person accepted the risk: the threat applies, and no further mitigation is planned."
+      "not_applicable":
+        title: "Not applicable"
+        description: "A person decided the threat does not apply to this element."
+      "false_positive":
+        title: "False positive"
+        description: "A person decided the rule or agent was wrong: the conditions it reported do not hold."

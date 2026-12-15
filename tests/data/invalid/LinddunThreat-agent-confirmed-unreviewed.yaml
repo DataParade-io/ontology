@@ -1,0 +1,8 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-agent-confirmed-unreviewed
+# An agent's proposal cannot leave proposed without a person's review.
+applies_to: dp:example/flow/flow_0003
+linddun_category: L
+threat_status: unknown
+triage_status: confirmed
+source: agent

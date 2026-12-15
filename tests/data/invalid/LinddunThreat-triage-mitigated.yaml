@@ -1,0 +1,7 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-triage-mitigated
+# mitigated is a ThreatStatus (set by evidence), not a triage status.
+linddun_category: Dd
+threat_status: unknown
+triage_status: mitigated
+source: review

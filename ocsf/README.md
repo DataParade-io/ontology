@@ -10,7 +10,7 @@
 
 | Record kind | OCSF category | `class_uid` | Role |
 | --- | --- | --- | --- |
-| **Architecture Discovery** (this extension) | Architecture (`9001`) | `900101` | A Fact: sourced graph-fact assertion (`scan` \| `cloud` \| `agent` \| `interview` \| `review`; `ai` is a deprecated alias of `agent`) |
+| **Architecture Discovery** (this extension) | Architecture (`9001`) | `900101` | A Fact: sourced graph-fact assertion (`scan` \| `cloud` \| `derived` \| `agent` \| `interview` \| `review`; `ai` is a deprecated alias of `agent`) |
 | **Finding** (OCSF native) | Findings (`2`) | `2002`–`2008`, … | Security-event / posture observation |
 
 **Fact ≠ Finding.** Same interchange envelope; different class/category and semantics.
@@ -57,7 +57,7 @@ Aligns 1:1 with LinkML `Fact` (`schema/core.yaml`).
 | --- | --- | --- |
 | `record_kind` | yes | `"discovery"` (wire name kept; the record is a Fact) |
 | `ontology_version` | yes | The ontology release the record was written for. The schema requires the version of the release it ships in, so validate a record against the schema at the tag it names (`v<ontology_version>`) |
-| `source` | yes | `FactSource`: `scan` \| `cloud` \| `agent` \| `interview` \| `review`, or the deprecated `ai` (read as `agent`) — **immutable** after create |
+| `source` | yes | `FactSource`: `scan` \| `cloud` \| `derived` \| `agent` \| `interview` \| `review`, or the deprecated `ai` (read as `agent`) — **immutable** after create |
 | `asserted_at` | yes | ISO-8601 datetime |
 | `asserts` | yes | URI of asserted entity/association (`dp:…`) |
 | `asserted_slot` | when slot fill | e.g. `actor_kind`, `data_categories`, `purpose`, `in_scope` |

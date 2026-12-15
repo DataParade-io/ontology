@@ -11,8 +11,8 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 | `deployment.yaml` | `Environment`, `DeploymentNode`, `InfrastructureNode`, `Instance` |
 | `boundary.yaml` | `Boundary` node, `Inside` edge (`inside`, with `confidence` and `evidence`), `BoundaryKind` |
 | `privacy.yaml` | `SendsDataTo` / `sends_data_to` (`data_categories`, `purpose`) |
-| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
-| `threat.yaml` | `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `ControlEvidence` |
+| `provenance.yaml` | W3C PROV-O alignment: `ScanRun`, `CloudObservation`, `DerivationRun`, `InferenceRun`, `AgentSession`, `InterviewSession`, `ReviewSession` (`prov:Activity`); `SoftwareAgent`, `PersonAgent` (`prov:Agent`); `SourceRevision`, `SourceRegion`, `Rule` (`prov:Plan`), `ComponentFact`, `DataFlowFact`, `DataItemFact`, `Answer` (`prov:Entity`) |
+| `threat.yaml` | `ThreatRecord` (the shared pattern), `Threat` (one STRIDE category on one element, with `threat_status`, `control_evidence` and the rules that set it), `LinddunThreat` (one LINDDUN category on an element or the whole diagram, with `property_evidence` and, on `U`, `Nr` and `Nc` threats, `interview_question`), `ControlEvidence`, `PropertyEvidence` |
 | `catalog.yaml` | Public alias catalog meta-schema (`PublicAliasCatalog`, `ExternalSystemCatalogEntry`) |
 
 `CodeElement` is omitted for v1 (use `Fact.location` for scan/cloud locators). Controlled vocabularies are imported from `../taxonomy/`.
@@ -21,7 +21,7 @@ LinkML modules for the DataParade public ontology. Author here. Optional OWL/JSO
 
 | Name | Means | In ontology? |
 |------|--------|----------------|
-| **Fact** | **Sourced assertion of a graph fact** — a learning record with mandatory immutable `source` (`FactSource`: `scan`, `cloud`, `agent`, `interview`, `review`; `ai` is a deprecated alias of `agent`). Asserts an entity or association (`asserts`); optional `asserted_slot` / `asserted_value` for attribute fills. Entities (`System`, `Actor`, `SendsDataTo`, …) stay entities — not subclasses of Fact. Called **Discovery** before 0.9.0; on the OCSF wire it is still an *Architecture Discovery* record. | Yes — class `Fact` (`Discovery` is a deprecated alias) |
+| **Fact** | **Sourced assertion of a graph fact** — a learning record with mandatory immutable `source` (`FactSource`: `scan`, `cloud`, `derived`, `agent`, `interview`, `review`; `ai` is a deprecated alias of `agent`). Asserts an entity or association (`asserts`); optional `asserted_slot` / `asserted_value` for attribute fills. Entities (`System`, `Actor`, `SendsDataTo`, …) stay entities — not subclasses of Fact. Called **Discovery** before 0.9.0; on the OCSF wire it is still an *Architecture Discovery* record. | Yes — class `Fact` (`Discovery` is a deprecated alias) |
 | **Finding** | Security-event / OCSF-ish record (GuardDuty, Security Lake, etc.). Not scanner output or interview answers. Do **not** map Fact → Finding. | Yes — class `Finding` |
 | Kanbus issue type **"finding"** | Gold-review cards. Neither Fact nor OCSF Finding. | No — docs quarantine only |
 
@@ -32,7 +32,7 @@ Graph facts cite supporting Facts via `asserted_by` on the `Evidenced` mixin. Se
 ### Fact source rules (0.2+, sources extended in 0.9.0)
 
 - `source` is **immutable after create** — never retcon `interview` → `scan`. Corrections use a new `Fact` with `supersedes`.
-- Each source names the activity that generates it: `scan` → `ScanRun`, `cloud` → `CloudObservation`, `agent` → `AgentSession` (AI inference: its subclass `InferenceRun`), `interview` → `InterviewSession`, `review` → `ReviewSession`.
+- Each source names the activity that generates it: `scan` → `ScanRun`, `cloud` → `CloudObservation`, `derived` → `DerivationRun`, `agent` → `AgentSession` (AI inference: its subclass `InferenceRun`), `interview` → `InterviewSession`, `review` → `ReviewSession`.
 - Interview-sourced Facts require human `reviewer` + `raw_evidence_ref` to land in living KB.
 - Agent-sourced Facts require human `reviewer` + `reviewed_at` (a rule on `Fact`); the agent only proposes. Accepting the proposal does not change the source.
 - Scan-sourced identity wins conflicts; interview, cloud, agent or ai assertions that would rewrite scan-known identity → escalate, do not land.
@@ -57,7 +57,9 @@ A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATA
 
 ## Threats
 
-`threat.yaml` models the STRIDE threats the scanner writes ([DATAP-1010](https://dataparade.atlassian.net/browse/DATAP-1010)). A `Threat` is a `ScanFact`: one STRIDE category (`stride_category`) on one component or data flow (`applies_to`), with a `threat_status` (unknown, mitigated or open), the code lines that set it (`control_evidence`, each with `control_id`, `file_path` and `line`) and the rules involved (`produced_by_rules`, `status_rule`). A `Threat` exists for every category that applies, so it does not say a threat is present. `stride_categories` on `NamedThing` stays as the list of categories that apply to an element. Statuses that a person sets are not in the schema.
+`threat.yaml` models the STRIDE threats the scanner writes ([DATAP-1010](https://dataparade.atlassian.net/browse/DATAP-1010)). A `Threat` is a `ScanFact`: one STRIDE category (`stride_category`) on one component or data flow (`applies_to`), with a `threat_status` (unknown, mitigated or open), the code lines that set it (`control_evidence`, each with `control_id`, `file_path` and `line`) and the rules involved (`produced_by_rules`, `status_rule`). A `Threat` exists for every category that applies, so it does not say a threat is present. `stride_categories` on `NamedThing` stays as the list of categories that apply to an element. Statuses that a person sets go in `triage_status` (below).
+
+LINDDUN privacy threats ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)) use the same pattern. Both record classes take the `ThreatRecord` mixin: `applies_to`, `element_shape`, `threat_status` (the one `ThreatStatus` enum, set by rules and evidence), `triage_status` (`ThreatTriageStatus`, set by a person, with `reviewer` and `reviewed_at`) and `source` (`FactSource`, as on a `Fact`). A `LinddunThreat` adds `linddun_category` (`L`, `I`, `Nr`, `D`, `Dd`, `U`, `Nc`) and `property_evidence`: the diagram properties that triggered it, each a `property_path` and `property_value`. It can also carry `control_evidence`. It is not a `ScanFact`, because a coding agent (`agent`) or a person (`review`, `interview`) can propose one too. A rule-made one (`source: derived`, from a `DerivationRun` over diagram properties) must cite `produced_by_rules` and `property_evidence`. An agent-proposed one starts at triage `proposed` and needs `reviewer` and `reviewed_at` to leave it. `applies_to` is optional, because a non-compliance threat can be about the whole diagram. A threat rules cannot evidence from code (`U`, `Nr`, `Nc`) has `threat_status: unknown` and carries the question an interview asks to settle it in `interview_question`; a rule keeps the slot off other threats. On a STRIDE `Threat`, `source` is optional and can only be `scan`. Elements list the LINDDUN categories that apply to them in `linddun_categories`, as they list STRIDE ones in `stride_categories`. Severity and the other triage fields wait for [DATAP-916](https://dataparade.atlassian.net/browse/DATAP-916). Mapping from the LINDDUN PRD: [docs/decisions/0.9.0-linddun-threats.md](../docs/decisions/0.9.0-linddun-threats.md).
 
 ## Provenance (W3C PROV)
 
@@ -65,7 +67,7 @@ A `Boundary` is a node ([DATAP-913](https://dataparade.atlassian.net/browse/DATA
 
 | DataParade | PROV |
 |------------|------|
-| `ScanRun`, `CloudObservation`, `AgentSession` (and its subclass `InferenceRun`), `InterviewSession`, `ReviewSession` | `prov:Activity` (one per `FactSource` value) |
+| `ScanRun`, `CloudObservation`, `DerivationRun`, `AgentSession` (and its subclass `InferenceRun`), `InterviewSession`, `ReviewSession` | `prov:Activity` (one per `FactSource` value) |
 | `InferenceRun.was_informed_by` | `prov:wasInformedBy` (the `ScanRun` it read) |
 | CLI, AI inference, a coding agent over MCP (`SoftwareAgent`); a person (`PersonAgent`) | `prov:SoftwareAgent`, `prov:Person` |
 | Pattern catalog, interview skill | `prov:Plan`, via `prov:qualifiedAssociation` / `prov:hadPlan` |

@@ -1,0 +1,10 @@
+# Synthetic.
+id: dp:example/threat/Threat-stride-triaged
+# A person accepted the risk on a scanner-written STRIDE threat.
+applies_to: dp:example/component/api
+element_shape: process
+stride_category: D
+threat_status: unknown
+triage_status: accepted_risk
+reviewer: person:example-reviewer
+reviewed_at: "2026-01-03T00:00:00Z"

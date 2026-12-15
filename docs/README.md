@@ -14,7 +14,7 @@ Start at [reference/index.md](reference/index.md).
 
 ## Decisions and migrations (hand-written)
 
-- [decisions/](decisions/): why a vocabulary or model choice was made, with the open questions it leaves. For example [0.9.0 FactSource](decisions/0.9.0-fact-source.md) and [0.9.0 purposes](decisions/0.9.0-purposes.md).
+- [decisions/](decisions/): why a vocabulary or model choice was made, with the open questions it leaves. For example [0.9.0 FactSource](decisions/0.9.0-fact-source.md), [0.9.0 purposes](decisions/0.9.0-purposes.md) and [0.9.0 LINDDUN threats](decisions/0.9.0-linddun-threats.md).
 - [migrations/](migrations/): what consumers must change for a release. For example [0.9.0](migrations/0.9.0.md).
 
 ## How the docs are made
