@@ -1,0 +1,6 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-triage-status
+# Triage statuses (confirmed, accepted_risk, ...) go in triage_status, not threat_status.
+linddun_category: Nr
+threat_status: confirmed
+source: review

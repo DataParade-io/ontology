@@ -1,0 +1,3 @@
+# Synthetic. linddun_categories mirrors stride_categories on any element.
+stride_categories: [I, D]
+linddun_categories: [L, I, Dd]

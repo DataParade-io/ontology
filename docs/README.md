@@ -1,7 +1,8 @@
 # DataParade ontology docs
 
-The reference pages are generated from the LinkML schema. This file and the
-READMEs in `schema/`, `taxonomy/` and `catalog/` are the only hand-written text.
+The reference pages are generated from the LinkML schema. This file, the
+READMEs in `schema/`, `taxonomy/` and `catalog/`, and the pages in
+`decisions/` and `migrations/` are the only hand-written text.
 
 ## Reference (generated)
 
@@ -10,6 +11,11 @@ Start at [reference/index.md](reference/index.md).
 - [Ontology](reference/ontology/index.md): all classes, slots, enums and types of `schema/ontology.yaml` and the modules it imports.
 - [Catalog schema](reference/catalog/index.md): the shape of the public alias catalog.
 - Taxonomy vocabularies: one section per file in `taxonomy/`, listed in the reference index.
+
+## Decisions and migrations (hand-written)
+
+- [decisions/](decisions/): why a vocabulary or model choice was made, with the open questions it leaves. For example [0.9.0 FactSource](decisions/0.9.0-fact-source.md), [0.9.0 purposes](decisions/0.9.0-purposes.md) and [0.9.0 LINDDUN threats](decisions/0.9.0-linddun-threats.md).
+- [migrations/](migrations/): what consumers must change for a release. For example [0.9.0](migrations/0.9.0.md).
 
 ## How the docs are made
 

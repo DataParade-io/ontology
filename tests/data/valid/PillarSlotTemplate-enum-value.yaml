@@ -1,0 +1,8 @@
+# Synthetic. An enum-valued slot names the ontology enum its answers take.
+slot_name: wa_sec_example_actor_kind
+pillar: security
+label: Example enum slot
+slot_target: actor
+value_kind: enum
+value_enum: ActorKind
+interview_question: Is this a specific person, a role, or a persona?

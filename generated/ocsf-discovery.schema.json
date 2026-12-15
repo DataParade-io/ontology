@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://w3id.org/dataparade/ontology/generated/ocsf-discovery.schema.json",
   "title": "DataParade OCSF Architecture Discovery record",
-  "description": "Wire format for Discovery (DATAP-696). OCSF base 1.7.0 + dataparade_discovery extension 1.0.0.",
+  "description": "Wire format for a LinkML Fact (named Discovery before ontology 0.9.0; DATAP-696, DATAP-1037). OCSF base 1.7.0 + dataparade_discovery extension 1.0.0. The wire names (Architecture Discovery, record_kind discovery, dataparade_discovery) are kept for existing consumers. ontology_version is stamped from schema/ontology.yaml by scripts/sync-version.py; validate a record against the schema of the ontology release it names.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -82,8 +82,11 @@
       ],
       "properties": {
         "record_kind": { "const": "discovery" },
-        "ontology_version": { "const": "0.3.0" },
-        "source": { "enum": ["scan", "cloud", "interview"] },
+        "ontology_version": { "const": "0.9.0" },
+        "source": {
+          "description": "LinkML FactSource. ai is a deprecated alias of agent (DATAP-1037; decided by the lead on the owner's delegation (2026-12-15): kept so older data stays readable; new data uses `agent`): accepted, and read as agent; agent records need reviewer and reviewed_at, legacy ai records do not.",
+          "enum": ["scan", "cloud", "derived", "agent", "ai", "interview", "review"]
+        },
         "asserted_at": { "type": "string", "format": "date-time" },
         "asserts": { "type": "string", "minLength": 1 },
         "asserted_slot": { "type": "string", "minLength": 1 },
@@ -95,6 +98,15 @@
         "brief_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
         "skill_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
         "supersedes": { "type": "string", "minLength": 1 },
+        "provenance_method": {
+          "description": "LinkML ProvenanceMethod: how the value is known (DATAP-1059). confirmed_by_person needs reviewer and reviewed_at.",
+          "enum": ["read_from_code", "inferred", "ambiguous", "name_matched", "confirmed_by_person"]
+        },
+        "produced_by_rules": {
+          "description": "Ids of the rules that fired to produce this Fact (DATAP-1009).",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
         "related_resource_refs": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
@@ -114,6 +126,24 @@
               "brief_sha",
               "skill_sha"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": { "source": { "const": "agent" } },
+            "required": ["source"]
+          },
+          "then": {
+            "required": ["reviewer", "reviewed_at"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "provenance_method": { "const": "confirmed_by_person" } },
+            "required": ["provenance_method"]
+          },
+          "then": {
+            "required": ["reviewer", "reviewed_at"]
           }
         }
       ]

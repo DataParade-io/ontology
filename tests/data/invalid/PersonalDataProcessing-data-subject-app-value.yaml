@@ -1,0 +1,3 @@
+# Synthetic. Invalid: the app value customers is an alias; the term is customer.
+data_subject_categories:
+  - customers

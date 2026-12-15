@@ -1,0 +1,10 @@
+# Synthetic. A written privacy policy nobody has confirmed yet, with its NIST Privacy
+# Framework crosswalk.
+id: dp:example/control/privacy-policy
+name: Internal privacy policy
+control_kind: privacy_policy
+implementation_status: unknown
+interview_question: Is there a written privacy policy that sets how long customer data is kept?
+framework_mappings:
+  - framework: nist_privacy_framework_1_1
+    criterion: GV.PO-P1

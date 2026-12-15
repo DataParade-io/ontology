@@ -1,0 +1,4 @@
+# Synthetic. Invalid: implementation_status is required.
+id: dp:example/control/mfa
+name: MFA for staff sign-in
+control_kind: multi_factor_authentication

@@ -1,0 +1,15 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-rule-open
+# A rule-made LINDDUN threat: it cites its rule and the properties that triggered it.
+applies_to: dp:example/flow/flow_0002
+element_shape: data_flow
+linddun_category: Dd
+threat_status: open
+source: derived
+produced_by_rules:
+  - Dd-flow-special-category-unencrypted
+property_evidence:
+  - property_path: flow.privacy.dataCategories
+    property_value: health_data
+  - property_path: flow.security.encryption
+    property_value: none

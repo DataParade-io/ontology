@@ -1,0 +1,47 @@
+# Written by hand: there is no LINDDUN rule catalog in the monorepo yet to generate it from.
+# Codes and names follow PRD_LINDDUN_Threat_Modeling.md §3.1 and §4.1 in DataParade-io/dataparade
+# and the LINDDUN knowledge base (https://linddun.org). Generate it from the rule catalog once
+# that exists, as stride_category.yaml is generated from the STRIDE rule pack.
+id: https://w3id.org/dataparade/ontology/taxonomy/linddun-category
+name: dataparade_linddun_category
+title: LinddunCategory vocabulary
+description: >-
+  The seven LINDDUN privacy threat categories: linking, identifying, non-repudiation,
+  detecting, data disclosure, unawareness and unintervenability, and non-compliance. The
+  value is the category code the LINDDUN PRD uses (L, I, Nr, D, Dd, U or Nc), as
+  StrideCategory uses the STRIDE letter; the title is the category name.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  LinddunCategory:
+    description: "LINDDUN privacy threat category of a threat record. The value is the category code (L, I, Nr, D, Dd, U or Nc); the title is the category name."
+    permissible_values:
+      "L":
+        title: "Linking"
+        description: "Data items or actions can be associated to learn more about a person or group."
+      "I":
+        title: "Identifying"
+        description: "A person can be singled out or identified from the data."
+      "Nr":
+        title: "Non-repudiation"
+        description: "A person cannot deny an action or claim: plausible deniability is lost."
+      "D":
+        title: "Detecting"
+        description: "An observer can deduce that a person is involved by observing the system, through existence leaks or side channels."
+      "Dd":
+        title: "Data disclosure"
+        description: "Personal data is collected, stored, processed or exposed beyond what the purpose needs."
+      "U":
+        title: "Unawareness and unintervenability"
+        aliases:
+          - Unawareness
+        description: "Data subjects are unaware of the processing, or cannot intervene in it: access, rectify, erase or object."
+      "Nc":
+        title: "Non-compliance"
+        description: "Processing deviates from regulation, policy or consent."

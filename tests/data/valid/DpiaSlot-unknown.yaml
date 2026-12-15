@@ -1,0 +1,5 @@
+# Synthetic. Nobody has said yet: status unknown, with the question that settles it.
+dpia_slot: lawful_basis
+asserts: dp:example/flow/web_app-mailer
+slot_status: unknown
+interview_question: What is the lawful basis for sending customers' email addresses to Mailer?

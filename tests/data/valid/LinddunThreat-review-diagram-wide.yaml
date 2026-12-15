@@ -1,0 +1,7 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-review-diagram-wide
+# A person adds a non-compliance threat for the whole diagram, so applies_to is absent.
+linddun_category: Nc
+threat_status: open
+source: review
+was_generated_by: dp:review-session/example-0001

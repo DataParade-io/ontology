@@ -1,0 +1,4 @@
+# Synthetic. The flow carries no special category data, so the Art. 9 condition does not apply.
+dpia_slot: special_category_condition
+asserts: dp:example/flow/web_app-mailer
+slot_status: not_applicable

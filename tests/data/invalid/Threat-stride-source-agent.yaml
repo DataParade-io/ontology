@@ -1,0 +1,7 @@
+# Synthetic.
+id: dp:example/threat/Threat-stride-source-agent
+# The scanner writes every STRIDE Threat, so source can only be scan.
+applies_to: dp:example/component/api
+stride_category: S
+threat_status: unknown
+source: agent

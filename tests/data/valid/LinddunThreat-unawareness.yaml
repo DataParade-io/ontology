@@ -1,0 +1,7 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-unawareness
+applies_to: dp:example/actor/end_user
+element_shape: external_entity
+linddun_category: U
+threat_status: unknown
+source: interview

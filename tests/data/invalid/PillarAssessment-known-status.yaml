@@ -1,0 +1,7 @@
+# Synthetic. "known" is not a status: met, gap and not_applicable are the known statuses.
+id: dp:example/wa/assessment/x
+pillar: reliability
+assessment_status: known
+source: interview
+was_derived_from:
+  - dp:example/answer/rto-answer

@@ -1,0 +1,3 @@
+# Synthetic. in_scope holds the confirmed scope text, as the CLI's D2 slot shape writes it.
+# name is omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances, also on 0.8.0.
+in_scope: Every service in the example-org monorepo, excluding the marketing site

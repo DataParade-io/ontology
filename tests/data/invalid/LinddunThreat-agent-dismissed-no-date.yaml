@@ -1,0 +1,8 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-agent-dismissed-no-date
+# Dismissing an agent's proposal is a review too: reviewer and reviewed_at go together.
+linddun_category: D
+threat_status: unknown
+triage_status: false_positive
+source: agent
+reviewer: person:example-reviewer

@@ -1,0 +1,9 @@
+# Synthetic. Nothing is known yet, so the status is unknown and the record carries the
+# question that settles it.
+id: dp:example/wa/assessment/recovery-objectives
+pillar: reliability
+practice: dp:wa/recovery_objectives
+slot_template: wa_rel_recovery_time_objective
+assessment_status: unknown
+source: derived
+interview_question: How long can the system be down before it seriously hurts the business?

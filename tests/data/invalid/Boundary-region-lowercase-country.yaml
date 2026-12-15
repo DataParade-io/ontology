@@ -1,0 +1,4 @@
+# Synthetic. country_code is ISO 3166-1 alpha-2, uppercase.
+# id and name are omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances.
+boundary_kind: region
+country_code: fr

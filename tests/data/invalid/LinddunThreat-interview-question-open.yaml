@@ -1,0 +1,13 @@
+# Synthetic. Invalid: a threat with an interview question has status unknown.
+id: dp:example/threat/LinddunThreat-interview-question-open
+applies_to: dp:example/third_party/mailer
+element_shape: external_entity
+linddun_category: U
+threat_status: open
+source: derived
+produced_by_rules:
+  - U-third-party-personal-data
+property_evidence:
+  - property_path: dataFlow[flow_0005].dataCategories
+    property_value: pd:EmailAddress
+interview_question: Are people told that their email address reaches Mailer?

@@ -9,6 +9,7 @@ Customer-specific aliases stay in closed intelligence — not in this public rep
 | File | Role |
 |------|------|
 | `external_systems.yaml` | Seed catalog aligned with DataParade-io/scanner `third-party.classifier.yaml` and `third-party.patterns.yaml` |
+| `well_architected_slot_templates.yaml` | Starter practices and slot templates of the Well-Architected interview goal, validated against `../schema/ontology.yaml` as `WellArchitectedSlotTemplates` by `tests/test_well_architected.py` ([DATAP-1063](https://dataparade.atlassian.net/browse/DATAP-1063)) |
 
 Validated against `../schema/catalog.yaml` in CI.
 

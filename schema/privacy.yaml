@@ -12,6 +12,7 @@ default_prefix: dp
 default_range: string
 imports:
   - core
+  - dpia
 
 classes:
   NamedThing:
@@ -19,13 +20,17 @@ classes:
       - sends_data_to
       - data_actions
       - stride_categories
+      - linddun_categories
       - dfd3_shape
 
   SendsDataTo:
     is_a: Association
+    mixins:
+      - PersonalDataProcessing
     description: >-
       Data/privacy flow from source to target. data_categories and purpose
-      are vocabulary terms, not free text.
+      are vocabulary terms, not free text. The DPIA facts of the flow (lawful
+      basis, data subjects, retention, transfer) come from PersonalDataProcessing.
     slots:
       - data_categories
       - purpose
@@ -61,6 +66,14 @@ slots:
     description: >-
       STRIDE threat categories that apply to this element. Which categories apply
       depends on the DFD3 shape; a category applying does not mean a threat is present.
+  linddun_categories:
+    range: LinddunCategory
+    multivalued: true
+    description: >-
+      LINDDUN privacy threat categories that apply to this element, as
+      stride_categories lists the STRIDE ones. Which categories apply depends on the
+      DFD3 shape and the LINDDUN mapping table; a category applying does not mean a
+      threat is present (DATAP-575).
   dfd3_shape:
     range: Dfd3Shape
     description: The DFD3 shape this element is drawn with.

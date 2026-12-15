@@ -1,0 +1,4 @@
+# Synthetic. A region boundary known only by its cloud region id; the country is left to consumers.
+# id and name are omitted: LinkML 1.12 rejects NamedThing slots (id, name, description) on instances.
+boundary_kind: region
+cloud_region: us-east-1

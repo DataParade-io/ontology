@@ -1,0 +1,4 @@
+# Synthetic.
+id: dp:example/risk/severity-unknown-value
+rates: dp:example/threat/Threat-stride-open
+severity_ceiling: severe

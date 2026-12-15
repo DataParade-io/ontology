@@ -1,0 +1,6 @@
+# Synthetic. Invalid: only an unknown control carries an interview question.
+id: dp:example/control/mfa
+name: MFA for staff sign-in
+control_kind: multi_factor_authentication
+implementation_status: implemented
+interview_question: Do staff sign in with more than one factor?

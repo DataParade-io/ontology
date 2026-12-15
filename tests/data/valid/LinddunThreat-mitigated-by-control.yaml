@@ -1,0 +1,11 @@
+# Synthetic. A LINDDUN data disclosure threat mitigated by a retention control.
+id: dp:example/threat/LinddunThreat-mitigated-by-control
+applies_to: dp:example/data_store/orders-db
+element_shape: data_store
+linddun_category: Dd
+threat_status: mitigated
+source: review
+reviewer: Example Reviewer
+reviewed_at: "2026-12-01T10:00:00Z"
+mitigated_by:
+  - dp:example/control/order-retention

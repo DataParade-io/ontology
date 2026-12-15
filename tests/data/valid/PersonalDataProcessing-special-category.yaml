@@ -1,0 +1,8 @@
+# Synthetic. Special category data needs an Art. 9(2) condition next to the Art. 6 basis.
+lawful_basis: contract
+special_category_condition: health_or_social_care
+data_subject_categories:
+  - patient
+retention_duration: until_event
+retention_trigger: end of treatment
+retention_period: P10Y

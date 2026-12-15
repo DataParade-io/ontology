@@ -1,0 +1,4 @@
+# Synthetic. Invalid: an unknown slot carries the interview question that settles it.
+dpia_slot: lawful_basis
+asserts: dp:example/flow/web_app-mailer
+slot_status: unknown

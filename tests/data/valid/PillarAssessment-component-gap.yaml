@@ -1,0 +1,10 @@
+# Synthetic. A gap on one data store, set by a scanner fact.
+id: dp:example/wa/assessment/backups-orders-db
+pillar: reliability
+practice: dp:wa/backups
+slot_template: wa_rel_backups
+asserts: dp:example/component/orders_db
+assessment_status: gap
+source: scan
+was_derived_from:
+  - dp:example/scan-fact/orders-db-no-backup-policy

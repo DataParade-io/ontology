@@ -1,0 +1,74 @@
+# Written by hand (DATAP-1064). Values are the six GDPR Art. 6(1) lawful bases; meaning is the
+# DPV-GDPR concept for the article point, broad_mappings the core DPV legal basis. aliases are the
+# DataParade app's legalBasis values (docs/technical-docs/node-entities/DATA_FLOW_PROPERTY_MODEL.md
+# in DataParade-io/dataparade) that differ from the value name.
+id: https://w3id.org/dataparade/ontology/taxonomy/lawful-basis
+name: dataparade_lawful_basis
+title: LawfulBasis vocabulary
+description: >-
+  The GDPR Art. 6(1) lawful basis for processing personal data. Each value names its W3C
+  DPV-GDPR concept (eu-gdpr:A6-1-a to A6-1-f) as meaning and the core DPV legal basis
+  (dpv:Consent, dpv:Contract, …) as broad_mappings. Special category data also needs an
+  Art. 9(2) condition (SpecialCategoryCondition), and a transfer outside the EEA a transfer
+  mechanism (TransferMechanism); neither replaces the Art. 6 basis.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
+  eu-gdpr: https://w3id.org/dpv/legal/eu/gdpr#
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  LawfulBasis:
+    description: GDPR Art. 6(1) lawful basis of a processing operation, such as a sends_data_to flow.
+    permissible_values:
+      consent:
+        title: Consent
+        description: "Art. 6(1)(a): the data subject consented to the processing for one or more specific purposes."
+        meaning: eu-gdpr:A6-1-a
+        broad_mappings:
+          - dpv:Consent
+      contract:
+        title: Contract
+        description: >-
+          Art. 6(1)(b): the processing is necessary to perform a contract with the data subject,
+          or to take steps they asked for before entering into one.
+        meaning: eu-gdpr:A6-1-b
+        broad_mappings:
+          - dpv:Contract
+        aliases:
+          - contractual_necessity
+      legal_obligation:
+        title: Legal obligation
+        description: "Art. 6(1)(c): the processing is necessary to comply with a legal obligation of the controller."
+        meaning: eu-gdpr:A6-1-c
+        broad_mappings:
+          - dpv:LegalObligation
+      vital_interest:
+        title: Vital interest
+        description: "Art. 6(1)(d): the processing is necessary to protect the vital interests of the data subject or another person."
+        meaning: eu-gdpr:A6-1-d
+        broad_mappings:
+          - dpv:VitalInterest
+      public_task:
+        title: Public task
+        description: >-
+          Art. 6(1)(e): the processing is necessary for a task carried out in the public interest
+          or in the exercise of official authority vested in the controller.
+        meaning: eu-gdpr:A6-1-e
+        broad_mappings:
+          - dpv:PublicInterest
+          - dpv:OfficialAuthorityOfController
+        aliases:
+          - public_interest
+      legitimate_interest:
+        title: Legitimate interest
+        description: >-
+          Art. 6(1)(f): the processing is necessary for the legitimate interests of the controller
+          or a third party, and those interests are not overridden by the data subject's rights.
+        meaning: eu-gdpr:A6-1-f
+        broad_mappings:
+          - dpv:LegitimateInterest

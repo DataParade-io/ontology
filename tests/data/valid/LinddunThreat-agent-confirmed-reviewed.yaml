@@ -1,0 +1,10 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-agent-confirmed-reviewed
+# A person reviewed the agent's proposal and confirmed it.
+applies_to: dp:example/flow/flow_0003
+linddun_category: L
+threat_status: unknown
+triage_status: confirmed
+source: agent
+reviewer: person:example-reviewer
+reviewed_at: "2026-01-02T00:00:00Z"

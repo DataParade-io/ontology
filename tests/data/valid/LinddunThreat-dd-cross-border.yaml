@@ -1,0 +1,19 @@
+# Synthetic. Data disclosure on a flow whose ends are in two region boundaries with different
+# jurisdictions: the property evidence cites each side's region boundary (DATAP-1071).
+id: dp:example/threat/LinddunThreat-dd-cross-border
+applies_to: dp:example/flow/flow_0004
+element_shape: data_flow
+linddun_category: Dd
+threat_status: unknown
+source: derived
+produced_by_rules:
+  - linddun/v1/data-disclosure/cross-border
+property_evidence:
+  - property_path: boundary[dp:example/boundary/region-de].country_code
+    property_value: DE
+  - property_path: boundary[dp:example/boundary/region-de].jurisdiction
+    property_value: EEA
+  - property_path: boundary[dp:example/boundary/region-us-east-1].cloud_region
+    property_value: us-east-1
+  - property_path: dataFlow[flow_0004].dataCategories
+    property_value: pd:EmailAddress

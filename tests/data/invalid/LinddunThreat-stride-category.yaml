@@ -1,0 +1,6 @@
+# Synthetic.
+id: dp:example/threat/LinddunThreat-stride-category
+# S is a STRIDE category, not a LINDDUN one.
+linddun_category: S
+threat_status: unknown
+source: review

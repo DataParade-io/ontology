@@ -1,0 +1,8 @@
+# Synthetic. Invalid: a criterion is the framework's id, not text.
+id: dp:example/control/tls
+name: TLS everywhere
+control_kind: encryption_in_transit
+implementation_status: implemented
+framework_mappings:
+  - framework: iso_27001_2022_annex_a
+    criterion: Use of cryptography

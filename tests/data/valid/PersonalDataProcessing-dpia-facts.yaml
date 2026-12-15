@@ -1,0 +1,10 @@
+# Synthetic. A flow to a vendor outside the EEA with every DPIA fact known.
+lawful_basis: consent
+data_subject_categories:
+  - customer
+  - subscriber
+retention_duration: fixed_period
+retention_period: P90D
+retention_policy: Example retention schedule, section 4.2
+third_country: US
+transfer_mechanism: standard_contractual_clauses

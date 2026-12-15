@@ -1,11 +1,18 @@
 id: https://w3id.org/dataparade/ontology/taxonomy/purpose
 name: dataparade_purpose
 title: Purpose vocabulary
-description: Controlled vocabulary for why data is processed or moved.
+description: >-
+  Controlled vocabulary for why data is processed or moved. Each value names its W3C
+  Data Privacy Vocabulary (DPV 2.3) purpose as meaning when DPV has the same concept,
+  and as close_mappings when DPV has only a near one. aliases lists the DataParade app
+  property-panel values (processingPurposes) that collapse onto a value; the full app
+  mapping, including the app values that are still open questions, is in
+  docs/decisions/0.9.0-purposes.md (DATAP-1037).
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
   dp: https://w3id.org/dataparade/ontology/
+  dpv: https://w3id.org/dpv#
 default_prefix: dp
 imports:
   - linkml:types
@@ -16,17 +23,85 @@ enums:
     permissible_values:
       service_provision:
         description: Deliver the core product or service the data subject requested.
+        meaning: dpv:ServiceProvision
+      technical_service_provision:
+        description: >-
+          Run the infrastructure the service needs: hosting, compute, networking and
+          managed platforms.
+        is_a: service_provision
+        meaning: dpv:TechnicalServiceProvision
+        aliases:
+          - infrastructure_management
+          - hosting_services
+      authentication:
+        description: Verify who a user or service is before granting access (sign-in, tokens, MFA).
+        is_a: security
+        meaning: dpv:IdentityAuthentication
+      payment_processing:
+        description: Take, process and record payments, including invoicing.
+        meaning: dpv:PaymentManagement
+      customer_management:
+        description: Manage relationships and records of past, current and future customers.
+        meaning: dpv:CustomerManagement
+      customer_support:
+        description: Help customers, resolve their issues and answer their requests.
+        is_a: customer_management
+        meaning: dpv:CustomerCare
+      transactional_messaging:
+        description: >-
+          Messages the service sends because of something the user did or must know:
+          receipts, password resets, account and security notices. Not marketing.
+        meaning: dpv:CommunicationManagement
+        aliases:
+          - transactional_emails
       analytics:
         description: Measurement, reporting, or product analytics.
+        meaning: dpv:ServiceUsageAnalytics
+      performance_monitoring:
+        description: Monitor the performance, availability and utilisation of the service.
+        meaning: dpv:ServiceMonitoring
       marketing:
         description: Advertising, promotion, or outreach.
+        meaning: dpv:Marketing
+      advertising:
+        description: Show or target advertisements, including ad networks and ad measurement.
+        is_a: marketing
+        meaning: dpv:Advertising
+      direct_marketing:
+        description: Marketing sent directly to a person, such as newsletters and promotional email.
+        is_a: marketing
+        meaning: dpv:DirectMarketing
+        aliases:
+          - marketing_communications
       security:
         description: Security, fraud prevention, or abuse detection.
+        meaning: dpv:EnforceSecurity
+        aliases:
+          - security_monitoring
+      fraud_prevention:
+        description: Detect, prevent and mitigate fraud.
+        is_a: security
+        meaning: dpv:FraudPreventionAndDetection
+      backup_recovery:
+        description: >-
+          Back up data and restore the service after loss or disaster, to keep it
+          resilient.
+        close_mappings:
+          - dpv:IncreaseServiceRobustness
+        aliases:
+          - backup_services
+          - disaster_recovery
       legal_obligation:
         description: Required by law, regulation, or legal process.
+        meaning: dpv:LegalCompliance
+        aliases:
+          - legal_compliance
       research:
         description: Research not required to provide the service.
+        meaning: dpv:ResearchAndDevelopment
       debugging:
         description: Troubleshooting, logging, or support diagnostics.
+        close_mappings:
+          - dpv:ServiceMonitoring
       unspecified:
         description: Purpose not yet asserted (explicit gap, not a silent default).

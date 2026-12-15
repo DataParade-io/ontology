@@ -1,0 +1,7 @@
+# Synthetic. Invalid: only an unknown slot carries an interview question.
+dpia_slot: lawful_basis
+asserts: dp:example/flow/web_app-mailer
+slot_status: answered
+asserted_by:
+  - dp:example/fact/interview-0007
+interview_question: What is the lawful basis for sending customers' email addresses to Mailer?

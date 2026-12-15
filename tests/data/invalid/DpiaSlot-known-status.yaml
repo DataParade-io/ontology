@@ -1,0 +1,6 @@
+# Synthetic. Invalid: the statuses are unknown, answered and not_applicable.
+dpia_slot: retention
+asserts: dp:example/flow/web_app-mailer
+slot_status: known
+asserted_by:
+  - dp:example/fact/interview-0007
