@@ -1,0 +1,4 @@
+# Synthetic.
+id: dp:example/risk/impact-without-basis
+rates: dp:example/threat/Threat-stride-open
+impact_score: 4.5

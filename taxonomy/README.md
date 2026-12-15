@@ -14,6 +14,7 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `linddun_category.yaml` | `LinddunCategory` | LINDDUN privacy threat categories (L, I, Nr, D, Dd, U, Nc) of a `LinddunThreat` |
 | `threat_status.yaml` | `ThreatStatus` | Status of a `Threat` or `LinddunThreat`: unknown, mitigated or open (generated) |
 | `threat_triage_status.yaml` | `ThreatTriageStatus` | Triage status a person sets on a `Threat` or `LinddunThreat`: proposed, confirmed, accepted risk, not applicable, false positive |
+| `owasp_risk_rating.yaml` | `OwaspLevel`, `OwaspSeverity`, `ImpactBasis` | OWASP Risk Rating levels (low, medium, high), overall severity (note to critical) and impact basis of a `RiskRating` (hand-edited, from the OWASP method) |
 | `purpose.yaml` | `Purpose` | Why a flow exists, with W3C DPV purposes as `meaning` / `close_mappings` and the app values that collapse onto each term as `aliases` |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
 | `external_system_category.yaml` | `ExternalSystemCategory` | Rollup bucket for `ExternalSystem` |
