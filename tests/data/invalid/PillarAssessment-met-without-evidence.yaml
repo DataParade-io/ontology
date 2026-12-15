@@ -1,0 +1,5 @@
+# Synthetic. A known status must cite the Facts that set it.
+id: dp:example/wa/assessment/x
+pillar: security
+assessment_status: met
+source: review

@@ -1,0 +1,5 @@
+# Synthetic. A Well-Architected slot belongs to one pillar.
+slot_name: wa_rel_example
+slot_target: system
+value_kind: text
+interview_question: How long can the system be down?

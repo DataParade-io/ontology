@@ -1,0 +1,8 @@
+# Synthetic. A coding agent proposes the assessment; while it stays unknown no review is needed.
+id: dp:example/wa/assessment/cost-owner
+pillar: cost_optimization
+practice: dp:wa/cost_ownership
+assessment_status: unknown
+source: agent
+was_generated_by: dp:agent-session/example-0003
+interview_question: Who owns the cloud cost of this system, and can you see its share of the bill?

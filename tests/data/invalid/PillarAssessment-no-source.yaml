@@ -1,0 +1,4 @@
+# Synthetic. Every assessment says which activity produced it.
+id: dp:example/wa/assessment/x
+pillar: reliability
+assessment_status: unknown

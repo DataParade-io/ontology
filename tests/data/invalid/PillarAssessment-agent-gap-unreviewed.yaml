@@ -1,0 +1,7 @@
+# Synthetic. An agent-proposed gap needs a person's review.
+id: dp:example/wa/assessment/x
+pillar: cost_optimization
+assessment_status: gap
+source: agent
+was_derived_from:
+  - dp:example/scan-fact/no-budget

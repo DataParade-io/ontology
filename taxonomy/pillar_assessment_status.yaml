@@ -1,0 +1,36 @@
+# Written by hand (DATAP-1063). Follows ThreatStatus: unknown until evidence sets a status.
+id: https://w3id.org/dataparade/ontology/taxonomy/pillar-assessment-status
+name: dataparade_pillar_assessment_status
+title: PillarAssessmentStatus vocabulary
+description: >-
+  The status of a Well-Architected pillar assessment: unknown, met, gap or not applicable.
+  Like ThreatStatus, every assessment starts as unknown, and only evidence (an interview Answer
+  to a pillar slot, or a scanner fact) sets one of the known statuses. No evidence never sets gap.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  PillarAssessmentStatus:
+    description: >-
+      Whether a workload follows a Well-Architected practice. unknown means nobody has
+      evidence either way; met, gap and not_applicable are the known statuses.
+    permissible_values:
+      unknown:
+        description: >-
+          No evidence either way, so the interview still has to ask. This does not mean the
+          practice is missing.
+      met:
+        description: Evidence shows the workload follows the practice.
+      gap:
+        description: >-
+          Evidence shows the workload does not follow the practice, or follows it only in
+          part.
+      not_applicable:
+        description: >-
+          Evidence shows the practice does not apply to this workload, for example backups
+          for a workload that stores no data.
