@@ -1,0 +1,11 @@
+# Synthetic. An agent-proposed gap that a person reviewed.
+id: dp:example/wa/assessment/idle-scale-down
+pillar: sustainability
+practice: dp:wa/scale_down_idle
+assessment_status: gap
+source: agent
+was_derived_from:
+  - dp:example/scan-fact/staging-always-on
+reviewer: person:example-reviewer
+reviewed_at: "2026-01-03T09:00:00Z"
+was_generated_by: dp:agent-session/example-0004

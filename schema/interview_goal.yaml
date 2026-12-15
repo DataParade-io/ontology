@@ -1,0 +1,104 @@
+id: https://w3id.org/dataparade/ontology/interview_goal
+name: dataparade_interview_goal
+title: DataParade ontology — interview goal slots
+description: >-
+  The slots an interview goal adds to the interview (DATAP-1062). A goal, such as the
+  Well-Architected goal, declares slot templates: for each one, the asserted_slot token its
+  answers use, what the answer is about, the question to ask and the shape of the value. An
+  answer lands as a Fact (source interview, review or agent) whose asserted_slot is the
+  template's slot_name, so goal slots need no new Fact type. Each goal subclasses
+  SlotTemplate for the terms it groups its slots by (well_architected.yaml adds pillars).
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+  - threat
+
+enums:
+  SlotTarget:
+    description: >-
+      The kind of graph element an answer to a slot is about: the Fact's asserts. The
+      values follow the interview brief's slot targets in dataparade-cli.
+    permissible_values:
+      system:
+        description: The whole system in scope (asserts is the system, dp:a0/system in the CLI).
+      actor:
+        description: One actor.
+      component:
+        description: One component, such as a service or a data store.
+      flow:
+        description: One data flow.
+
+  SlotValueKind:
+    description: The shape of the asserted_value an answer to a slot carries.
+    permissible_values:
+      text:
+        description: Free text a person confirmed, for example who owns the cloud bill.
+      boolean:
+        description: true or false.
+      duration:
+        description: An ISO 8601 duration, for example PT4H for four hours.
+      integer:
+        description: A whole number.
+      enum:
+        description: One value of the ontology enum that value_enum names.
+
+classes:
+  SlotTemplate:
+    description: >-
+      One slot an interview goal adds. Answers to it land as Facts with asserted_slot set
+      to slot_name and asserted_value in the shape value_kind gives; until one lands, the
+      slot is unknown and the interview asks interview_question. A template is a
+      definition, not an answer, so it has no source or status.
+    slots:
+      - slot_name
+      - label
+      - description
+      - slot_target
+      - value_kind
+      - value_enum
+      - interview_question
+    slot_usage:
+      interview_question:
+        required: true
+        description: >-
+          The question the interview asks while the slot is unknown, written for the person
+          answering. A goal skill may reword it for the conversation; the meaning stays.
+    rules:
+      - description: An enum-valued slot names its enum.
+        preconditions:
+          slot_conditions:
+            value_kind:
+              equals_string: enum
+        postconditions:
+          slot_conditions:
+            value_enum:
+              required: true
+
+slots:
+  slot_name:
+    identifier: true
+    range: string
+    pattern: "^[a-z][a-z0-9_]*$"
+    description: >-
+      The token answers use as asserted_slot, in snake case. A slot the goal adds takes the
+      goal's prefix, for example wa_rel_recovery_time_objective; a slot that asks for an
+      existing shared ontology slot keeps that slot's name, for example purpose, so its
+      answers land on the same slot as answers from other goals. Stable: renaming it
+      orphans landed answers.
+  slot_target:
+    range: SlotTarget
+    required: true
+    description: What an answer to the slot is about (the kind of element asserts names).
+  value_kind:
+    range: SlotValueKind
+    required: true
+    description: The shape of asserted_value in an answer to the slot.
+  value_enum:
+    range: string
+    description: The name of the ontology enum whose values an enum-valued slot takes, for example Purpose.

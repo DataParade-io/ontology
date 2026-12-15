@@ -1,0 +1,6 @@
+# Synthetic. Framework references name one of the three cloud frameworks.
+id: dp:wa/example
+pillar: reliability
+label: Example practice
+framework_refs:
+  - {cloud_framework: oracle, reference: X-1}

@@ -1,0 +1,12 @@
+# Synthetic. An interview answer to a Well-Architected slot lands as an ordinary Fact
+# whose asserted_slot is the slot template's slot_name (DATAP-1063).
+source: interview
+asserted_at: "2026-01-02T10:00:00Z"
+asserts: dp:a0/system
+asserted_slot: wa_rel_recovery_time_objective
+asserted_value: PT4H
+raw_evidence_ref: transcripts/example-0002.md
+reviewer: person:example-reviewer
+reviewed_at: "2026-01-02T10:30:00Z"
+brief_sha: "0000000000000000000000000000000000000001"
+was_generated_by: dp:interview-session/example-0002
