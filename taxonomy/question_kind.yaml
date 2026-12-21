@@ -1,0 +1,42 @@
+# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base and the discovery drafts of the DataParade app.
+id: https://w3id.org/dataparade/ontology/taxonomy/question-kind
+name: dataparade_question_kind
+title: QuestionKind vocabulary
+description: >-
+  What a Question is about, at the level a reviewer sorts by: the standard general-context
+  questions about the business and the system, one property of one element or flow, the data
+  categories of a flow, or a threat. questions.json does not store the kind today; it is read
+  from the rule that raised the question (see the decision note).
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  QuestionKind:
+    description: The kind of a Question.
+    permissible_values:
+      general_context:
+        description: >-
+          A standard high-level question about the business, the organization or the purpose
+          of the system, asked about the whole system (for example "What does this system
+          do?"). Raised by the interview goal skill, before the specific questions.
+      element_property:
+        description: >-
+          The value of one property of one element or flow (for example the purpose of a
+          flow, or the authentication method of a component). Includes the implicit question
+          an agent answers when it proposes a property value over MCP (record_discovery).
+      flow_categories:
+        description: >-
+          Which categories of data a data flow carries, asked because the scanner found few
+          (one category ranks high, two lower). A special case of element_property, kept apart
+          because the rule that raises it ranks it.
+      threat:
+        description: >-
+          The interview question that settles a threat record the rules cannot evidence from
+          code, such as a LINDDUN U, Nr or Nc threat.
+      other:
+        description: A question that fits none of the other kinds, such as a follow-up question a model chose.

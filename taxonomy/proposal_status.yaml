@@ -1,0 +1,32 @@
+# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base and the discovery drafts of the DataParade app.
+id: https://w3id.org/dataparade/ontology/taxonomy/proposal-status
+name: dataparade_proposal_status
+title: ProposalStatus vocabulary
+description: >-
+  Where a ProposedAnswer is: pending until a person decides, then accepted or rejected, or
+  withdrawn by whoever proposed it. pending, accepted and rejected are the proposal statuses
+  of questions.json and the draft statuses of the DataParade app. A proposal is never an answer. The status is a derived summary of the proposal's QuestionEvents, which are the record.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  ProposalStatus:
+    description: Status of one ProposedAnswer.
+    permissible_values:
+      pending:
+        description: Filed and waiting for a person to review it. Changes nothing in the graph.
+      accepted:
+        description: >-
+          A person accepted it. An Answer links to the proposal (accepted_proposal) and the
+          Facts that Answer created have source agent. Needs reviewer and reviewed_at.
+      rejected:
+        description: A person rejected it. The question stays open. Needs reviewer and reviewed_at.
+      withdrawn:
+        description: >-
+          The agent retracted its own proposal before a person reviewed it. Neither
+          questions.json nor the app writes this status yet (see the decision note).

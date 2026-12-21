@@ -1,0 +1,16 @@
+# Synthetic. An agent proposes a purpose for a flow and cites the code. Pending: a person has not decided.
+id: dp:example/proposal/p_0001
+answers_question: dp:example/question/q_flow_purpose
+asserts: dp:example/flow/flow_0002
+proposed_value: transactional_messaging
+rationale: The flow calls the mailer's send endpoint with a password-reset template.
+was_derived_from:
+  - id: dp:example/region/src-mail-ts-40-52
+    file_path: src/mail.ts
+    start_line: 40
+    end_line: 52
+proposed_by: dp:agent/software/example-assistant
+on_behalf_of: person:example-user
+was_generated_by: dp:agent-session/example-0003
+proposed_at: "2026-12-20T10:00:00Z"
+proposal_status: pending

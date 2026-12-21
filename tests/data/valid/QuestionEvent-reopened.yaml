@@ -1,0 +1,5 @@
+# Synthetic. A later scan no longer shows the answer: reopened by the system.
+id: dp:example/event/e_0005
+event_kind: reopened
+about_question: dp:example/question/q_flow_purpose
+started_at_time: "2026-12-22T09:00:00Z"

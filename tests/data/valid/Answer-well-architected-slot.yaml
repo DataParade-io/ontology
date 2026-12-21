@@ -1,13 +1,14 @@
 # Synthetic. The interview answer (answers.json) to a Well-Architected slot: asserted_slot
 # is the slot template's slot_name. A PillarAssessment cites it in was_derived_from.
+# An Answer is a Fact since 0.10.0, so it has source and asserted_at.
 id: dp:example/answer/rto-answer
 answer_id: rto-answer
-answer_source: interview
+source: interview
 answer_action: set
 asserts: dp:a0/system
 asserted_slot: wa_rel_recovery_time_objective
 asserted_value: PT4H
 raw_evidence_ref: transcripts/example-0002.md
-generated_at_time: "2026-01-02T10:00:00Z"
+asserted_at: "2026-01-02T10:00:00Z"
 was_generated_by: dp:interview-session/example-0002
 was_attributed_to: person:example-answerer

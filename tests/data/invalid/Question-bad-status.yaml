@@ -1,0 +1,8 @@
+# Synthetic. pending is a proposal status.
+id: dp:example/question/q_x
+question_key: flow_0002:purpose
+interview_question: What is the purpose of the flow?
+asserts: dp:example/flow/flow_0002
+asserted_slot: purpose
+slot_target: flow
+question_status: pending

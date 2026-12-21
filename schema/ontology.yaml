@@ -26,3 +26,4 @@ imports:
   - interview_goal
   - well_architected
   - risk_rating
+  - question

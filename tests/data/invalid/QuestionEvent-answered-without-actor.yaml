@@ -1,0 +1,7 @@
+# Synthetic. Someone answers; the event says who.
+id: dp:example/event/e_0004
+event_kind: answered
+about_question: dp:example/question/q_flow_purpose
+event_answers:
+  - dp:example/answer/a_0001
+started_at_time: "2026-12-20T11:30:00Z"

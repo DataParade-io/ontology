@@ -1,0 +1,385 @@
+id: https://w3id.org/dataparade/ontology/question
+name: dataparade_question
+title: DataParade ontology — questions, proposed answers and decisions
+description: >-
+  Questions the knowledge base asks, the answers agents propose for them, the answers people
+  give, and who decided what and when (DATAP-1079, epic DATAP-1074). A Question is about one
+  element, flow or the whole system (asserts) and one slot of it (asserted_slot): "What does this
+  system do?", "What data does this flow carry?", or the implicit question "what is the value of
+  property P of element E?" that an agent answers when it proposes a property value over MCP
+  (record_discovery). A ProposedAnswer is one agent's proposal for a question; it is not an answer
+  and changes nothing until a person accepts it. An Answer (provenance.yaml) is a kind of Fact: what a person gave,
+  directly or by accepting a proposal (with or without an edit). A QuestionEvent records each step with
+  its actor and time; the events are the record and the statuses are summaries of them. The knowledge base (questions.json, answers.json, facts.json) is the source of
+  truth; the DataParade app is a view and editor over it. The ranking of the list (rank, rank history,
+  signals, reranker decisions) is not modelled: it is recomputed on every kb next. The existing
+  interview_question text on threat records, DPIA slots, controls, risk factors and pillar assessments is
+  the text of a Question; settles links the two. See docs/decisions/0.10.0-questions-and-proposals.md.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+  prov: http://www.w3.org/ns/prov#
+default_prefix: dp
+default_range: string
+imports:
+  - linkml:types
+  - core
+  - provenance
+  - threat
+  - interview_goal
+  - ../taxonomy/question_status
+  - ../taxonomy/question_kind
+  - ../taxonomy/question_band
+  - ../taxonomy/proposal_status
+  - ../taxonomy/question_event_kind
+
+classes:
+  Question:
+    is_a: ProvenanceEntity
+    description: >-
+      One question about the knowledge graph: its text, what it is about, the rule or source that
+      raised it, its status and its current priority. It exists once per element and slot (question_key
+      is the dedup key). It is a prov:Entity: it has a life (created, proposed, answered, reopened,
+      dismissed) that QuestionEvent records, and its proposals and answers point back to it. A question
+      is never deleted. Its subject uses the same asserts and asserted_slot as the Answers and Facts
+      that settle it, so a question and its answers join on those two slots.
+    broad_mappings:
+      - prov:Entity
+    slots:
+      - id
+      - label
+      - question_key
+      - question_kind
+      - interview_question
+      - asserts
+      - asserted_slot
+      - slot_target
+      - answer_targets
+      - produced_by_rules
+      - raised_by_source
+      - goal
+      - settles
+      - question_status
+      - ask_priority
+      - ask_priority_band
+      - created_at
+    slot_usage:
+      interview_question:
+        required: true
+        description: >-
+          The text of the question, written for the person answering, for example "What does this
+          system do?". The same slot as on threat records, DPIA slots, controls, risk factors and
+          pillar assessments: the text of a question that is on a record is the text of its Question.
+          questions.json calls it about. For the implicit question of an agent proposal the app writes
+          the text from the element and the property.
+        aliases:
+          - about
+          - question_text
+      asserts:
+        description: >-
+          The element the question is about: a component, actor, data flow, or dp:a0/system for the whole
+          system. When one question covers several elements (one per target), the first of
+          answer_targets.
+      asserted_slot:
+        required: true
+        description: >-
+          The slot of the element the answer sets: the token an Answer uses as asserted_slot, for
+          example purpose, data_categories, context.purpose or linddun.U. The app's propertyKey.
+      slot_target:
+        description: >-
+          The kind of element asserts names: system, actor, component or flow (questions.json
+          element.kind). The app's asset and third_party are both component.
+      produced_by_rules:
+        description: >-
+          The rule that raised the question, with an id of the form <pack>/<rule> as in scanner rule
+          provenance: goal_skill/general_context, sparse_flow_categories/high, brief/interview_slot or
+          brief/threat_slot. The slot is not in the rule id; it is asserted_slot (questions.json rule).
+          Absent for the implicit question of
+          an agent proposal, which no rule raised; raised_by_source says so.
+      goal:
+        description: The interview goal the question belongs to, for example well_architected (questions.json goal_id).
+    rules:
+      - description: A general-context question is about the whole system.
+        preconditions:
+          slot_conditions:
+            question_kind:
+              equals_string: general_context
+        postconditions:
+          slot_conditions:
+            slot_target:
+              equals_string: system
+
+  ProposedAnswer:
+    is_a: ProvenanceEntity
+    description: >-
+      One agent's proposal of a value for a Question, with the reason and the code it cites. A proposal is
+      not an answer and not a Fact: it changes nothing in the graph until a person accepts it, and then an
+      Answer links back to it (accepted_proposal). A proposal for the implicit question of a property of one
+      element is the record_discovery draft of the app. Pending, accepted, rejected or withdrawn
+      (ProposalStatus). It is a prov:Entity generated by an AgentSession, attributed to the software agent
+      that proposed it, and derived from the source regions it cites.
+    broad_mappings:
+      - prov:Entity
+    slots:
+      - id
+      - label
+      - answers_question
+      - asserts
+      - proposed_value
+      - value_when_proposed
+      - rationale
+      - was_derived_from
+      - proposed_by
+      - on_behalf_of
+      - was_generated_by
+      - proposed_at
+      - proposal_status
+      - reviewer
+      - reviewed_at
+    slot_usage:
+      answers_question:
+        required: true
+      asserts:
+        description: >-
+          The one element this proposal is for, one of the question's answer_targets. A proposal answers one
+          target: a question with several targets gets one proposal per target.
+      proposed_value:
+        required: true
+      proposed_at:
+        required: true
+      proposal_status:
+        required: true
+      proposed_by:
+        required: true
+      was_derived_from:
+        range: SourceRegion
+        inlined: true
+        inlined_as_list: true
+        description: >-
+          The code the agent cites: one SourceRegion per file and line range (file_path, start_line,
+          end_line). The app requires at least one; questions.json keeps a list of strings (evidence) and
+          does not yet.
+      was_generated_by:
+        description: The AgentSession (prov:Activity) in which the agent made the proposal; mcp_client names the assistant.
+      reviewer:
+        description: >-
+          The person who accepted or rejected the proposal. Must be a person, not an agent. The app's
+          reviewedBy.
+      reviewed_at:
+        description: When reviewer accepted or rejected the proposal (paired with reviewer). The app's reviewedAt.
+    rules:
+      - description: A proposal that a person accepted or rejected names the person and when.
+        preconditions:
+          slot_conditions:
+            proposal_status:
+              equals_string_in:
+                - accepted
+                - rejected
+        postconditions:
+          slot_conditions:
+            reviewer:
+              required: true
+            reviewed_at:
+              required: true
+
+  QuestionEvent:
+    is_a: ProvenanceActivity
+    description: >-
+      One step in the life of a question or of one of its proposals: created, proposed, accepted, rejected,
+      withdrawn, answered, reopened or dismissed (QuestionEventKind), who did it and when. The events of a
+      question are its decision provenance, in the order of started_at_time. An event happens at one moment:
+      started_at_time is that moment and ended_at_time is left out. A prov:Activity, so the
+      acting person or agent is its prov:wasAssociatedWith. The events are the record. question_status
+      and proposal_status are derived summaries of them, stored for filtering.
+    broad_mappings:
+      - prov:Activity
+    slots:
+      - id
+      - event_kind
+      - about_question
+      - event_proposal
+      - event_answers
+      - event_actor
+    slot_usage:
+      started_at_time:
+        required: true
+        description: When the step happened (questions.json at; the app's createdAt or reviewedAt).
+      event_kind:
+        required: true
+      about_question:
+        required: true
+    rules:
+      - description: An event about a proposal names the proposal.
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string_in:
+                - proposed
+                - accepted
+                - rejected
+                - withdrawn
+        postconditions:
+          slot_conditions:
+            event_proposal:
+              required: true
+      - description: An answered event names the Answers.
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: answered
+        postconditions:
+          slot_conditions:
+            event_answers:
+              required: true
+      - description: A step that someone decided names who.
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string_in:
+                - proposed
+                - accepted
+                - rejected
+                - withdrawn
+                - answered
+                - dismissed
+        postconditions:
+          slot_conditions:
+            event_actor:
+              required: true
+
+slots:
+  question_key:
+    description: >-
+      The dedup key of the question: element key plus slot, one question per key. The id is derived from it
+      (q_ and 12 hex digits of its SHA-256 in questions.json). Stable: rescans and re-ranking keep it.
+  question_kind:
+    range: QuestionKind
+    description: >-
+      The kind of question: general_context, element_property, flow_categories, threat or other.
+      questions.json does not store it; it follows from the rule that raised the question.
+  answer_targets:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      Every element an answer to the question lands on, one Answer per element (questions.json targets).
+      The same ids as asserts of those Answers. Often one element; a question merged across elements by the
+      dedup key has several.
+  raised_by_source:
+    range: FactSource
+    description: >-
+      What raised the question: derived for a rule over the knowledge base (the kb next brief), agent when an
+      agent's proposal created the question, review or interview when a person asked it. A FactSource value,
+      reused so the channels stay one list. Optional.
+  settles:
+    range: uriorcurie
+    multivalued: true
+    description: >-
+      The records whose interview_question this question carries: the LinddunThreat, DpiaSlot, Control,
+      RiskFactorRating or PillarAssessment that stays unknown until the question is answered. Those records
+      keep their own interview_question text; this link ties them to the question that has the life.
+  question_status:
+    range: QuestionStatus
+    required: true
+    description: >-
+      Open, proposed, answered or dismissed. A derived summary of the question's QuestionEvents, which are the
+      record: when the two disagree, the events win. Stored so a list can be filtered without replaying them.
+  ask_priority:
+    range: float
+    description: >-
+      The current priority of the question in the ranked list: higher is asked sooner. Recomputed by kb next
+      after every scan and answer; absent for an answered or dismissed question. Named ask_priority to keep it
+      apart from the OWASP question_priority of a risk factor, which measures how far an answer could move
+      a severity. The rank itself, the rank history, the signals and the reranker decisions are not
+      modelled, and hand rankings are an evaluation file, not ontology terms (see the decision note).
+  ask_priority_band:
+    range: QuestionBand
+    description: The band of ask_priority (high, medium, low). Absent when ask_priority is absent.
+  created_at:
+    range: datetime
+    description: When the question first appeared. The time of its created event.
+    exact_mappings:
+      - prov:generatedAtTime
+  answers_question:
+    range: Question
+    description: >-
+      The question a proposal or an answer is for. In questions.json the proposals and the answer are nested
+      in the question; here they point at it.
+  proposed_value:
+    range: string
+    description: >-
+      The value the agent proposes for the question's asserted_slot, in the shape of asserted_value on a Fact
+      (an enum token, a JSON-encoded list, or text). questions.json keeps it as JSON (value); the app as jsonb
+      (proposed_value). For a list property, the items to add.
+  value_when_proposed:
+    range: string
+    description: >-
+      The value of the slot when the agent proposed, so accepting can warn that it has changed since. The
+      app's current_value. Absent when the slot had no value. questions.json does not store it.
+  rationale:
+    range: string
+    description: Why the code or the context shows this value, in a sentence or two, as the agent wrote it.
+  proposed_by:
+    range: uriorcurie
+    description: >-
+      The SoftwareAgent that proposed: the model or tool, named in its label (for example the model name and
+      the assistant). questions.json proposed_by is a string; the app has the OAuth client (mcp_client_id)
+      or the API key. A broad match of prov:wasAttributedTo.
+    broad_mappings:
+      - prov:wasAttributedTo
+  on_behalf_of:
+    range: uriorcurie
+    description: >-
+      The PersonAgent the agent acted for: the signed-in user of the MCP session. The app's proposed_by_user_id.
+      Absent for an API key. Not the reviewer: the person who proposes through an agent may also review, and
+      the review is recorded apart.
+    related_mappings:
+      - prov:actedOnBehalfOf
+  proposed_at:
+    range: datetime
+    description: When the proposal was filed.
+    exact_mappings:
+      - prov:generatedAtTime
+  proposal_status:
+    range: ProposalStatus
+    description: >-
+      Pending, accepted, rejected or withdrawn. A derived summary of the proposal's QuestionEvents, which are
+      the record: when the two disagree, the events win. An agent can withdraw its own pending proposal.
+  accepted_proposal:
+    range: ProposedAnswer
+    description: >-
+      The proposal a person accepted to give this answer. Absent when a person answered directly. The answer's
+      asserted_value is the final value: the proposal's proposed_value, or the person's edit of it
+      (edited_from_proposal).
+    related_mappings:
+      - prov:wasDerivedFrom
+  edited_from_proposal:
+    range: boolean
+    description: >-
+      True when the person changed the value while accepting: asserted_value of this Answer differs from the
+      proposed_value of accepted_proposal. Then the Answer is the person's own: source review, the person in
+      was_attributed_to and reviewer. False or absent when the accepted value is the proposed one: source
+      agent. Only on an Answer with accepted_proposal. The final value is always the Answer's own
+      asserted_value; the proposal keeps the agent's original proposed_value, so both are retained. Write it
+      only when true and leave it out otherwise: the schema treats a present value as an edit (LinkML rules
+      cannot test for the boolean value itself).
+  event_kind:
+    range: QuestionEventKind
+    description: What happened.
+  about_question:
+    range: Question
+    description: The question the event is about.
+  event_proposal:
+    range: ProposedAnswer
+    description: The proposal the event is about (proposed, accepted, rejected, withdrawn). questions.json proposal_id.
+  event_answers:
+    range: Answer
+    multivalued: true
+    description: The Answers an answered event names (questions.json answer_ids).
+  event_actor:
+    range: uriorcurie
+    description: >-
+      Who did it: the PersonAgent for a decision (accepted, rejected, answered, dismissed), the SoftwareAgent
+      for proposed. Absent for created and reopened, which the system does. questions.json actor, a string.
+    broad_mappings:
+      - prov:wasAssociatedWith
