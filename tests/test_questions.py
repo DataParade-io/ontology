@@ -51,11 +51,13 @@ INVALID_REASONS = {
     "QuestionEvent-unknown-kind.yaml": "'merged' is not one of",
     "QuestionEvent-no-time.yaml": "'started_at_time' is a required property",
     "ProposedAnswer-no-target.yaml": "'asserts' is a required property",
-    "Answer-proposal-with-interview-source.yaml": "'interview' is not one of ['agent', 'ai']",
+    "Answer-proposal-with-interview-source.yaml": "'interview' is not one of ['agent', 'ai', 'review']",
+    "Answer-edited-with-agent-source.yaml": "'review' was expected in /source",
+    "Answer-review-proposal-not-edited.yaml": "'edited_from_proposal' is a required property",
     "Answer-proposal-without-reviewer.yaml": "'reviewer' is a required property",
     "Answer-edited-without-proposal.yaml": "'accepted_proposal' is a required property",
 }
-PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-", "Answer-edited-")
+PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-", "Answer-edited-", "Answer-review-")
 
 
 class QuestionVocabularyTest(unittest.TestCase):
@@ -126,6 +128,18 @@ class QuestionModelTest(unittest.TestCase):
         for slot in ("answer_source", "was_revision_of"):
             self.assertIn("deprecated", PROVENANCE["slots"][slot])
         self.assertNotIn("created_facts", QUESTION["slots"])
+
+    def test_an_edited_accept_is_the_persons_own_review_answer(self):
+        rules = PROVENANCE["classes"]["Answer"]["rules"]
+        text = " ".join(r["description"] for r in rules)
+        self.assertIn("edits the value while accepting", text)
+        edited = yaml.safe_load((DATA / "valid" / "Answer-accepted-proposal-edited.yaml").read_text())
+        plain = yaml.safe_load((DATA / "valid" / "Answer-accepted-proposal.yaml").read_text())
+        self.assertEqual(edited["source"], "review")
+        self.assertTrue(edited["edited_from_proposal"])
+        self.assertEqual(edited["accepted_proposal"], plain["accepted_proposal"])
+        self.assertEqual(plain["source"], "agent")
+        self.assertNotIn("edited_from_proposal", plain)
 
     def test_one_proposal_answers_one_target(self):
         self.assertIn("asserts", QUESTION["classes"]["ProposedAnswer"]["slots"])

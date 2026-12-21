@@ -346,9 +346,10 @@ classes:
       was_generated_by:
         description: >-
           The activity that produced the answer: an InterviewSession or ReviewSession for a
-          person's answer, or the AgentSession of the proposal for an accepted proposal.
+          person's answer (including an edited accept), or the AgentSession of the proposal for an
+          accepted proposal that nobody edited.
     rules:
-      - description: An answer that comes from an accepted proposal has source agent (and so a reviewer, the person who accepted).
+      - description: An answer that comes from an accepted proposal has source agent (unedited, and so a reviewer) or review (edited).
         preconditions:
           slot_conditions:
             accepted_proposal:
@@ -359,6 +360,27 @@ classes:
               equals_string_in:
                 - agent
                 - ai
+                - review
+      - description: A person who edits the value while accepting a proposal gives their own answer, with source review.
+        preconditions:
+          slot_conditions:
+            edited_from_proposal:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            source:
+              equals_string: review
+      - description: An answer from an accepted proposal with source review is an edit of it.
+        preconditions:
+          slot_conditions:
+            accepted_proposal:
+              value_presence: PRESENT
+            source:
+              equals_string: review
+        postconditions:
+          slot_conditions:
+            edited_from_proposal:
+              required: true
       - description: Only an answer that comes from an accepted proposal can be an edit of it.
         preconditions:
           slot_conditions:

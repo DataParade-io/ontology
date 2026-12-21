@@ -5,14 +5,14 @@ Questions, proposed answers, answers and decision events in the ontology, so the
 ### Added
 
 - `schema/question.yaml` ([DATAP-1079](https://dataparade.atlassian.net/browse/DATAP-1079), epic [DATAP-1074](https://dataparade.atlassian.net/browse/DATAP-1074)): `Question` (text, kind, subject as `asserts` plus `asserted_slot`, the rule that raised it as `<pack>/<rule>`, status, `ask_priority`), `ProposedAnswer` (one agent's proposal for one target: value, rationale, cited `SourceRegion`s, who proposed, when, status pending, accepted, rejected or withdrawn, and the reviewer) and `QuestionEvent` (created, proposed, accepted, rejected, withdrawn, answered, reopened, dismissed, each with its actor and time; a `prov:Activity`). The events are the record; `question_status` and `proposal_status` are derived summaries. One proposal model covers both the questions `kb next` raises and an agent's `record_discovery` proposal for one property of one element.
-- `Answer` gains `answers_question`, `accepted_proposal` and `edited_from_proposal` (true when a person changed the value while accepting).
+- `Answer` gains `answers_question`, `accepted_proposal` and `edited_from_proposal` (set when a person changed the value while accepting). An edited accept is the person's own answer, `source: review`, and the proposal keeps the agent's value; an unedited accept is `source: agent` with the person as `reviewer`.
 - Vocabularies `QuestionStatus`, `QuestionKind`, `QuestionBand`, `ProposalStatus` and `QuestionEventKind` in `taxonomy/`.
 - Examples and tests: `tests/test_questions.py`, `Question-*`, `ProposedAnswer-*`, `QuestionEvent-*` and `Answer-*` in `tests/data/`.
 
 ### Changed
 
 - **`Answer` is a kind of `Fact`** (was a separate `prov:Entity`). It inherits `source`, `asserted_at`, `reviewer`, `reviewed_at` and `supersedes`, and the rule that an agent Fact has a reviewer. `answer_source` and `was_revision_of` are deprecated in favour of `source` and `supersedes`; `Answer` uses `asserted_at` in place of `generated_at_time`. Not additive for `Answer` records: see [docs/migrations/0.10.0.md](docs/migrations/0.10.0.md).
-- Decisions by Ryan Porter, 21 Dec 2026, are recorded in the [decision note](docs/decisions/0.10.0-questions-and-proposals.md): rule ids are `<pack>/<rule>`, `withdrawn` stays, a person may edit a value when accepting, one proposal answers one target, rank history stays in `questions.json`.
+- Decisions by Ryan Porter, 21 Dec 2026, are recorded in the [decision note](docs/decisions/0.10.0-questions-and-proposals.md): rule ids are `<pack>/<rule>`, `withdrawn` stays, a person may edit a value when accepting (and then `source` is `review`), one proposal answers one target, rank history stays in `questions.json`.
 
 Not modelled on purpose: the rank, rank history, signals and reranker decisions of `questions.json` (recomputed by `kb next`). Hand rankings are an evaluation file, not ontology terms.
 

@@ -15,4 +15,3 @@ was_generated_by: dp:agent-session/example-0003
 was_attributed_to: person:example-reviewer
 answers_question: dp:example/question/q_flow_purpose
 accepted_proposal: dp:example/proposal/p_0001
-edited_from_proposal: false
