@@ -29,9 +29,11 @@ URI: [dp:reviewer](https://w3id.org/dataparade/ontology/reviewer)
 | [ThreatRecord](ThreatRecord.md) | The pattern STRIDE and LINDDUN threat records share: applies_to, element_shap... |  yes  |
 | [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
 | [RiskFactorRating](RiskFactorRating.md) | The score of one OWASP factor on one RiskRating, and where it came from |  yes  |
+| [ProposedAnswer](ProposedAnswer.md) | One agent's proposal of a value for a Question, with the reason and the code ... |  yes  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
 | [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 | [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 
@@ -45,7 +47,7 @@ URI: [dp:reviewer](https://w3id.org/dataparade/ontology/reviewer)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Fact](Fact.md), [ThreatRecord](ThreatRecord.md), [PillarAssessment](PillarAssessment.md), [RiskFactorRating](RiskFactorRating.md) |
+| Domain Of | [Fact](Fact.md), [ThreatRecord](ThreatRecord.md), [PillarAssessment](PillarAssessment.md), [RiskFactorRating](RiskFactorRating.md), [ProposedAnswer](ProposedAnswer.md) |
 
 
 
@@ -95,6 +97,7 @@ domain_of:
 - ThreatRecord
 - PillarAssessment
 - RiskFactorRating
+- ProposedAnswer
 range: string
 
 ```

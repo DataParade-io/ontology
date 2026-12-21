@@ -25,8 +25,12 @@ URI: [dp:id](https://w3id.org/dataparade/ontology/id)
 | [PersonAgent](PersonAgent.md) | A person who gave or confirmed an answer |  no  |
 | [ProvenanceEntity](ProvenanceEntity.md) | A thing whose provenance DataParade records |  no  |
 | [Rule](Rule.md) | One scanner rule, for example data-action/collect-geolocation-js |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 | [Control](Control.md) | One control of one organisation or system: what it is (control_kind, control_... |  no  |
 | [WellArchitectedPractice](WellArchitectedPractice.md) | A cloud-neutral best practice that belongs to one pillar, for example "define... |  no  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  no  |
+| [ProposedAnswer](ProposedAnswer.md) | One agent's proposal of a value for a Question, with the reason and the code ... |  no  |
+| [QuestionEvent](QuestionEvent.md) | One step in the life of a question or of one of its proposals: created, propo... |  no  |
 | [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
 | [Finding](Finding.md) | Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security La... |  no  |
@@ -54,7 +58,6 @@ URI: [dp:id](https://w3id.org/dataparade/ontology/id)
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 | [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
 | [RiskRating](RiskRating.md) | The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates) |  no  |
 
@@ -70,7 +73,7 @@ URI: [dp:id](https://w3id.org/dataparade/ontology/id)
 | Property | Value |
 | --- | --- |
 | Range | [Uriorcurie](Uriorcurie.md) |
-| Domain Of | [NamedThing](NamedThing.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md), [Rule](Rule.md), [Control](Control.md), [WellArchitectedPractice](WellArchitectedPractice.md) |
+| Domain Of | [NamedThing](NamedThing.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md), [Rule](Rule.md), [Answer](Answer.md), [Control](Control.md), [WellArchitectedPractice](WellArchitectedPractice.md), [Question](Question.md), [ProposedAnswer](ProposedAnswer.md), [QuestionEvent](QuestionEvent.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -133,8 +136,12 @@ domain_of:
 - PersonAgent
 - ProvenanceEntity
 - Rule
+- Answer
 - Control
 - WellArchitectedPractice
+- Question
+- ProposedAnswer
+- QuestionEvent
 range: uriorcurie
 required: true
 

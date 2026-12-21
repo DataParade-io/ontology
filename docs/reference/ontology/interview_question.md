@@ -32,6 +32,7 @@ URI: [dp:interview_question](https://w3id.org/dataparade/ontology/interview_ques
 | [SlotTemplate](SlotTemplate.md) | One slot an interview goal adds |  yes  |
 | [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  yes  |
 | [RiskFactorRating](RiskFactorRating.md) | The score of one OWASP factor on one RiskRating, and where it came from |  yes  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  yes  |
 | [PillarSlotTemplate](PillarSlotTemplate.md) | A design question of the Well-Architected goal: a slot template that belongs ... |  no  |
 
 
@@ -46,7 +47,7 @@ URI: [dp:interview_question](https://w3id.org/dataparade/ontology/interview_ques
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [LinddunThreat](LinddunThreat.md), [Boundary](Boundary.md), [DpiaSlot](DpiaSlot.md), [Control](Control.md), [SlotTemplate](SlotTemplate.md), [PillarAssessment](PillarAssessment.md), [RiskFactorRating](RiskFactorRating.md) |
+| Domain Of | [LinddunThreat](LinddunThreat.md), [Boundary](Boundary.md), [DpiaSlot](DpiaSlot.md), [Control](Control.md), [SlotTemplate](SlotTemplate.md), [PillarAssessment](PillarAssessment.md), [RiskFactorRating](RiskFactorRating.md), [Question](Question.md) |
 
 
 
@@ -101,6 +102,7 @@ domain_of:
 - SlotTemplate
 - PillarAssessment
 - RiskFactorRating
+- Question
 range: string
 
 ```

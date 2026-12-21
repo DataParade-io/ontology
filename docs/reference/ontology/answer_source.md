@@ -1,12 +1,12 @@
 ---
 search:
-  boost: 5.0
+  boost: 0.5
 ---
 
-# Slot: answer_source 
+# Slot: answer_source  <span style="color: red;"><strong> (DEPRECATED) </strong></span> 
 
 
-_The source of an answer. Answers use interview, review or agent (ai is a deprecated alias of agent); scan and cloud values are deterministic facts and stay in facts.json. An agent answer is a proposal until a person accepts it._
+_Former name of Answer.source. Use source._
 
 
 
@@ -21,15 +21,6 @@ URI: [dp:answer_source](https://w3id.org/dataparade/ontology/answer_source)
 
 
 
-## Applicable Classes
-
-| Name | Description | Modifies Slot |
-| --- | --- | --- |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
-
-
-
-
 
 
 ## Properties
@@ -39,7 +30,6 @@ URI: [dp:answer_source](https://w3id.org/dataparade/ontology/answer_source)
 | Property | Value |
 | --- | --- |
 | Range | [FactSource](FactSource.md) |
-| Domain Of | [Answer](Answer.md) |
 
 
 
@@ -79,13 +69,13 @@ URI: [dp:answer_source](https://w3id.org/dataparade/ontology/answer_source)
 <details>
 ```yaml
 name: answer_source
-description: The source of an answer. Answers use interview, review or agent (ai is
-  a deprecated alias of agent); scan and cloud values are deterministic facts and
-  stay in facts.json. An agent answer is a proposal until a person accepts it.
+description: Former name of Answer.source. Use source.
+deprecated: 'An Answer is a Fact since 0.10.0 (DATAP-1079): use source. An agent value
+  is a ProposedAnswer until a person accepts it; the Answer exists only from then
+  on.'
 from_schema: https://w3id.org/dataparade/ontology
+deprecated_element_has_exact_replacement: source
 rank: 1000
-domain_of:
-- Answer
 range: FactSource
 
 ```

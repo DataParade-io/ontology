@@ -1,9 +1,9 @@
 ---
 search:
-  boost: 5.0
+  boost: 0.5
 ---
 
-# Slot: was_revision_of 
+# Slot: was_revision_of  <span style="color: red;"><strong> (DEPRECATED) </strong></span> 
 
 <div data-search-exclude markdown="1">
 
@@ -12,15 +12,6 @@ search:
 URI: [prov:wasRevisionOf](http://www.w3.org/ns/prov#wasRevisionOf)
 <!-- no inheritance hierarchy -->
 
-
-
-
-
-## Applicable Classes
-
-| Name | Description | Modifies Slot |
-| --- | --- | --- |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 
 
 
@@ -34,7 +25,6 @@ URI: [prov:wasRevisionOf](http://www.w3.org/ns/prov#wasRevisionOf)
 | Property | Value |
 | --- | --- |
 | Range | [Answer](Answer.md) |
-| Domain Of | [Answer](Answer.md) |
 | Slot URI | [prov:wasRevisionOf](http://www.w3.org/ns/prov#wasRevisionOf) |
 
 
@@ -75,11 +65,12 @@ URI: [prov:wasRevisionOf](http://www.w3.org/ns/prov#wasRevisionOf)
 <details>
 ```yaml
 name: was_revision_of
+deprecated: 'An Answer is a Fact since 0.10.0 (DATAP-1079): use supersedes. Kept so
+  0.9.0 data and the slot''s PROV mapping stay readable.'
 from_schema: https://w3id.org/dataparade/ontology
+deprecated_element_has_exact_replacement: supersedes
 rank: 1000
 slot_uri: prov:wasRevisionOf
-domain_of:
-- Answer
 range: Answer
 
 ```

@@ -185,8 +185,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   label:
@@ -202,6 +206,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
     required: true
   description:

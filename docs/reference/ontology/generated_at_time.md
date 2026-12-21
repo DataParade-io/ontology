@@ -20,7 +20,6 @@ URI: [prov:generatedAtTime](http://www.w3.org/ns/prov#generatedAtTime)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 | [RiskRating](RiskRating.md) | The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates) |  no  |
 
 
@@ -35,7 +34,7 @@ URI: [prov:generatedAtTime](http://www.w3.org/ns/prov#generatedAtTime)
 | Property | Value |
 | --- | --- |
 | Range | [Datetime](Datetime.md) |
-| Domain Of | [Answer](Answer.md), [RiskRating](RiskRating.md) |
+| Domain Of | [RiskRating](RiskRating.md) |
 | Slot URI | [prov:generatedAtTime](http://www.w3.org/ns/prov#generatedAtTime) |
 
 
@@ -80,7 +79,6 @@ from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 slot_uri: prov:generatedAtTime
 domain_of:
-- Answer
 - RiskRating
 range: datetime
 

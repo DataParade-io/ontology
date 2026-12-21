@@ -36,6 +36,7 @@ URI: [dp:name](https://w3id.org/dataparade/ontology/name)
 | [InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |  no  |
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |  no  |
 | [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 

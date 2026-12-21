@@ -83,7 +83,9 @@ URI: [prov:Plan](http://www.w3.org/ns/prov#Plan)
 | [ComponentFact](ComponentFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [DataFlowFact](DataFlowFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [DataItemFact](DataItemFact.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [Answer](Answer.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 | [RiskFactorRating](RiskFactorRating.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
+| [Question](Question.md) | [produced_by_rules](produced_by_rules.md) | range | [Rule](Rule.md) |
 
 
 
@@ -171,8 +173,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   reason:
@@ -218,6 +224,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
 class_uri: prov:Plan
 

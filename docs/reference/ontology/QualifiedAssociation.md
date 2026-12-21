@@ -75,6 +75,7 @@ URI: [prov:Association](http://www.w3.org/ns/prov#Association)
 | [InferenceRun](InferenceRun.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 | [InterviewSession](InterviewSession.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 | [ReviewSession](ReviewSession.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
+| [QuestionEvent](QuestionEvent.md) | [qualified_association](qualified_association.md) | range | [QualifiedAssociation](QualifiedAssociation.md) |
 
 
 

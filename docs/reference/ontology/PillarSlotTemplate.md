@@ -248,6 +248,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
   description:
     name: description
@@ -271,6 +273,7 @@ attributes:
     owner: PillarSlotTemplate
     domain_of:
     - SlotTemplate
+    - Question
     range: SlotTarget
     required: true
   value_kind:
@@ -309,6 +312,7 @@ attributes:
     - SlotTemplate
     - PillarAssessment
     - RiskFactorRating
+    - Question
     range: string
     required: true
 

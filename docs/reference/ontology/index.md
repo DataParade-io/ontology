@@ -33,6 +33,7 @@ Name: dataparade_ontology
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Environment](Environment.md) | Named deploy environment (production, staging, development, …) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ExternalSystem](ExternalSystem.md) | A system outside the in-scope boundary (C4 "external system") |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Answer](Answer.md) | An answer about a graph element, as answers |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Discovery](Discovery.md) | Former name of Fact |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Finding](Finding.md) | Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security La... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |
@@ -49,16 +50,18 @@ Name: dataparade_ontology
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CloudObservation](CloudObservation.md) | An observation of cloud infrastructure through a provider API |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DerivationRun](DerivationRun.md) | A run of deterministic rules over the properties already on a diagram, for ex... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[InterviewSession](InterviewSession.md) | The interview that produced a developer-confirmed answer |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[QuestionEvent](QuestionEvent.md) | One step in the life of a question or of one of its proposals: created, propo... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ReviewSession](ReviewSession.md) | A person's review of graph facts: a decision about a scanned fact or an agent... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ScanRun](ScanRun.md) | One run of the DataParade scanner over a source revision |
 | [ProvenanceEntity](ProvenanceEntity.md) | A thing whose provenance DataParade records |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Answer](Answer.md) | An answer about a fact, as answers |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Dpia](Dpia.md) | A data protection impact assessment (GDPR Art |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[InterviewBrief](InterviewBrief.md) | The knowledge base snapshot an interview question was asked from |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[InterviewSkill](InterviewSkill.md) | The interview skill contract |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PatternCatalog](PatternCatalog.md) | The scanner's pattern catalog, identified by its hash |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ProposedAnswer](ProposedAnswer.md) | One agent's proposal of a value for a Question, with the reason and the code ... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RiskRating](RiskRating.md) | The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Rule](Rule.md) | One scanner rule, for example data-action/collect-geolocation-js |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ScanConfiguration](ScanConfiguration.md) | The scan settings that change the output, identified by their hash |
@@ -85,13 +88,19 @@ Name: dataparade_ontology
 
 | Slot | Description |
 | --- | --- |
+| [about_question](about_question.md) | The question the event is about |
+| [accepted_proposal](accepted_proposal.md) | The proposal a person accepted to give this answer |
 | [agent](agent.md) |  |
 | [ai_inference](ai_inference.md) |  |
 | [answer_action](answer_action.md) |  |
-| [answer_id](answer_id.md) |  |
-| [answer_source](answer_source.md) | The source of an answer |
+| [answer_id](answer_id.md) | The id of the entry in answers |
+| [answer_source](answer_source.md) | Former name of Answer |
+| [answer_targets](answer_targets.md) | Every element an answer to the question lands on, one Answer per element (que... |
 | [answered_by](answered_by.md) | The interview answer that set the score |
+| [answers_question](answers_question.md) | The question a proposal or an answer is for |
 | [applies_to](applies_to.md) | The component or data flow this threat is about |
+| [ask_priority](ask_priority.md) | The current priority of the question in the ranked list: higher is asked soon... |
+| [ask_priority_band](ask_priority_band.md) | The band of ask_priority (high, medium, low) |
 | [asserted_at](asserted_at.md) | When the assertion was made or observed |
 | [asserted_by](asserted_by.md) | Facts that assert this graph fact |
 | [asserted_slot](asserted_slot.md) | Which attribute on asserts is being set (e |
@@ -120,6 +129,7 @@ Name: dataparade_ontology
 | [controls](controls.md) | The controls this policy claim, goal or goal slot is about |
 | [country_code](country_code.md) | ISO 3166-1 alpha-2 code of the country a region boundary is in, for example D... |
 | [covers](covers.md) | The graph elements this control covers, for example the data stores that are ... |
+| [created_at](created_at.md) | When the question first appeared |
 | [criterion](criterion.md) | The criterion's id in its framework, for example PR |
 | [data_actions](data_actions.md) | What this element does with data |
 | [data_categories](data_categories.md) | Kinds of data on this flow |
@@ -133,10 +143,15 @@ Name: dataparade_ontology
 | [dpia_slots](dpia_slots.md) | The status of each DPIA slot on each element the assessment covers |
 | [ease_of_discovery](ease_of_discovery.md) | OWASP likelihood factor, ease of discovery: how easy it is for the attackers ... |
 | [ease_of_exploit](ease_of_exploit.md) | OWASP likelihood factor, ease of exploit: how easy it is for the attackers to... |
+| [edited_from_proposal](edited_from_proposal.md) | True when the person changed the value while accepting: asserted_value of thi... |
 | [element_shape](element_shape.md) | The DFD3 shape of the element, as the STRIDE table or the LINDDUN mapping tab... |
 | [end_line](end_line.md) |  |
 | [ended_at_time](ended_at_time.md) |  |
 | [environment](environment.md) | Environment this node or instance belongs to |
+| [event_actor](event_actor.md) | Who did it: the PersonAgent for a decision (accepted, rejected, answered, dis... |
+| [event_answers](event_answers.md) | The Answers an answered event names (questions |
+| [event_kind](event_kind.md) | What happened |
+| [event_proposal](event_proposal.md) | The proposal the event is about (proposed, accepted, rejected, withdrawn) |
 | [evidence](evidence.md) | Evidence for this edge (file path, package, deployment config, section) |
 | [evidence_channel](evidence_channel.md) |  |
 | [evidence_kind](evidence_kind.md) |  |
@@ -201,6 +216,7 @@ Name: dataparade_ontology
 | [occurrence_count](occurrence_count.md) |  |
 | [ocsf_category](ocsf_category.md) | Optional OCSF category name or uid |
 | [ocsf_class_uid](ocsf_class_uid.md) | Optional OCSF class_uid or equivalent class identifier |
+| [on_behalf_of](on_behalf_of.md) | The PersonAgent the agent acted for: the signed-in user of the MCP session |
 | [pack](pack.md) | The rule pack the rule belongs to, the first part of the rule id (for example... |
 | [pack_version](pack_version.md) | Version of the rule pack, for example v3, when the rule id does not already c... |
 | [pillar](pillar.md) | The Well-Architected pillar this belongs to |
@@ -212,12 +228,21 @@ Name: dataparade_ontology
 | [property_evidence](property_evidence.md) | The diagram properties that set the status or made the threat apply |
 | [property_path](property_path.md) | Path of the property on the element, for example flow |
 | [property_value](property_value.md) | The value the property had when the rule ran, written as text, for example no... |
+| [proposal_status](proposal_status.md) | Pending, accepted, rejected or withdrawn |
+| [proposed_at](proposed_at.md) | When the proposal was filed |
+| [proposed_by](proposed_by.md) | The SoftwareAgent that proposed: the model or tool, named in its label (for e... |
+| [proposed_value](proposed_value.md) | The value the agent proposes for the question's asserted_slot, in the shape o... |
 | [protocol](protocol.md) |  |
 | [provenance_method](provenance_method.md) | How the value is known: read_from_code, inferred, ambiguous, name_matched or ... |
 | [purpose](purpose.md) | Why this flow exists |
 | [qualified_association](qualified_association.md) |  |
+| [question_key](question_key.md) | The dedup key of the question: element key plus slot, one question per key |
+| [question_kind](question_kind.md) | The kind of question: general_context, element_property, flow_categories, thr... |
 | [question_priority](question_priority.md) | How far answering this unknown factor could move the overall severity, in ste... |
+| [question_status](question_status.md) | Open, proposed, answered or dismissed |
+| [raised_by_source](raised_by_source.md) | What raised the question: derived for a rule over the knowledge base (the kb ... |
 | [rates](rates.md) | The STRIDE Threat or LinddunThreat this rating is for |
+| [rationale](rationale.md) | Why the code or the context shows this value, in a sentence or two, as the ag... |
 | [raw_evidence_ref](raw_evidence_ref.md) | Pointer to unedited transcript, notes, API dump, or the agent's cited code lo... |
 | [reason](reason.md) | One-line, human-readable reason the rule exists or fired |
 | [recipient](recipient.md) | URI of the element that receives the data, such as an ExternalSystem |
@@ -241,6 +266,7 @@ Name: dataparade_ontology
 | [scanner_control_ids](scanner_control_ids.md) | The scanner's control ids that are evidence of this control, as written in Co... |
 | [scanner_version](scanner_version.md) |  |
 | [sends_data_to](sends_data_to.md) | Privacy/data-flow edges originating at this node |
+| [settles](settles.md) | The records whose interview_question this question carries: the LinddunThreat... |
 | [severity](severity.md) | Overall risk severity from the OWASP matrix of likelihood_level and impact_le... |
 | [severity_ceiling](severity_ceiling.md) | The severity if every unknown factor scored 9: the most severe the threat can... |
 | [severity_floor](severity_floor.md) | The severity if every unknown factor scored 0: the least severe the threat ca... |
@@ -275,6 +301,7 @@ Name: dataparade_ontology
 | [uses](uses.md) | Use/dependency edge distinct from data movement |
 | [value_enum](value_enum.md) | The name of the ontology enum whose values an enum-valued slot takes, for exa... |
 | [value_kind](value_kind.md) | The shape of asserted_value in an answer to the slot |
+| [value_when_proposed](value_when_proposed.md) | The value of the slot when the agent proposed, so accepting can warn that it ... |
 | [vulnerability_awareness](vulnerability_awareness.md) | OWASP likelihood factor, awareness: how well known the weakness is to the att... |
 | [was_associated_with](was_associated_with.md) | SoftwareAgent or PersonAgent |
 | [was_attributed_to](was_attributed_to.md) |  |
@@ -318,8 +345,13 @@ Name: dataparade_ontology
 | [OwaspLevel](OwaspLevel.md) | Level of an OWASP likelihood or impact score (the mean of its factors, 0 to 9... |
 | [OwaspSeverity](OwaspSeverity.md) | Overall risk severity from the OWASP matrix of likelihood level and impact le... |
 | [PillarAssessmentStatus](PillarAssessmentStatus.md) | Whether a workload follows a Well-Architected practice |
+| [ProposalStatus](ProposalStatus.md) | Status of one ProposedAnswer |
 | [ProvenanceMethod](ProvenanceMethod.md) | How a value is known: read from code, inferred, ambiguous, matched by name, o... |
 | [Purpose](Purpose.md) | Processing or transfer purpose on a sends_data_to edge |
+| [QuestionBand](QuestionBand.md) | The priority band of a Question |
+| [QuestionEventKind](QuestionEventKind.md) | The kind of a QuestionEvent |
+| [QuestionKind](QuestionKind.md) | The kind of a Question |
+| [QuestionStatus](QuestionStatus.md) | Status of one Question |
 | [RecipientRole](RecipientRole.md) | GDPR role of a recipient of personal data |
 | [RetentionDuration](RetentionDuration.md) | Kind of retention limit on personal data |
 | [SlotStatus](SlotStatus.md) | Status of one slot of an interview goal on one element |

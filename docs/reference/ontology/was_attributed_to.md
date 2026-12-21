@@ -20,7 +20,7 @@ URI: [prov:wasAttributedTo](http://www.w3.org/ns/prov#wasAttributedTo)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  yes  |
 
 
 

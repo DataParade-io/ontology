@@ -30,6 +30,8 @@ URI: [dp:Fact](https://w3id.org/dataparade/ontology/Fact)
 
       Fact <|-- Discovery
         click Discovery href "../Discovery/"
+      Fact <|-- Answer
+        click Answer href "../Answer/"
       
 
       Fact : asserted_at
@@ -115,6 +117,7 @@ URI: [dp:Fact](https://w3id.org/dataparade/ontology/Fact)
 * [NamedThing](NamedThing.md)
     * **Fact**
         * [Discovery](Discovery.md)
+        * [Answer](Answer.md)
 
 
 ## Slots
@@ -165,6 +168,7 @@ URI: [dp:Fact](https://w3id.org/dataparade/ontology/Fact)
 | [Inside](Inside.md) | [asserted_by](asserted_by.md) | range | [Fact](Fact.md) |
 | [Dpia](Dpia.md) | [asserted_by](asserted_by.md) | range | [Fact](Fact.md) |
 | [SendsDataTo](SendsDataTo.md) | [asserted_by](asserted_by.md) | range | [Fact](Fact.md) |
+| [Answer](Answer.md) | [supersedes](supersedes.md) | range | [Fact](Fact.md) |
 | [Control](Control.md) | [asserted_by](asserted_by.md) | range | [Fact](Fact.md) |
 
 
@@ -391,8 +395,9 @@ attributes:
     domain_of:
     - Fact
     - DpiaSlot
-    - Answer
     - PillarAssessment
+    - Question
+    - ProposedAnswer
     range: uriorcurie
     required: true
   asserted_slot:
@@ -404,7 +409,7 @@ attributes:
     owner: Fact
     domain_of:
     - Fact
-    - Answer
+    - Question
     range: string
   asserted_value:
     name: asserted_value
@@ -415,7 +420,6 @@ attributes:
     owner: Fact
     domain_of:
     - Fact
-    - Answer
     range: string
   location:
     name: location
@@ -441,7 +445,6 @@ attributes:
     owner: Fact
     domain_of:
     - Fact
-    - Answer
     - PillarAssessment
     range: string
   reviewer:
@@ -458,6 +461,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: string
   reviewed_at:
     name: reviewed_at
@@ -470,6 +474,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: datetime
   brief_sha:
     name: brief_sha
@@ -516,9 +521,9 @@ attributes:
     - Fact
     - LinddunThreat
     - ScanFact
-    - Answer
     - PillarAssessment
     - RiskRating
+    - ProposedAnswer
     range: uriorcurie
   provenance_method:
     name: provenance_method
@@ -547,6 +552,7 @@ attributes:
     - LinddunThreat
     - ScanFact
     - RiskFactorRating
+    - Question
     range: Rule
     multivalued: true
   id:
@@ -561,8 +567,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   name:

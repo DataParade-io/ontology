@@ -415,8 +415,9 @@ attributes:
     domain_of:
     - Fact
     - DpiaSlot
-    - Answer
     - PillarAssessment
+    - Question
+    - ProposedAnswer
     range: uriorcurie
     required: false
   interview_question:
@@ -434,6 +435,7 @@ attributes:
     - SlotTemplate
     - PillarAssessment
     - RiskFactorRating
+    - Question
     range: string
   source:
     name: source
@@ -463,6 +465,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: string
   reviewed_at:
     name: reviewed_at
@@ -475,6 +478,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: datetime
   was_derived_from:
     name: was_derived_from
@@ -488,6 +492,7 @@ attributes:
     domain_of:
     - ScanFact
     - PillarAssessment
+    - ProposedAnswer
     range: ProvenanceEntity
     multivalued: true
   raw_evidence_ref:
@@ -502,7 +507,6 @@ attributes:
     owner: PillarAssessment
     domain_of:
     - Fact
-    - Answer
     - PillarAssessment
     range: string
   was_generated_by:
@@ -518,9 +522,9 @@ attributes:
     - Fact
     - LinddunThreat
     - ScanFact
-    - Answer
     - PillarAssessment
     - RiskRating
+    - ProposedAnswer
     range: uriorcurie
   description:
     name: description
@@ -558,8 +562,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   label:
@@ -575,6 +583,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
 rules:
 - preconditions:

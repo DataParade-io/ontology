@@ -5,6 +5,11 @@ search:
 
 # Slot: answer_id 
 
+
+_The id of the entry in answers.json or interview-facts.json._
+
+
+
 <div data-search-exclude markdown="1">
 
 
@@ -20,7 +25,7 @@ URI: [dp:answer_id](https://w3id.org/dataparade/ontology/answer_id)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 
@@ -74,6 +79,7 @@ URI: [dp:answer_id](https://w3id.org/dataparade/ontology/answer_id)
 <details>
 ```yaml
 name: answer_id
+description: The id of the entry in answers.json or interview-facts.json.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:

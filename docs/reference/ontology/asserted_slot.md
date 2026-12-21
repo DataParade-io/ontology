@@ -26,8 +26,9 @@ URI: [dp:asserted_slot](https://w3id.org/dataparade/ontology/asserted_slot)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  yes  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 
@@ -41,7 +42,7 @@ URI: [dp:asserted_slot](https://w3id.org/dataparade/ontology/asserted_slot)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Fact](Fact.md), [Answer](Answer.md) |
+| Domain Of | [Fact](Fact.md), [Question](Question.md) |
 
 
 
@@ -87,7 +88,7 @@ from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - Fact
-- Answer
+- Question
 range: string
 
 ```

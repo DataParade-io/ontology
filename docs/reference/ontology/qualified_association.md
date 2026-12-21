@@ -28,6 +28,7 @@ URI: [prov:qualifiedAssociation](http://www.w3.org/ns/prov#qualifiedAssociation)
 | [InferenceRun](InferenceRun.md) | DataParade's own AI inference over the output of a scan: a model proposes val... |  no  |
 | [InterviewSession](InterviewSession.md) | The interview that produced a developer-confirmed answer |  no  |
 | [ReviewSession](ReviewSession.md) | A person's review of graph facts: a decision about a scanned fact or an agent... |  no  |
+| [QuestionEvent](QuestionEvent.md) | One step in the life of a question or of one of its proposals: created, propo... |  no  |
 
 
 

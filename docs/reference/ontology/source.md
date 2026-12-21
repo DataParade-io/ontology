@@ -35,6 +35,7 @@ URI: [dp:source](https://w3id.org/dataparade/ontology/source)
 | [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  yes  |
 | [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  yes  |
 | [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  yes  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 

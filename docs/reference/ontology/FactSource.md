@@ -37,8 +37,9 @@ URI: [dp:FactSource](https://w3id.org/dataparade/ontology/FactSource)
 | ---  | --- |
 | [fact_source](fact_source.md) | The source of the Facts this activity generates |
 | [discovery_source](discovery_source.md) | Former name of fact_source |
-| [answer_source](answer_source.md) | The source of an answer |
+| [answer_source](answer_source.md) | Former name of Answer |
 | [factor_source](factor_source.md) | Where the score came from: scan or derived when a rule set it from code or di... |
+| [raised_by_source](raised_by_source.md) | What raised the question: derived for a rule over the knowledge base (the kb ... |
 | [source](source.md) | Immutable after create |
 | [source](source.md) | The kind of activity that produced this threat record (FactSource), as on a F... |
 | [source](source.md) | The kind of activity that set the status (FactSource), as on a Fact |

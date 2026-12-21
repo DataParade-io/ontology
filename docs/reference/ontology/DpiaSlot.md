@@ -286,8 +286,9 @@ attributes:
     domain_of:
     - Fact
     - DpiaSlot
-    - Answer
     - PillarAssessment
+    - Question
+    - ProposedAnswer
     range: uriorcurie
     required: true
   slot_status:
@@ -316,6 +317,7 @@ attributes:
     - SlotTemplate
     - PillarAssessment
     - RiskFactorRating
+    - Question
     range: string
   asserted_by:
     name: asserted_by

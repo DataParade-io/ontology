@@ -982,9 +982,9 @@ attributes:
     - Fact
     - LinddunThreat
     - ScanFact
-    - Answer
     - PillarAssessment
     - RiskRating
+    - ProposedAnswer
     range: uriorcurie
   generated_at_time:
     name: generated_at_time
@@ -993,7 +993,6 @@ attributes:
     slot_uri: prov:generatedAtTime
     owner: RiskRating
     domain_of:
-    - Answer
     - RiskRating
     range: datetime
   id:
@@ -1008,8 +1007,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   label:
@@ -1025,6 +1028,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
 rules:
 - preconditions:
