@@ -50,10 +50,12 @@ INVALID_REASONS = {
     "QuestionEvent-answered-without-answers.yaml": "'event_answers' is a required property",
     "QuestionEvent-unknown-kind.yaml": "'merged' is not one of",
     "QuestionEvent-no-time.yaml": "'started_at_time' is a required property",
+    "ProposedAnswer-no-target.yaml": "'asserts' is a required property",
     "Answer-proposal-with-interview-source.yaml": "'interview' is not one of ['agent', 'ai']",
-    "Answer-proposal-without-person.yaml": "'was_attributed_to' is a required property",
+    "Answer-proposal-without-reviewer.yaml": "'reviewer' is a required property",
+    "Answer-edited-without-proposal.yaml": "'accepted_proposal' is a required property",
 }
-PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-")
+PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-", "Answer-edited-")
 
 
 class QuestionVocabularyTest(unittest.TestCase):
@@ -108,12 +110,37 @@ class QuestionModelTest(unittest.TestCase):
     def test_ranking_detail_stays_in_the_knowledge_base(self):
         for slot in ("rank", "rank_history", "signals", "jev", "request_sha"):
             self.assertNotIn(slot, QUESTION["slots"])
-        self.assertIn("priority", QUESTION["slots"])
+        self.assertIn("ask_priority", QUESTION["slots"])
+        self.assertIn("ask_priority_band", QUESTION["slots"])
+        self.assertNotIn("priority", QUESTION["slots"])
+        self.assertIn("question_priority", load("schema/risk_rating.yaml")["slots"])
 
-    def test_answer_links_to_question_proposal_and_facts(self):
-        answer = PROVENANCE["classes"]["Answer"]["slots"]
-        for slot in ("answers_question", "accepted_proposal", "created_facts"):
-            self.assertIn(slot, answer)
+    def test_answer_is_a_fact_linked_to_question_and_proposal(self):
+        answer = PROVENANCE["classes"]["Answer"]
+        self.assertEqual(answer["is_a"], "Fact")
+        for slot in ("answers_question", "accepted_proposal", "edited_from_proposal"):
+            self.assertIn(slot, answer["slots"])
+        # The Fact slots are inherited, not repeated, and the 0.9.0 names are deprecated.
+        for slot in ("source", "asserted_at", "supersedes", "reviewer"):
+            self.assertNotIn(slot, answer["slots"])
+        for slot in ("answer_source", "was_revision_of"):
+            self.assertIn("deprecated", PROVENANCE["slots"][slot])
+        self.assertNotIn("created_facts", QUESTION["slots"])
+
+    def test_one_proposal_answers_one_target(self):
+        self.assertIn("asserts", QUESTION["classes"]["ProposedAnswer"]["slots"])
+
+    def test_statuses_are_summaries_of_the_events(self):
+        for slot in ("question_status", "proposal_status"):
+            with self.subTest(slot=slot):
+                self.assertIn("derived summary", " ".join(QUESTION["slots"][slot]["description"].split()))
+
+    def test_rule_ids_have_a_pack_and_a_rule(self):
+        for path in sorted((DATA / "valid").glob("Question-*.yaml")):
+            record = yaml.safe_load(path.read_text())
+            for rule in record.get("produced_by_rules", []):
+                with self.subTest(example=path.name):
+                    self.assertRegex(rule, r"^[a-z_]+/[a-z_]+(/[a-z_]+)?$")
 
     def test_citations_use_source_region(self):
         usage = QUESTION["classes"]["ProposedAnswer"]["slot_usage"]["was_derived_from"]
@@ -146,6 +173,8 @@ class QuestionExamplesTest(unittest.TestCase):
         valid = {p.name for p in (DATA / "valid").glob("*.yaml")}
         for status in ("pending", "accepted", "rejected", "withdrawn"):
             self.assertIn(f"ProposedAnswer-{status}.yaml", valid)
+        for name in ("Answer-accepted-proposal.yaml", "Answer-accepted-proposal-edited.yaml", "Answer-direct-person.yaml"):
+            self.assertIn(name, valid)
         for kind in ("created", "proposed", "accepted", "answered", "reopened", "dismissed"):
             self.assertIn(f"QuestionEvent-{kind}.yaml", valid)
 

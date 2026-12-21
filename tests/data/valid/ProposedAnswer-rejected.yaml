@@ -1,6 +1,7 @@
 # Synthetic. Rejected: the question stays open.
 id: dp:example/proposal/p_0002
 answers_question: dp:example/question/q_flow_purpose
+asserts: dp:example/flow/flow_0002
 proposed_value: marketing
 rationale: The flow sends an email.
 proposed_by: dp:agent/software/example-assistant

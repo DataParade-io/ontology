@@ -41,7 +41,7 @@ Pushes to `main` run [Semantic Release](https://github.com/semantic-release/sema
 
 ## Status
 
-Schema **0.10.0** (unreleased, [DATAP-1079](https://dataparade.atlassian.net/browse/DATAP-1079)): `Question`, `ProposedAnswer` and `QuestionEvent` in `schema/question.yaml`, and `Answer` linked to them. The knowledge base is the source of truth and the app is a view over it; the same proposal model covers `kb next` questions and `record_discovery` proposals. See the [decision note](docs/decisions/0.10.0-questions-and-proposals.md).
+Schema **0.10.0** (unreleased, [DATAP-1079](https://dataparade.atlassian.net/browse/DATAP-1079)): `Question`, `ProposedAnswer` and `QuestionEvent` in `schema/question.yaml`, and `Answer` becomes a kind of `Fact` linked to them ([migration note](docs/migrations/0.10.0.md)). The knowledge base is the source of truth and the app is a view over it; the same proposal model covers `kb next` questions and `record_discovery` proposals. See the [decision note](docs/decisions/0.10.0-questions-and-proposals.md).
 
 Schema **0.9.0** ([DATAP-1037](https://dataparade.atlassian.net/browse/DATAP-1037)): `Discovery` is now `Fact` (confirmed by Ryan on 2026-12-15), and its source enum `FactSource` adds `agent` (a model's proposal, reviewed by a person; `ai` is a deprecated alias, decided by the lead on the owner's delegation (2026-12-15): kept so older data stays readable; new data uses `agent`) and `review`, with matching `AgentSession` and `InferenceRun` activities. `System.in_scope` is text. `Purpose` grows to 19 DPV-grounded values reconciled with the app. OCSF artifacts carry the schema version. See the [migration note](docs/migrations/0.9.0.md).
 

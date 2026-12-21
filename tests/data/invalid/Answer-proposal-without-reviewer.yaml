@@ -1,8 +1,9 @@
-# Synthetic. The person who accepted the proposal is named.
+# Synthetic. An answer from an accepted agent proposal names the person who accepted it (reviewer).
 id: dp:example/answer/a_0003
 answer_id: a_0003
-answer_source: agent
+source: agent
 answer_action: set
+asserted_at: "2026-12-20T11:30:00Z"
 asserts: dp:example/flow/flow_0002
 asserted_slot: purpose
 asserted_value: transactional_messaging

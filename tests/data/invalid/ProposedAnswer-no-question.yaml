@@ -1,5 +1,6 @@
 # Synthetic. A proposal answers a question.
 id: dp:example/proposal/p_0001
+asserts: dp:example/flow/flow_0002
 proposed_value: transactional_messaging
 proposed_by: dp:agent/software/example-assistant
 proposed_at: "2026-12-20T10:00:00Z"

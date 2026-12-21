@@ -1,6 +1,7 @@
 # Synthetic. The same proposal after a person accepted it.
 id: dp:example/proposal/p_0001
 answers_question: dp:example/question/q_flow_purpose
+asserts: dp:example/flow/flow_0002
 proposed_value: transactional_messaging
 rationale: The flow calls the mailer's send endpoint with a password-reset template.
 was_derived_from:

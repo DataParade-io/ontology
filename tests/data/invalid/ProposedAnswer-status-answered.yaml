@@ -1,5 +1,6 @@
 # Synthetic. answered is a question status, not a proposal status.
 id: dp:example/proposal/p_0001
+asserts: dp:example/flow/flow_0002
 answers_question: dp:example/question/q_flow_purpose
 proposed_value: transactional_messaging
 proposed_by: dp:agent/software/example-assistant

@@ -1,0 +1,11 @@
+# Synthetic. Only an answer that comes from an accepted proposal can be an edit of it.
+id: dp:example/answer/a_0005
+answer_id: a_0005
+source: interview
+answer_action: set
+asserted_at: "2026-12-16T10:00:00Z"
+asserts: dp:a0/system
+asserted_slot: context.purpose
+asserted_value: Sends email.
+answers_question: dp:example/question/q_system_does
+edited_from_proposal: true

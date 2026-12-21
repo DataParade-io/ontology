@@ -4,7 +4,7 @@ name: dataparade_question_band
 title: QuestionBand vocabulary
 description: >-
   How urgent a Question is within the ranked list: high, medium or low, set by its share of
-  the top priority. A coarse label for people; the numeric priority is on the question.
+  the top priority. A coarse label for people; the numeric ask_priority is on the question.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
