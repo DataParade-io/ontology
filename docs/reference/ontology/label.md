@@ -26,6 +26,8 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | [ProvenanceEntity](ProvenanceEntity.md) | A thing whose provenance DataParade records |  no  |
 | [SlotTemplate](SlotTemplate.md) | One slot an interview goal adds |  no  |
 | [WellArchitectedPractice](WellArchitectedPractice.md) | A cloud-neutral best practice that belongs to one pillar, for example "define... |  yes  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  no  |
+| [ProposedAnswer](ProposedAnswer.md) | One agent's proposal of a value for a Question, with the reason and the code ... |  no  |
 | [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 | [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  no  |
 | [Dpia](Dpia.md) | A data protection impact assessment (GDPR Art |  no  |
@@ -47,10 +49,10 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 | [PillarSlotTemplate](PillarSlotTemplate.md) | A design question of the Well-Architected goal: a slot template that belongs ... |  no  |
 | [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
 | [RiskRating](RiskRating.md) | The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates) |  no  |
+| [QuestionEvent](QuestionEvent.md) | One step in the life of a question or of one of its proposals: created, propo... |  no  |
 
 
 
@@ -64,7 +66,7 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [ProvenanceActivity](ProvenanceActivity.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md), [SlotTemplate](SlotTemplate.md), [WellArchitectedPractice](WellArchitectedPractice.md) |
+| Domain Of | [ProvenanceActivity](ProvenanceActivity.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md), [SlotTemplate](SlotTemplate.md), [WellArchitectedPractice](WellArchitectedPractice.md), [Question](Question.md), [ProposedAnswer](ProposedAnswer.md) |
 | Slot URI | [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label) |
 
 
@@ -115,6 +117,8 @@ domain_of:
 - ProvenanceEntity
 - SlotTemplate
 - WellArchitectedPractice
+- Question
+- ProposedAnswer
 range: string
 
 ```

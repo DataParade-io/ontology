@@ -46,12 +46,14 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
         click InterviewSkill href "../InterviewSkill/"
       ProvenanceEntity <|-- ScanFact
         click ScanFact href "../ScanFact/"
-      ProvenanceEntity <|-- Answer
-        click Answer href "../Answer/"
       ProvenanceEntity <|-- PillarAssessment
         click PillarAssessment href "../PillarAssessment/"
       ProvenanceEntity <|-- RiskRating
         click RiskRating href "../RiskRating/"
+      ProvenanceEntity <|-- Question
+        click Question href "../Question/"
+      ProvenanceEntity <|-- ProposedAnswer
+        click ProposedAnswer href "../ProposedAnswer/"
       
       ProvenanceEntity : id
         
@@ -76,9 +78,10 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
     * [InterviewBrief](InterviewBrief.md)
     * [InterviewSkill](InterviewSkill.md)
     * [ScanFact](ScanFact.md)
-    * [Answer](Answer.md)
     * [PillarAssessment](PillarAssessment.md) [ [PillarScoped](PillarScoped.md)]
     * [RiskRating](RiskRating.md)
+    * [Question](Question.md)
+    * [ProposedAnswer](ProposedAnswer.md)
 
 
 ## Slots
@@ -111,6 +114,7 @@ URI: [dp:ProvenanceEntity](https://w3id.org/dataparade/ontology/ProvenanceEntity
 | [DataFlowFact](DataFlowFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [DataItemFact](DataItemFact.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 | [PillarAssessment](PillarAssessment.md) | [was_derived_from](was_derived_from.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
+| [QuestionEvent](QuestionEvent.md) | [used](used.md) | range | [ProvenanceEntity](ProvenanceEntity.md) |
 
 
 
@@ -194,8 +198,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   label:
@@ -211,6 +219,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
 
 ```

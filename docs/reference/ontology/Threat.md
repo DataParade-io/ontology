@@ -476,6 +476,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: string
   reviewed_at:
     name: reviewed_at
@@ -488,6 +489,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: datetime
   mitigated_by:
     name: mitigated_by
@@ -552,9 +554,9 @@ attributes:
     - Fact
     - LinddunThreat
     - ScanFact
-    - Answer
     - PillarAssessment
     - RiskRating
+    - ProposedAnswer
     range: uriorcurie
   was_derived_from:
     name: was_derived_from
@@ -567,6 +569,7 @@ attributes:
     domain_of:
     - ScanFact
     - PillarAssessment
+    - ProposedAnswer
     range: ProvenanceEntity
     multivalued: true
   produced_by_rules:
@@ -585,6 +588,7 @@ attributes:
     - LinddunThreat
     - ScanFact
     - RiskFactorRating
+    - Question
     range: Rule
     multivalued: true
   id:
@@ -599,8 +603,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   label:
@@ -616,6 +624,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
 rules:
 - preconditions:

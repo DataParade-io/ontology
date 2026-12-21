@@ -38,6 +38,8 @@ URI: [dp:ProvenanceActivity](https://w3id.org/dataparade/ontology/ProvenanceActi
         click InterviewSession href "../InterviewSession/"
       ProvenanceActivity <|-- ReviewSession
         click ReviewSession href "../ReviewSession/"
+      ProvenanceActivity <|-- QuestionEvent
+        click QuestionEvent href "../QuestionEvent/"
       
       ProvenanceActivity : ended_at_time
         
@@ -84,6 +86,7 @@ URI: [dp:ProvenanceActivity](https://w3id.org/dataparade/ontology/ProvenanceActi
     * [AgentSession](AgentSession.md)
     * [InterviewSession](InterviewSession.md)
     * [ReviewSession](ReviewSession.md)
+    * [QuestionEvent](QuestionEvent.md)
 
 
 ## Slots
@@ -187,6 +190,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
   started_at_time:
     name: started_at_time

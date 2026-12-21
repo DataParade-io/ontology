@@ -27,9 +27,11 @@ URI: [dp:asserts](https://w3id.org/dataparade/ontology/asserts)
 | --- | --- | --- |
 | [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [DpiaSlot](DpiaSlot.md) | The status of one DPIA slot (dpia_slot) on one element (asserts): unknown, wi... |  yes  |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 | [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  yes  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  yes  |
+| [ProposedAnswer](ProposedAnswer.md) | One agent's proposal of a value for a Question, with the reason and the code ... |  yes  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 
@@ -43,7 +45,7 @@ URI: [dp:asserts](https://w3id.org/dataparade/ontology/asserts)
 | Property | Value |
 | --- | --- |
 | Range | [Uriorcurie](Uriorcurie.md) |
-| Domain Of | [Fact](Fact.md), [DpiaSlot](DpiaSlot.md), [Answer](Answer.md), [PillarAssessment](PillarAssessment.md) |
+| Domain Of | [Fact](Fact.md), [DpiaSlot](DpiaSlot.md), [PillarAssessment](PillarAssessment.md), [Question](Question.md), [ProposedAnswer](ProposedAnswer.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -97,8 +99,9 @@ rank: 1000
 domain_of:
 - Fact
 - DpiaSlot
-- Answer
 - PillarAssessment
+- Question
+- ProposedAnswer
 range: uriorcurie
 required: true
 

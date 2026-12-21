@@ -427,6 +427,7 @@ attributes:
     - SlotTemplate
     - PillarAssessment
     - RiskFactorRating
+    - Question
     range: string
   asserted_by:
     name: asserted_by
@@ -466,8 +467,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   name:

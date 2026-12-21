@@ -159,6 +159,7 @@ attributes:
     owner: WellArchitectedSlotTemplates
     domain_of:
     - WellArchitectedSlotTemplates
+    - Question
     range: string
     required: true
   practices:

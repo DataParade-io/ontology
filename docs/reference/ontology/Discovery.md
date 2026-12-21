@@ -243,8 +243,9 @@ attributes:
     domain_of:
     - Fact
     - DpiaSlot
-    - Answer
     - PillarAssessment
+    - Question
+    - ProposedAnswer
     range: uriorcurie
     required: true
   asserted_slot:
@@ -256,7 +257,7 @@ attributes:
     owner: Discovery
     domain_of:
     - Fact
-    - Answer
+    - Question
     range: string
   asserted_value:
     name: asserted_value
@@ -267,7 +268,6 @@ attributes:
     owner: Discovery
     domain_of:
     - Fact
-    - Answer
     range: string
   location:
     name: location
@@ -293,7 +293,6 @@ attributes:
     owner: Discovery
     domain_of:
     - Fact
-    - Answer
     - PillarAssessment
     range: string
   reviewer:
@@ -310,6 +309,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: string
   reviewed_at:
     name: reviewed_at
@@ -322,6 +322,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: datetime
   brief_sha:
     name: brief_sha
@@ -368,9 +369,9 @@ attributes:
     - Fact
     - LinddunThreat
     - ScanFact
-    - Answer
     - PillarAssessment
     - RiskRating
+    - ProposedAnswer
     range: uriorcurie
   provenance_method:
     name: provenance_method
@@ -399,6 +400,7 @@ attributes:
     - LinddunThreat
     - ScanFact
     - RiskFactorRating
+    - Question
     range: Rule
     multivalued: true
   id:
@@ -413,8 +415,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   name:

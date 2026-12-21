@@ -1,3 +1,10 @@
+# [0.10.0](https://github.com/DataParade-io/ontology/compare/v0.9.0...v0.10.0) (2026-12-21)
+
+
+### Features
+
+* **schema:** questions, proposed answers and decision events (DATAP-1079) ([#20](https://github.com/DataParade-io/ontology/issues/20)) ([48a91e5](https://github.com/DataParade-io/ontology/commit/48a91e5f6b4d2b6215eec257e95b54837165bbd6))
+
 # 0.10.0 — DATAP-1079 (unreleased)
 
 Questions, proposed answers, answers and decision events in the ontology, so the knowledge base (`questions.json`) and the app's discovery drafts (`record_discovery`) use the same terms. Additive, except that `Answer` is now a `Fact`. Read [docs/decisions/0.10.0-questions-and-proposals.md](docs/decisions/0.10.0-questions-and-proposals.md), which maps both onto the terms field by field.

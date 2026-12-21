@@ -26,6 +26,7 @@ URI: [dp:slot_target](https://w3id.org/dataparade/ontology/slot_target)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [SlotTemplate](SlotTemplate.md) | One slot an interview goal adds |  no  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  yes  |
 | [PillarSlotTemplate](PillarSlotTemplate.md) | A design question of the Well-Architected goal: a slot template that belongs ... |  no  |
 
 
@@ -40,7 +41,7 @@ URI: [dp:slot_target](https://w3id.org/dataparade/ontology/slot_target)
 | Property | Value |
 | --- | --- |
 | Range | [SlotTarget](SlotTarget.md) |
-| Domain Of | [SlotTemplate](SlotTemplate.md) |
+| Domain Of | [SlotTemplate](SlotTemplate.md), [Question](Question.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -92,6 +93,7 @@ from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - SlotTemplate
+- Question
 range: SlotTarget
 required: true
 

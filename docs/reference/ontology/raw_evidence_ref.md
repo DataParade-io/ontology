@@ -26,9 +26,9 @@ URI: [dp:raw_evidence_ref](https://w3id.org/dataparade/ontology/raw_evidence_ref
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 | [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 
@@ -42,7 +42,7 @@ URI: [dp:raw_evidence_ref](https://w3id.org/dataparade/ontology/raw_evidence_ref
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Fact](Fact.md), [Answer](Answer.md), [PillarAssessment](PillarAssessment.md) |
+| Domain Of | [Fact](Fact.md), [PillarAssessment](PillarAssessment.md) |
 
 
 
@@ -92,7 +92,6 @@ related_mappings:
 rank: 1000
 domain_of:
 - Fact
-- Answer
 - PillarAssessment
 range: string
 

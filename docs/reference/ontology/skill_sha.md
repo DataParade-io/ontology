@@ -28,6 +28,7 @@ URI: [dp:skill_sha](https://w3id.org/dataparade/ontology/skill_sha)
 | [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [InterviewSkill](InterviewSkill.md) | The interview skill contract |  no  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 

@@ -26,6 +26,7 @@ URI: [dp:goal](https://w3id.org/dataparade/ontology/goal)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WellArchitectedSlotTemplates](WellArchitectedSlotTemplates.md) | The practices and slot templates of the Well-Architected goal, as one documen... |  yes  |
+| [Question](Question.md) | One question about the knowledge graph: its text, what it is about, the rule ... |  yes  |
 
 
 
@@ -39,7 +40,7 @@ URI: [dp:goal](https://w3id.org/dataparade/ontology/goal)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [WellArchitectedSlotTemplates](WellArchitectedSlotTemplates.md) |
+| Domain Of | [WellArchitectedSlotTemplates](WellArchitectedSlotTemplates.md), [Question](Question.md) |
 
 
 
@@ -84,6 +85,7 @@ from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - WellArchitectedSlotTemplates
+- Question
 range: string
 
 ```

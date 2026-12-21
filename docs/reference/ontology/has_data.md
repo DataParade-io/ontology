@@ -27,7 +27,7 @@ URI: [dpv:hasData](https://w3id.org/dpv#hasData)
 | --- | --- | --- |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 

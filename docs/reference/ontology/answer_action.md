@@ -20,7 +20,7 @@ URI: [dp:answer_action](https://w3id.org/dataparade/ontology/answer_action)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 

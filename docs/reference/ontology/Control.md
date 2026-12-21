@@ -356,8 +356,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   name:
@@ -433,6 +437,7 @@ attributes:
     - SlotTemplate
     - PillarAssessment
     - RiskFactorRating
+    - Question
     range: string
   covers:
     name: covers

@@ -312,6 +312,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: string
   reviewed_at:
     name: reviewed_at
@@ -324,6 +325,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: datetime
   mitigated_by:
     name: mitigated_by

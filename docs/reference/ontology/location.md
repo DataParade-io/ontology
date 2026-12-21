@@ -28,6 +28,7 @@ URI: [dp:location](https://w3id.org/dataparade/ontology/location)
 | [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [Finding](Finding.md) | Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security La... |  no  |
 | [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Answer](Answer.md) | An answer about a graph element, as answers |  no  |
 
 
 

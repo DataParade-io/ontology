@@ -87,6 +87,13 @@ URI: [dp:SourceRegion](https://w3id.org/dataparade/ontology/SourceRegion)
 
 
 
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [ProposedAnswer](ProposedAnswer.md) | [was_derived_from](was_derived_from.md) | range | [SourceRegion](SourceRegion.md) |
+
+
 
 
 
@@ -215,8 +222,12 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Answer
     - Control
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
+    - QuestionEvent
     range: uriorcurie
     required: true
   label:
@@ -232,6 +243,8 @@ attributes:
     - ProvenanceEntity
     - SlotTemplate
     - WellArchitectedPractice
+    - Question
+    - ProposedAnswer
     range: string
 
 ```

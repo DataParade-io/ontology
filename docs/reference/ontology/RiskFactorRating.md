@@ -357,6 +357,7 @@ attributes:
     - LinddunThreat
     - ScanFact
     - RiskFactorRating
+    - Question
     range: Rule
     multivalued: true
   answered_by:
@@ -381,6 +382,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: string
   reviewed_at:
     name: reviewed_at
@@ -393,6 +395,7 @@ attributes:
     - ThreatRecord
     - PillarAssessment
     - RiskFactorRating
+    - ProposedAnswer
     range: datetime
   interview_question:
     name: interview_question
@@ -410,6 +413,7 @@ attributes:
     - SlotTemplate
     - PillarAssessment
     - RiskFactorRating
+    - Question
     range: string
   question_priority:
     name: question_priority
