@@ -1,0 +1,16 @@
+# Synthetic. A flow with one data category: raised by the sparse-flow-categories rule, answered by a person.
+id: dp:example/question/q_flow_categories
+label: What data does this flow carry?
+question_key: flow_0001:data_categories
+question_kind: flow_categories
+interview_question: What data does the flow from the web app to the mailer carry?
+asserts: dp:example/flow/flow_0001
+asserted_slot: data_categories
+slot_target: flow
+answer_targets:
+  - dp:example/flow/flow_0001
+produced_by_rules:
+  - sparse_flow_categories/high
+raised_by_source: derived
+question_status: answered
+created_at: "2026-12-15T09:00:00Z"

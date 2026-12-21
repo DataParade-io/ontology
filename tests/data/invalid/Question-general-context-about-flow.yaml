@@ -1,0 +1,9 @@
+# Synthetic. A general-context question is about the whole system.
+id: dp:example/question/q_x
+question_key: flow_0002:context.purpose
+question_kind: general_context
+interview_question: What does this system do?
+asserts: dp:example/flow/flow_0002
+asserted_slot: context.purpose
+slot_target: flow
+question_status: open

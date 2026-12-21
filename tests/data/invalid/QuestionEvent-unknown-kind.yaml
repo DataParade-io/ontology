@@ -1,0 +1,5 @@
+# Synthetic. merged is not an event kind.
+id: dp:example/event/e_0007
+event_kind: merged
+about_question: dp:example/question/q_flow_purpose
+started_at_time: "2026-12-20T11:30:00Z"

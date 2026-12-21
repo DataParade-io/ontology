@@ -1,0 +1,18 @@
+# Synthetic. The person changed the value while accepting, so the Answer is the person's own: source
+# review. The Answer holds the final value and keeps the link to the proposal, which keeps the agent's
+# original value (transactional_messaging). edited_from_proposal makes the change visible.
+id: dp:example/answer/a_0004
+answer_id: a_0004
+source: review
+answer_action: set
+asserted_at: "2026-12-20T11:40:00Z"
+asserts: dp:example/flow/flow_0002
+asserted_slot: purpose
+asserted_value: authentication
+reviewer: person:example-reviewer
+reviewed_at: "2026-12-20T11:40:00Z"
+was_generated_by: dp:review-session/example-0005
+was_attributed_to: person:example-reviewer
+answers_question: dp:example/question/q_flow_purpose
+accepted_proposal: dp:example/proposal/p_0001
+edited_from_proposal: true

@@ -1,0 +1,6 @@
+# Synthetic. An answered event names the Answers.
+id: dp:example/event/e_0004
+event_kind: answered
+about_question: dp:example/question/q_flow_purpose
+event_actor: person:example-reviewer
+started_at_time: "2026-12-20T11:30:00Z"

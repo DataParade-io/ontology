@@ -1,0 +1,37 @@
+# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base and the discovery drafts of the DataParade app.
+id: https://w3id.org/dataparade/ontology/taxonomy/question-status
+name: dataparade_question_status
+title: QuestionStatus vocabulary
+description: >-
+  Where a Question is in its life: open, proposed (an agent filed a proposal that nobody
+  has reviewed), answered, or dismissed. The first four values are the status values of
+  questions.json. The status is a derived summary of the question's QuestionEvents, which are the record. A question is never deleted: it is answered or dismissed, and reopened
+  when its answer no longer holds. Related to SlotStatus, which is the status of one slot
+  of an interview goal: unknown is open or proposed, answered is answered, not_applicable
+  is dismissed.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  QuestionStatus:
+    description: Status of one Question.
+    permissible_values:
+      open:
+        description: Nobody has answered the question and no proposal waits for review.
+      proposed:
+        description: >-
+          At least one ProposedAnswer is pending: an agent proposed a value and no person
+          has accepted or rejected it. The question is still unanswered.
+      answered:
+        description: >-
+          A person answered it, directly or by accepting a proposal. The Answer and the
+          Facts it created are linked to the question.
+      dismissed:
+        description: >-
+          A person decided the question does not need an answer. A dismissed question is
+          kept as provenance and is not asked again unless it is reopened.

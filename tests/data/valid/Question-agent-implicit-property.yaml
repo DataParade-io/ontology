@@ -1,0 +1,12 @@
+# Synthetic. The implicit question behind an agent's property proposal (record_discovery): no rule raised it.
+id: dp:example/question/q_flow_purpose
+label: What is the purpose of the flow from the web app to the mailer?
+question_key: flow_0002:purpose
+question_kind: element_property
+interview_question: What is the purpose of the flow from the web app to the mailer?
+asserts: dp:example/flow/flow_0002
+asserted_slot: purpose
+slot_target: flow
+raised_by_source: agent
+question_status: proposed
+created_at: "2026-12-20T10:00:00Z"

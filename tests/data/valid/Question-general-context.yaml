@@ -1,0 +1,19 @@
+# Synthetic. The first general-context question of the interview goal skill, about the whole system.
+id: dp:example/question/q_system_does
+label: What does this system do?
+question_key: system_context:context.purpose
+question_kind: general_context
+interview_question: What does this system do?
+asserts: dp:a0/system
+asserted_slot: context.purpose
+slot_target: system
+answer_targets:
+  - dp:a0/system
+produced_by_rules:
+  - goal_skill/general_context
+raised_by_source: derived
+goal: general_context
+question_status: open
+ask_priority: 0.92
+ask_priority_band: high
+created_at: "2026-12-15T09:00:00Z"
