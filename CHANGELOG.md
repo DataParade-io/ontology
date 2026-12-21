@@ -1,3 +1,20 @@
+# 0.10.0 — DATAP-1079 (unreleased)
+
+Questions, proposed answers, answers and decision events in the ontology, so the knowledge base (`questions.json`) and the app's discovery drafts (`record_discovery`) use the same terms. Additive: 0.9.0 data stays valid. Read [docs/decisions/0.10.0-questions-and-proposals.md](docs/decisions/0.10.0-questions-and-proposals.md), which maps both onto the terms field by field.
+
+### Added
+
+- `schema/question.yaml` ([DATAP-1079](https://dataparade.atlassian.net/browse/DATAP-1079), epic [DATAP-1074](https://dataparade.atlassian.net/browse/DATAP-1074)): `Question` (text, kind, subject as `asserts` plus `asserted_slot`, the rule that raised it, status, priority), `ProposedAnswer` (one agent's proposal: value, rationale, cited `SourceRegion`s, who proposed, when, status pending, accepted, rejected or withdrawn, and the reviewer) and `QuestionEvent` (created, proposed, accepted, rejected, withdrawn, answered, reopened, dismissed, each with its actor and time; a `prov:Activity`). One proposal model covers both the questions `kb next` raises and an agent's `record_discovery` proposal for one property of one element.
+- `Answer` (`provenance.yaml`) gains `answers_question`, `accepted_proposal` and `created_facts`. An answer from an accepted proposal has `answer_source` agent and names the person who accepted.
+- Vocabularies `QuestionStatus`, `QuestionKind`, `QuestionBand`, `ProposalStatus` and `QuestionEventKind` in `taxonomy/`.
+- Examples and tests: `tests/test_questions.py`, `Question-*`, `ProposedAnswer-*`, `QuestionEvent-*` and `Answer-*` in `tests/data/`.
+
+### Changed
+
+- The `answer_source` description no longer says an agent answer is a proposal: an agent value is a `ProposedAnswer` until a person accepts it, and the `Answer` exists from then on.
+
+Not modelled on purpose: the rank, rank history, signals and reranker decisions of `questions.json` (recomputed by `kb next`; see the decision note).
+
 # 0.9.0 — DATAP-1037, DATAP-575 (unreleased)
 
 Agent source for Facts, one source enum, purposes reconciled with the app, LINDDUN threat records next to STRIDE, and OCSF version pins that follow the schema. Additive: 0.8.0 data stays valid. Read the [migration note](docs/migrations/0.9.0.md).

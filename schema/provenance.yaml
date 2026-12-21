@@ -23,6 +23,7 @@ default_range: string
 imports:
   - linkml:types
   - core
+  - question
 
 enums:
   EvidenceChannel:
@@ -321,6 +322,9 @@ classes:
       InterviewSession or ReviewSession (a person's answer, attributed to the person),
       or an AgentSession or InferenceRun (source agent; DATAP-894's ai), and
       revises the earlier answer for the same fact and slot (was_revision_of).
+      It answers a Question (answers_question) and, when a person accepted an agent's
+      ProposedAnswer, links to it (accepted_proposal). It creates the Facts named in
+      created_facts (DATAP-1079).
     related_mappings:
       - dp:Fact
     slots:
@@ -337,6 +341,28 @@ classes:
       - was_generated_by
       - was_attributed_to
       - was_revision_of
+      - answers_question
+      - accepted_proposal
+      - created_facts
+    slot_usage:
+      was_attributed_to:
+        description: >-
+          The person who gave the answer, or who accepted the proposal it comes from (the reviewer of the
+          Facts it creates).
+    rules:
+      - description: An answer that comes from an accepted proposal has source agent and names the person who accepted it.
+        preconditions:
+          slot_conditions:
+            accepted_proposal:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            answer_source:
+              equals_string_in:
+                - agent
+                - ai
+            was_attributed_to:
+              required: true
 
 slots:
   label:
@@ -468,6 +494,8 @@ slots:
     description: >-
       The source of an answer. Answers use interview, review or agent (ai is a
       deprecated alias of agent); scan and cloud values are deterministic facts and
-      stay in facts.json. An agent answer is a proposal until a person accepts it.
+      stay in facts.json. An agent value is a ProposedAnswer until a person accepts it;
+      the Answer exists only from then on, links to the proposal and is attributed to the
+      person who accepted.
   answer_action:
     range: AnswerAction

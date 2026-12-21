@@ -1,0 +1,16 @@
+# Synthetic. The Answer a person created by accepting an agent's proposal. Its Fact has source agent.
+id: dp:example/answer/a_0001
+answer_id: a_0001
+answer_source: agent
+answer_action: set
+asserts: dp:example/flow/flow_0002
+asserted_slot: purpose
+asserted_value: transactional_messaging
+raw_evidence_ref: proposals/p_0001
+generated_at_time: "2026-12-20T11:30:00Z"
+was_generated_by: dp:agent-session/example-0003
+was_attributed_to: person:example-reviewer
+answers_question: dp:example/question/q_flow_purpose
+accepted_proposal: dp:example/proposal/p_0001
+created_facts:
+  - dp:example/fact/agent-0001

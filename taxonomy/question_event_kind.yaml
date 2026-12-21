@@ -1,0 +1,40 @@
+# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base and the discovery drafts of the DataParade app.
+id: https://w3id.org/dataparade/ontology/taxonomy/question-event-kind
+name: dataparade_question_event_kind
+title: QuestionEventKind vocabulary
+description: >-
+  The steps in the life of a question and its proposals. created, proposed, answered, reopened
+  and dismissed are the event values of questions.json; accepted, rejected and withdrawn are
+  new, because the decision on a proposal is its own step (today it is implied by answered,
+  or by a status change that leaves no event).
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  QuestionEventKind:
+    description: The kind of a QuestionEvent.
+    permissible_values:
+      created:
+        description: The question first appeared, raised by a rule or by an agent's proposal.
+      proposed:
+        description: An agent filed a ProposedAnswer.
+      accepted:
+        description: A person accepted a ProposedAnswer. The Answer follows in an answered event.
+      rejected:
+        description: A person rejected a ProposedAnswer.
+      withdrawn:
+        description: The proposer took a pending ProposedAnswer back.
+      answered:
+        description: >-
+          A person answered the question, by accepting a proposal or directly. Names the Answers.
+      reopened:
+        description: >-
+          An answered question is open again, because the scan no longer shows the answer
+          or a person asked it again.
+      dismissed:
+        description: A person decided the question needs no answer.

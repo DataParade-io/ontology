@@ -1,0 +1,7 @@
+# Synthetic. Withdrawn by the proposer before review.
+id: dp:example/proposal/p_0003
+answers_question: dp:example/question/q_flow_purpose
+proposed_value: customer_support
+proposed_by: dp:agent/software/example-assistant
+proposed_at: "2026-12-19T09:00:00Z"
+proposal_status: withdrawn

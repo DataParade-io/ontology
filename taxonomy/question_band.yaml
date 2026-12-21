@@ -1,0 +1,25 @@
+# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base and the discovery drafts of the DataParade app.
+id: https://w3id.org/dataparade/ontology/taxonomy/question-band
+name: dataparade_question_band
+title: QuestionBand vocabulary
+description: >-
+  How urgent a Question is within the ranked list: high, medium or low, set by its share of
+  the top priority. A coarse label for people; the numeric priority is on the question.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  QuestionBand:
+    description: The priority band of a Question.
+    permissible_values:
+      high:
+        description: At or near the top priority of the ranked list.
+      medium:
+        description: Between the high and the low band.
+      low:
+        description: Well below the top priority.

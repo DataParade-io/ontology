@@ -1,0 +1,154 @@
+"""Questions, proposed answers, answers and decision events (DATAP-1079). Synthetic records only."""
+
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = Path(__file__).resolve().parent / "data"
+LINKML = shutil.which("linkml")
+
+
+def load(path):
+    return yaml.safe_load((ROOT / path).read_text())
+
+
+QUESTION = load("schema/question.yaml")
+PROVENANCE = load("schema/provenance.yaml")
+THREAT = load("schema/threat.yaml")
+INTERVIEW_GOAL = load("schema/interview_goal.yaml")
+CORE = load("schema/core.yaml")
+
+
+def values(file, enum):
+    return list(load(f"taxonomy/{file}")["enums"][enum]["permissible_values"])
+
+
+# The enums of questions.json (cli/src/kb/next/questions-store.ts). The ontology must cover each value;
+# it may add values (withdrawn, accepted, rejected) that the knowledge base does not write yet.
+KB_QUESTION_STATUS = ["open", "proposed", "answered", "dismissed"]
+KB_PROPOSAL_STATUS = ["pending", "accepted", "rejected"]
+KB_EVENTS = ["created", "proposed", "answered", "reopened", "dismissed"]
+KB_ELEMENT_KINDS = ["system", "actor", "component", "flow"]
+KB_BANDS = ["high", "medium", "low"]
+# The discovery draft statuses of the app (diagram-discovery-draft.entity.ts).
+APP_DRAFT_STATUS = ["pending", "accepted", "rejected"]
+
+INVALID_REASONS = {
+    "Question-bad-status.yaml": "'pending' is not one of",
+    "Question-general-context-about-flow.yaml": "'system' was expected in /slot_target",
+    "Question-no-text.yaml": "'interview_question' is a required property",
+    "ProposedAnswer-accepted-without-reviewer.yaml": "'reviewer' is a required property",
+    "ProposedAnswer-status-answered.yaml": "'answered' is not one of",
+    "ProposedAnswer-no-question.yaml": "'answers_question' is a required property",
+    "ProposedAnswer-citation-without-line.yaml": "'forty' is not of type",
+    "QuestionEvent-accepted-without-proposal.yaml": "'event_proposal' is a required property",
+    "QuestionEvent-answered-without-actor.yaml": "'event_actor' is a required property",
+    "QuestionEvent-answered-without-answers.yaml": "'event_answers' is a required property",
+    "QuestionEvent-unknown-kind.yaml": "'merged' is not one of",
+    "QuestionEvent-no-time.yaml": "'started_at_time' is a required property",
+    "Answer-proposal-with-interview-source.yaml": "'interview' is not one of ['agent', 'ai']",
+    "Answer-proposal-without-person.yaml": "'was_attributed_to' is a required property",
+}
+PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-")
+
+
+class QuestionVocabularyTest(unittest.TestCase):
+    def test_question_status_covers_questions_json(self):
+        self.assertEqual(values("question_status.yaml", "QuestionStatus"), KB_QUESTION_STATUS)
+
+    def test_proposal_status_covers_questions_json_and_the_app(self):
+        found = values("proposal_status.yaml", "ProposalStatus")
+        for status in KB_PROPOSAL_STATUS + APP_DRAFT_STATUS:
+            self.assertIn(status, found)
+        self.assertIn("withdrawn", found)
+
+    def test_event_kinds_cover_questions_json_and_the_decisions(self):
+        found = values("question_event_kind.yaml", "QuestionEventKind")
+        for event in KB_EVENTS + ["accepted", "rejected"]:
+            self.assertIn(event, found)
+
+    def test_band_matches_questions_json(self):
+        self.assertEqual(values("question_band.yaml", "QuestionBand"), KB_BANDS)
+
+    def test_kinds(self):
+        self.assertEqual(
+            values("question_kind.yaml", "QuestionKind"),
+            ["general_context", "element_property", "flow_categories", "threat", "other"],
+        )
+
+    def test_element_kinds_reuse_slot_target(self):
+        self.assertEqual(list(INTERVIEW_GOAL["enums"]["SlotTarget"]["permissible_values"]), KB_ELEMENT_KINDS)
+        self.assertEqual(QUESTION["slots"].get("slot_target"), None)
+        self.assertIn("slot_target", QUESTION["classes"]["Question"]["slots"])
+
+
+class QuestionModelTest(unittest.TestCase):
+    def test_existing_terms_are_reused_not_redefined(self):
+        reused = ["interview_question", "asserts", "asserted_slot", "slot_target", "produced_by_rules", "goal",
+                  "reviewer", "reviewed_at", "was_generated_by", "was_derived_from", "started_at_time"]
+        defined = set(QUESTION["slots"])
+        for slot in reused:
+            with self.subTest(slot=slot):
+                self.assertNotIn(slot, defined)
+        self.assertIn("interview_question", THREAT["slots"])
+        self.assertIn("asserts", CORE["slots"])
+        self.assertIn("Answer", PROVENANCE["classes"])
+        self.assertNotIn("Answer", QUESTION["classes"])
+
+    def test_classes_follow_prov(self):
+        classes = QUESTION["classes"]
+        self.assertEqual(classes["Question"]["is_a"], "ProvenanceEntity")
+        self.assertEqual(classes["ProposedAnswer"]["is_a"], "ProvenanceEntity")
+        self.assertEqual(classes["QuestionEvent"]["is_a"], "ProvenanceActivity")
+
+    def test_ranking_detail_stays_in_the_knowledge_base(self):
+        for slot in ("rank", "rank_history", "signals", "jev", "request_sha"):
+            self.assertNotIn(slot, QUESTION["slots"])
+        self.assertIn("priority", QUESTION["slots"])
+
+    def test_answer_links_to_question_proposal_and_facts(self):
+        answer = PROVENANCE["classes"]["Answer"]["slots"]
+        for slot in ("answers_question", "accepted_proposal", "created_facts"):
+            self.assertIn(slot, answer)
+
+    def test_citations_use_source_region(self):
+        usage = QUESTION["classes"]["ProposedAnswer"]["slot_usage"]["was_derived_from"]
+        self.assertEqual(usage["range"], "SourceRegion")
+
+    def test_every_new_slot_has_a_description(self):
+        for name, slot in QUESTION["slots"].items():
+            with self.subTest(slot=name):
+                self.assertTrue(slot.get("description"))
+
+
+@unittest.skipUnless(LINKML, "linkml CLI not installed (pip install -r requirements.txt)")
+class QuestionExamplesTest(unittest.TestCase):
+    def test_invalid_examples_fail_for_the_stated_reason(self):
+        for name, reason in INVALID_REASONS.items():
+            with self.subTest(example=name):
+                path = DATA / "invalid" / name
+                result = subprocess.run(
+                    [LINKML, "validate", "-s", str(ROOT / "schema" / "ontology.yaml"), "-C", name.split("-", 1)[0], str(path)],
+                    capture_output=True, text=True, cwd=ROOT,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(reason, result.stdout + result.stderr)
+
+    def test_every_invalid_example_has_a_reason(self):
+        files = {p.name for p in (DATA / "invalid").glob("*.yaml") if p.name.startswith(PREFIXES)}
+        self.assertEqual(files, set(INVALID_REASONS))
+
+    def test_a_proposal_lifecycle_is_covered(self):
+        valid = {p.name for p in (DATA / "valid").glob("*.yaml")}
+        for status in ("pending", "accepted", "rejected", "withdrawn"):
+            self.assertIn(f"ProposedAnswer-{status}.yaml", valid)
+        for kind in ("created", "proposed", "accepted", "answered", "reopened", "dismissed"):
+            self.assertIn(f"QuestionEvent-{kind}.yaml", valid)
+
+
+if __name__ == "__main__":
+    unittest.main()

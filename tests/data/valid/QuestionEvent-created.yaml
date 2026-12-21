@@ -1,0 +1,5 @@
+# Synthetic. The system raised the question: no actor.
+id: dp:example/event/e_0001
+event_kind: created
+about_question: dp:example/question/q_flow_purpose
+started_at_time: "2026-12-20T10:00:00Z"

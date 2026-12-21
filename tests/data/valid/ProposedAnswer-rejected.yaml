@@ -1,0 +1,10 @@
+# Synthetic. Rejected: the question stays open.
+id: dp:example/proposal/p_0002
+answers_question: dp:example/question/q_flow_purpose
+proposed_value: marketing
+rationale: The flow sends an email.
+proposed_by: dp:agent/software/example-assistant
+proposed_at: "2026-12-19T10:00:00Z"
+proposal_status: rejected
+reviewer: person:example-reviewer
+reviewed_at: "2026-12-19T12:00:00Z"

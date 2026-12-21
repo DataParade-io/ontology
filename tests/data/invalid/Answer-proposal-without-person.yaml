@@ -1,0 +1,10 @@
+# Synthetic. The person who accepted the proposal is named.
+id: dp:example/answer/a_0003
+answer_id: a_0003
+answer_source: agent
+answer_action: set
+asserts: dp:example/flow/flow_0002
+asserted_slot: purpose
+asserted_value: transactional_messaging
+answers_question: dp:example/question/q_flow_purpose
+accepted_proposal: dp:example/proposal/p_0001

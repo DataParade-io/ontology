@@ -1,0 +1,7 @@
+# Synthetic. A person accepted the proposal.
+id: dp:example/event/e_0003
+event_kind: accepted
+about_question: dp:example/question/q_flow_purpose
+event_proposal: dp:example/proposal/p_0001
+event_actor: person:example-reviewer
+started_at_time: "2026-12-20T11:30:00Z"

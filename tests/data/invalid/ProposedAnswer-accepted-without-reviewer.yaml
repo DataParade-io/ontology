@@ -1,0 +1,7 @@
+# Synthetic. Accepted with no person and no time.
+id: dp:example/proposal/p_0001
+answers_question: dp:example/question/q_flow_purpose
+proposed_value: transactional_messaging
+proposed_by: dp:agent/software/example-assistant
+proposed_at: "2026-12-20T10:00:00Z"
+proposal_status: accepted

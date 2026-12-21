@@ -1,0 +1,11 @@
+# Synthetic. An answer from an accepted agent proposal has source agent, not interview.
+id: dp:example/answer/a_0003
+answer_id: a_0003
+answer_source: interview
+answer_action: set
+asserts: dp:example/flow/flow_0002
+asserted_slot: purpose
+asserted_value: transactional_messaging
+was_attributed_to: person:example-reviewer
+answers_question: dp:example/question/q_flow_purpose
+accepted_proposal: dp:example/proposal/p_0001

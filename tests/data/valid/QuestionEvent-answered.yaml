@@ -1,0 +1,9 @@
+# Synthetic. The question was answered; the event names the Answer.
+id: dp:example/event/e_0004
+event_kind: answered
+about_question: dp:example/question/q_flow_purpose
+event_proposal: dp:example/proposal/p_0001
+event_answers:
+  - dp:example/answer/a_0001
+event_actor: person:example-reviewer
+started_at_time: "2026-12-20T11:30:00Z"

@@ -1,0 +1,15 @@
+# Synthetic. A person answers a general-context question directly, in an interview.
+id: dp:example/answer/a_0002
+answer_id: a_0002
+answer_source: interview
+answer_action: set
+asserts: dp:a0/system
+asserted_slot: context.purpose
+asserted_value: Sends transactional email for an online shop.
+raw_evidence_ref: transcripts/example-0004.md
+generated_at_time: "2026-12-16T10:00:00Z"
+was_generated_by: dp:interview-session/example-0004
+was_attributed_to: person:example-answerer
+answers_question: dp:example/question/q_system_does
+created_facts:
+  - dp:example/fact/interview-0008
