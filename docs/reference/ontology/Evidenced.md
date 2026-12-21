@@ -6,7 +6,7 @@ search:
 # Class: Evidenced 
 
 
-_Optional citation of supporting evidence. Graph facts cite Discovery (sourced assertions). Security-event facts may cite Finding (OCSF-ish). The two are not synonyms — do not collapse Discovery into Finding._
+_Optional citation of supporting evidence. Graph facts cite Fact (sourced assertions). Security-event facts may cite Finding (OCSF-ish). The two are not synonyms — do not collapse Fact into Finding._
 
 
 
@@ -48,6 +48,10 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
         click Instance href "../Instance/"
       Evidenced <|-- Boundary
         click Boundary href "../Boundary/"
+      Evidenced <|-- Dpia
+        click Dpia href "../Dpia/"
+      Evidenced <|-- Control
+        click Control href "../Control/"
       
       Evidenced : asserted_by
         
@@ -55,8 +59,8 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
     
         
         
-        Evidenced --> "*" Discovery : asserted_by
-        click Discovery href "../Discovery/"
+        Evidenced --> "*" Fact : asserted_by
+        click Fact href "../Fact/"
     
 
         
@@ -90,7 +94,7 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [asserted_by](asserted_by.md) | * <br/> [Discovery](Discovery.md) | Discoveries that assert this graph fact | direct |
+| [asserted_by](asserted_by.md) | * <br/> [Fact](Fact.md) | Facts that assert this graph fact | direct |
 | [finding_refs](finding_refs.md) | * <br/> [Finding](Finding.md) | Security-event Findings (OCSF-ish) that support this node or edge | direct |
 
 
@@ -110,6 +114,8 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
 | [InfrastructureNode](InfrastructureNode.md) | Supporting infrastructure (load balancer, DNS, firewall, …) |
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |
 | [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |
+| [Dpia](Dpia.md) | A data protection impact assessment (GDPR Art |
+| [Control](Control.md) | One control of one organisation or system: what it is (control_kind, control_... |
 
 
 
@@ -159,9 +165,9 @@ URI: [dp:Evidenced](https://w3id.org/dataparade/ontology/Evidenced)
 <details>
 ```yaml
 name: Evidenced
-description: Optional citation of supporting evidence. Graph facts cite Discovery
-  (sourced assertions). Security-event facts may cite Finding (OCSF-ish). The two
-  are not synonyms — do not collapse Discovery into Finding.
+description: Optional citation of supporting evidence. Graph facts cite Fact (sourced
+  assertions). Security-event facts may cite Finding (OCSF-ish). The two are not synonyms
+  — do not collapse Fact into Finding.
 from_schema: https://w3id.org/dataparade/ontology
 abstract: true
 mixin: true
@@ -177,18 +183,18 @@ slots:
 <details>
 ```yaml
 name: Evidenced
-description: Optional citation of supporting evidence. Graph facts cite Discovery
-  (sourced assertions). Security-event facts may cite Finding (OCSF-ish). The two
-  are not synonyms — do not collapse Discovery into Finding.
+description: Optional citation of supporting evidence. Graph facts cite Fact (sourced
+  assertions). Security-event facts may cite Finding (OCSF-ish). The two are not synonyms
+  — do not collapse Fact into Finding.
 from_schema: https://w3id.org/dataparade/ontology
 abstract: true
 mixin: true
 attributes:
   asserted_by:
     name: asserted_by
-    description: Discoveries that assert this graph fact. Filter by Discovery.source
-      (scan, cloud, interview). Replaces evidenced_by (0.1). In W3C PROV the graph
-      fact prov:wasDerivedFrom each Discovery.
+    description: Facts that assert this graph fact. Filter by Fact.source (FactSource).
+      Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom
+      each Fact.
     from_schema: https://w3id.org/dataparade/ontology
     broad_mappings:
     - prov:wasDerivedFrom
@@ -196,12 +202,13 @@ attributes:
     owner: Evidenced
     domain_of:
     - Evidenced
-    range: Discovery
+    - DpiaSlot
+    range: Fact
     multivalued: true
   finding_refs:
     name: finding_refs
     description: Security-event Findings (OCSF-ish) that support this node or edge.
-      Not a substitute for asserted_by / Discovery.
+      Not a substitute for asserted_by / Fact.
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     owner: Evidenced

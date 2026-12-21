@@ -167,8 +167,8 @@ attributes:
     rank: 1000
     owner: SourceRegion
     domain_of:
-    - SourceRegion
     - ControlEvidence
+    - SourceRegion
     range: string
   start_line:
     name: start_line
@@ -215,6 +215,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -228,6 +230,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 
 ```

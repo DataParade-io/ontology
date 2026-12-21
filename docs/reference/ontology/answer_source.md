@@ -5,6 +5,11 @@ search:
 
 # Slot: answer_source 
 
+
+_The source of an answer. Answers use interview, review or agent (ai is a deprecated alias of agent); scan and cloud values are deterministic facts and stay in facts.json. An agent answer is a proposal until a person accepts it._
+
+
+
 <div data-search-exclude markdown="1">
 
 
@@ -20,7 +25,7 @@ URI: [dp:answer_source](https://w3id.org/dataparade/ontology/answer_source)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
 
 
 
@@ -33,7 +38,7 @@ URI: [dp:answer_source](https://w3id.org/dataparade/ontology/answer_source)
 
 | Property | Value |
 | --- | --- |
-| Range | [AnswerSource](AnswerSource.md) |
+| Range | [FactSource](FactSource.md) |
 | Domain Of | [Answer](Answer.md) |
 
 
@@ -74,11 +79,14 @@ URI: [dp:answer_source](https://w3id.org/dataparade/ontology/answer_source)
 <details>
 ```yaml
 name: answer_source
+description: The source of an answer. Answers use interview, review or agent (ai is
+  a deprecated alias of agent); scan and cloud values are deterministic facts and
+  stay in facts.json. An agent answer is a proposal until a person accepts it.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - Answer
-range: AnswerSource
+range: FactSource
 
 ```
 </details></div>

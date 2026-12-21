@@ -239,15 +239,19 @@ attributes:
   was_generated_by:
     name: was_generated_by
     description: 'The activity that produced this entity (prov:wasGeneratedBy): a
-      ScanRun, CloudObservation, InterviewSession or ReviewSession (provenance.yaml).'
+      ScanRun, CloudObservation, DerivationRun, AgentSession (including InferenceRun),
+      InterviewSession or ReviewSession (provenance.yaml).'
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     slot_uri: prov:wasGeneratedBy
     owner: DataItemFact
     domain_of:
-    - Discovery
+    - Fact
+    - LinddunThreat
     - ScanFact
     - Answer
+    - PillarAssessment
+    - RiskRating
     range: uriorcurie
   was_derived_from:
     name: was_derived_from
@@ -259,6 +263,7 @@ attributes:
     owner: DataItemFact
     domain_of:
     - ScanFact
+    - PillarAssessment
     range: ProvenanceEntity
     multivalued: true
   produced_by_rules:
@@ -277,7 +282,10 @@ attributes:
     rank: 1000
     owner: DataItemFact
     domain_of:
+    - Fact
+    - LinddunThreat
     - ScanFact
+    - RiskFactorRating
     range: Rule
     multivalued: true
   id:
@@ -292,6 +300,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -305,6 +315,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 
 ```

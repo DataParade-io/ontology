@@ -6,7 +6,7 @@ search:
 # Slot: raw_evidence_ref 
 
 
-_Pointer to unedited transcript, notes, or API dump. Required for interview-sourced Discoveries that land in living KB; recommended for scan/cloud. Not mapper-only JSON._
+_Pointer to unedited transcript, notes, API dump, or the agent's cited code locations. Required for interview-sourced Facts that land in living KB; recommended for scan, cloud and agent. Not mapper-only JSON._
 
 
 
@@ -25,8 +25,10 @@ URI: [dp:raw_evidence_ref](https://w3id.org/dataparade/ontology/raw_evidence_ref
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +42,7 @@ URI: [dp:raw_evidence_ref](https://w3id.org/dataparade/ontology/raw_evidence_ref
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md), [Answer](Answer.md) |
+| Domain Of | [Fact](Fact.md), [Answer](Answer.md), [PillarAssessment](PillarAssessment.md) |
 
 
 
@@ -81,16 +83,17 @@ URI: [dp:raw_evidence_ref](https://w3id.org/dataparade/ontology/raw_evidence_ref
 <details>
 ```yaml
 name: raw_evidence_ref
-description: Pointer to unedited transcript, notes, or API dump. Required for interview-sourced
-  Discoveries that land in living KB; recommended for scan/cloud. Not mapper-only
-  JSON.
+description: Pointer to unedited transcript, notes, API dump, or the agent's cited
+  code locations. Required for interview-sourced Facts that land in living KB; recommended
+  for scan, cloud and agent. Not mapper-only JSON.
 from_schema: https://w3id.org/dataparade/ontology
 related_mappings:
 - prov:hadPrimarySource
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 - Answer
+- PillarAssessment
 range: string
 
 ```

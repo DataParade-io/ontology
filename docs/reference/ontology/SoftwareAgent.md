@@ -6,7 +6,7 @@ search:
 # Class: SoftwareAgent 
 
 
-_Software that ran an activity, such as dataparade-cli or AI inference._
+_Software that ran an activity, such as dataparade-cli, AI inference or a coding agent over MCP._
 
 
 
@@ -108,7 +108,8 @@ URI: [prov:SoftwareAgent](http://www.w3.org/ns/prov#SoftwareAgent)
 <details>
 ```yaml
 name: SoftwareAgent
-description: Software that ran an activity, such as dataparade-cli or AI inference.
+description: Software that ran an activity, such as dataparade-cli, AI inference or
+  a coding agent over MCP.
 from_schema: https://w3id.org/dataparade/ontology
 slots:
 - id
@@ -126,7 +127,8 @@ class_uri: prov:SoftwareAgent
 <details>
 ```yaml
 name: SoftwareAgent
-description: Software that ran an activity, such as dataparade-cli or AI inference.
+description: Software that ran an activity, such as dataparade-cli, AI inference or
+  a coding agent over MCP.
 from_schema: https://w3id.org/dataparade/ontology
 attributes:
   id:
@@ -141,6 +143,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -154,6 +158,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
   cli_version:
     name: cli_version

@@ -30,14 +30,14 @@ URI: [dp:ScanFact](https://w3id.org/dataparade/ontology/ScanFact)
         click ProvenanceEntity href "../ProvenanceEntity/"
       
 
+      ScanFact <|-- Threat
+        click Threat href "../Threat/"
       ScanFact <|-- ComponentFact
         click ComponentFact href "../ComponentFact/"
       ScanFact <|-- DataFlowFact
         click DataFlowFact href "../DataFlowFact/"
       ScanFact <|-- DataItemFact
         click DataItemFact href "../DataItemFact/"
-      ScanFact <|-- Threat
-        click Threat href "../Threat/"
       
 
       ScanFact : confidence
@@ -95,10 +95,10 @@ URI: [dp:ScanFact](https://w3id.org/dataparade/ontology/ScanFact)
 ## Inheritance
 * [ProvenanceEntity](ProvenanceEntity.md)
     * **ScanFact**
+        * [Threat](Threat.md) [ [ThreatRecord](ThreatRecord.md)]
         * [ComponentFact](ComponentFact.md)
         * [DataFlowFact](DataFlowFact.md)
         * [DataItemFact](DataItemFact.md)
-        * [Threat](Threat.md)
 
 
 ## Slots
@@ -236,15 +236,19 @@ attributes:
   was_generated_by:
     name: was_generated_by
     description: 'The activity that produced this entity (prov:wasGeneratedBy): a
-      ScanRun, CloudObservation, InterviewSession or ReviewSession (provenance.yaml).'
+      ScanRun, CloudObservation, DerivationRun, AgentSession (including InferenceRun),
+      InterviewSession or ReviewSession (provenance.yaml).'
     from_schema: https://w3id.org/dataparade/ontology
     rank: 1000
     slot_uri: prov:wasGeneratedBy
     owner: ScanFact
     domain_of:
-    - Discovery
+    - Fact
+    - LinddunThreat
     - ScanFact
     - Answer
+    - PillarAssessment
+    - RiskRating
     range: uriorcurie
   was_derived_from:
     name: was_derived_from
@@ -256,6 +260,7 @@ attributes:
     owner: ScanFact
     domain_of:
     - ScanFact
+    - PillarAssessment
     range: ProvenanceEntity
     multivalued: true
   produced_by_rules:
@@ -274,7 +279,10 @@ attributes:
     rank: 1000
     owner: ScanFact
     domain_of:
+    - Fact
+    - LinddunThreat
     - ScanFact
+    - RiskFactorRating
     range: Rule
     multivalued: true
   id:
@@ -289,6 +297,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -302,6 +312,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 
 ```

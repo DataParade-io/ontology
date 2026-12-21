@@ -25,8 +25,9 @@ URI: [dp:location](https://w3id.org/dataparade/ontology/location)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [Finding](Finding.md) | Security-event record, OCSF-shaped or OCSF-compatible (GuardDuty, Security La... |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +41,7 @@ URI: [dp:location](https://w3id.org/dataparade/ontology/location)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md), [Finding](Finding.md) |
+| Domain Of | [Fact](Fact.md), [Finding](Finding.md) |
 
 
 
@@ -87,7 +88,7 @@ related_mappings:
 - prov:atLocation
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 - Finding
 range: string
 

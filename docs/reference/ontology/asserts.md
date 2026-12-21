@@ -6,7 +6,7 @@ search:
 # Slot: asserts 
 
 
-_URI of the graph entity or association instance this Discovery asserts (e.g. Actor, System, SendsDataTo edge object)._
+_URI of the graph entity or association instance this Fact asserts (e.g. Actor, System, SendsDataTo edge object)._
 
 
 
@@ -25,8 +25,11 @@ URI: [dp:asserts](https://w3id.org/dataparade/ontology/asserts)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [DpiaSlot](DpiaSlot.md) | The status of one DPIA slot (dpia_slot) on one element (asserts): unknown, wi... |  yes  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  yes  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +43,7 @@ URI: [dp:asserts](https://w3id.org/dataparade/ontology/asserts)
 | Property | Value |
 | --- | --- |
 | Range | [Uriorcurie](Uriorcurie.md) |
-| Domain Of | [Discovery](Discovery.md), [Answer](Answer.md) |
+| Domain Of | [Fact](Fact.md), [DpiaSlot](DpiaSlot.md), [Answer](Answer.md), [PillarAssessment](PillarAssessment.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -87,13 +90,15 @@ URI: [dp:asserts](https://w3id.org/dataparade/ontology/asserts)
 <details>
 ```yaml
 name: asserts
-description: URI of the graph entity or association instance this Discovery asserts
-  (e.g. Actor, System, SendsDataTo edge object).
+description: URI of the graph entity or association instance this Fact asserts (e.g.
+  Actor, System, SendsDataTo edge object).
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Discovery
+- Fact
+- DpiaSlot
 - Answer
+- PillarAssessment
 range: uriorcurie
 required: true
 

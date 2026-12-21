@@ -25,8 +25,9 @@ URI: [dp:brief_sha](https://w3id.org/dataparade/ontology/brief_sha)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [InterviewBrief](InterviewBrief.md) | The knowledge base snapshot an interview question was asked from |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +41,7 @@ URI: [dp:brief_sha](https://w3id.org/dataparade/ontology/brief_sha)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md), [InterviewBrief](InterviewBrief.md) |
+| Domain Of | [Fact](Fact.md), [InterviewBrief](InterviewBrief.md) |
 
 
 
@@ -84,7 +85,7 @@ description: Full SHA of the brief pin when asserted under an interview skill/br
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 - InterviewBrief
 range: string
 

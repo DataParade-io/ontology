@@ -6,7 +6,7 @@ search:
 # Slot: asserted_by 
 
 
-_Discoveries that assert this graph fact. Filter by Discovery.source (scan, cloud, interview). Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom each Discovery._
+_Facts that assert this graph fact. Filter by Fact.source (FactSource). Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom each Fact._
 
 
 
@@ -26,6 +26,7 @@ URI: [dp:asserted_by](https://w3id.org/dataparade/ontology/asserted_by)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Evidenced](Evidenced.md) | Optional citation of supporting evidence |  no  |
+| [DpiaSlot](DpiaSlot.md) | The status of one DPIA slot (dpia_slot) on one element (asserts): unknown, wi... |  yes  |
 | [Association](Association.md) | Reified edge |  no  |
 | [System](System.md) | A software system |  no  |
 | [Actor](Actor.md) | Person, role, or persona that interacts with systems |  no  |
@@ -38,7 +39,9 @@ URI: [dp:asserted_by](https://w3id.org/dataparade/ontology/asserted_by)
 | [Instance](Instance.md) | A deployed occurrence of a System or Container in an Environment |  no  |
 | [Boundary](Boundary.md) | A boundary across which the level of trust changes (for example "user's brows... |  no  |
 | [Inside](Inside.md) | Source (an element or a Boundary) is inside the target Boundary |  no  |
+| [Dpia](Dpia.md) | A data protection impact assessment (GDPR Art |  no  |
 | [SendsDataTo](SendsDataTo.md) | Data/privacy flow from source to target |  no  |
+| [Control](Control.md) | One control of one organisation or system: what it is (control_kind, control_... |  no  |
 
 
 
@@ -51,8 +54,8 @@ URI: [dp:asserted_by](https://w3id.org/dataparade/ontology/asserted_by)
 
 | Property | Value |
 | --- | --- |
-| Range | [Discovery](Discovery.md) |
-| Domain Of | [Evidenced](Evidenced.md) |
+| Range | [Fact](Fact.md) |
+| Domain Of | [Evidenced](Evidenced.md), [DpiaSlot](DpiaSlot.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -100,16 +103,17 @@ URI: [dp:asserted_by](https://w3id.org/dataparade/ontology/asserted_by)
 <details>
 ```yaml
 name: asserted_by
-description: Discoveries that assert this graph fact. Filter by Discovery.source (scan,
-  cloud, interview). Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom
-  each Discovery.
+description: Facts that assert this graph fact. Filter by Fact.source (FactSource).
+  Replaces evidenced_by (0.1). In W3C PROV the graph fact prov:wasDerivedFrom each
+  Fact.
 from_schema: https://w3id.org/dataparade/ontology
 broad_mappings:
 - prov:wasDerivedFrom
 rank: 1000
 domain_of:
 - Evidenced
-range: Discovery
+- DpiaSlot
+range: Fact
 multivalued: true
 
 ```

@@ -21,13 +21,21 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [ProvenanceActivity](ProvenanceActivity.md) | Something that happened over time and produced or changed graph facts |  no  |
-| [SoftwareAgent](SoftwareAgent.md) | Software that ran an activity, such as dataparade-cli or AI inference |  no  |
+| [SoftwareAgent](SoftwareAgent.md) | Software that ran an activity, such as dataparade-cli, AI inference or a codi... |  no  |
 | [PersonAgent](PersonAgent.md) | A person who gave or confirmed an answer |  no  |
 | [ProvenanceEntity](ProvenanceEntity.md) | A thing whose provenance DataParade records |  no  |
+| [SlotTemplate](SlotTemplate.md) | One slot an interview goal adds |  no  |
+| [WellArchitectedPractice](WellArchitectedPractice.md) | A cloud-neutral best practice that belongs to one pillar, for example "define... |  yes  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
+| [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  no  |
+| [Dpia](Dpia.md) | A data protection impact assessment (GDPR Art |  no  |
 | [ScanRun](ScanRun.md) | One run of the DataParade scanner over a source revision |  no  |
 | [CloudObservation](CloudObservation.md) | An observation of cloud infrastructure through a provider API |  no  |
+| [DerivationRun](DerivationRun.md) | A run of deterministic rules over the properties already on a diagram, for ex... |  no  |
+| [AgentSession](AgentSession.md) | A model's work proposing property values for elements or flows |  no  |
+| [InferenceRun](InferenceRun.md) | DataParade's own AI inference over the output of a scan: a model proposes val... |  no  |
 | [InterviewSession](InterviewSession.md) | The interview that produced a developer-confirmed answer |  no  |
-| [ReviewSession](ReviewSession.md) | A person's review of a scanned fact |  no  |
+| [ReviewSession](ReviewSession.md) | A person's review of graph facts: a decision about a scanned fact or an agent... |  no  |
 | [SourceRevision](SourceRevision.md) | The code a scan read: a Git commit, or a working copy when the folder is not ... |  no  |
 | [SourceRegion](SourceRegion.md) | A line range of one file in a source revision |  no  |
 | [ScanConfiguration](ScanConfiguration.md) | The scan settings that change the output, identified by their hash |  no  |
@@ -39,8 +47,10 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
-| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [PillarSlotTemplate](PillarSlotTemplate.md) | A design question of the Well-Architected goal: a slot template that belongs ... |  no  |
+| [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
+| [RiskRating](RiskRating.md) | The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates) |  no  |
 
 
 
@@ -54,7 +64,7 @@ URI: [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [ProvenanceActivity](ProvenanceActivity.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md) |
+| Domain Of | [ProvenanceActivity](ProvenanceActivity.md), [SoftwareAgent](SoftwareAgent.md), [PersonAgent](PersonAgent.md), [ProvenanceEntity](ProvenanceEntity.md), [SlotTemplate](SlotTemplate.md), [WellArchitectedPractice](WellArchitectedPractice.md) |
 | Slot URI | [rdfs:label](http://www.w3.org/2000/01/rdf-schema#label) |
 
 
@@ -103,6 +113,8 @@ domain_of:
 - SoftwareAgent
 - PersonAgent
 - ProvenanceEntity
+- SlotTemplate
+- WellArchitectedPractice
 range: string
 
 ```
