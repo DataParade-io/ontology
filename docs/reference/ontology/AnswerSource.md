@@ -1,15 +1,15 @@
 ---
 search:
-  boost: 2.0
+  boost: 0.5
 ---
 
 
-# Enum: AnswerSource 
+# Enum: AnswerSource  <span style="color: red;"><strong> (DEPRECATED) </strong></span> 
 
 
 
 
-_The activity that produced an answer in the knowledge base._
+_The activity that produced an answer in the knowledge base. Use FactSource._
 
 
 
@@ -25,12 +25,6 @@ URI: [dp:AnswerSource](https://w3id.org/dataparade/ontology/AnswerSource)
 
 
 
-
-## Slots
-
-| Name | Description |
-| ---  | --- |
-| [answer_source](answer_source.md) |  |
 
 
 
@@ -62,8 +56,12 @@ URI: [dp:AnswerSource](https://w3id.org/dataparade/ontology/AnswerSource)
 <details>
 ```yaml
 name: AnswerSource
-description: The activity that produced an answer in the knowledge base.
+description: The activity that produced an answer in the knowledge base. Use FactSource.
+deprecated: Replaced by FactSource in 0.9.0; answer_source now ranges over FactSource,
+  which keeps interview and review and adds agent (DATAP-1037, covering DATAP-894's
+  ai).
 from_schema: https://w3id.org/dataparade/ontology
+deprecated_element_has_exact_replacement: FactSource
 rank: 1000
 permissible_values:
   interview:

@@ -26,11 +26,11 @@ URI: [dp:identity_key](https://w3id.org/dataparade/ontology/identity_key)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [ScanFact](ScanFact.md) | A node or edge the scanner found |  no  |
-| [Answer](Answer.md) | A person's answer about a fact, as answers |  no  |
+| [Answer](Answer.md) | An answer about a fact, as answers |  no  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 
 
 

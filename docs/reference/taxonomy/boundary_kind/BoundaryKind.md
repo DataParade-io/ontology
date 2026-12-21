@@ -27,6 +27,7 @@ URI: [dp:BoundaryKind](https://w3id.org/dataparade/ontology/BoundaryKind)
 | data_store | None | A database, cache, queue or object store |
 | third_party | None | A vendor, third-party API or SDK outside the system |
 | external_actor | None | People and other actors outside the system |
+| region | None | A geographic region or legal jurisdiction (a country, a cloud region, or a gr... |
 | other | None | Code that fits no other kind |
 
 
@@ -88,6 +89,12 @@ permissible_values:
   external_actor:
     text: external_actor
     description: People and other actors outside the system.
+  region:
+    text: region
+    description: A geographic region or legal jurisdiction (a country, a cloud region,
+      or a grouping such as the EEA) that the elements inside it run or store data
+      in. A flow between two region boundaries crosses a border. The region is in
+      country_code, cloud_region and jurisdiction on the Boundary (DATAP-1071).
   other:
     text: other
     description: Code that fits no other kind.

@@ -26,10 +26,11 @@ URI: [prov:wasDerivedFrom](http://www.w3.org/ns/prov#wasDerivedFrom)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [ScanFact](ScanFact.md) | A node or edge the scanner found |  no  |
+| [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  yes  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
 
 
 
@@ -43,7 +44,7 @@ URI: [prov:wasDerivedFrom](http://www.w3.org/ns/prov#wasDerivedFrom)
 | Property | Value |
 | --- | --- |
 | Range | [ProvenanceEntity](ProvenanceEntity.md) |
-| Domain Of | [ScanFact](ScanFact.md) |
+| Domain Of | [ScanFact](ScanFact.md), [PillarAssessment](PillarAssessment.md) |
 | Slot URI | [prov:wasDerivedFrom](http://www.w3.org/ns/prov#wasDerivedFrom) |
 ### Cardinality and Requirements
 
@@ -98,6 +99,7 @@ rank: 1000
 slot_uri: prov:wasDerivedFrom
 domain_of:
 - ScanFact
+- PillarAssessment
 range: ProvenanceEntity
 multivalued: true
 

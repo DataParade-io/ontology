@@ -1,0 +1,5 @@
+# dataparade_well_architected_pillar 
+
+The six cloud-neutral Well-Architected pillars that the Well-Architected interview goal (the default goal) asks about: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability. The terms are DataParade's and belong to no cloud. Each value maps to the matching pillar of the AWS Well-Architected Framework, the Azure Well-Architected Framework and the Google Cloud Well-Architected Framework as close_mappings (the pillars cover nearly, not exactly, the same ground), and names the pillar in each framework in annotations. Azure has five pillars and keeps sustainability as separate workload guidance, so sustainability maps to that guidance with related_mappings.
+
+URI: https://w3id.org/dataparade/ontology/taxonomy/well-architected-pillar

@@ -26,6 +26,7 @@ URI: [dp:control_id](https://w3id.org/dataparade/ontology/control_id)
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [ControlEvidence](ControlEvidence.md) | One line of code that is evidence for a threat status: a control that mitigat... |  no  |
+| [Mitigation](Mitigation.md) | One measure that addresses DPIA risks (Art |  yes  |
 
 
 
@@ -39,7 +40,7 @@ URI: [dp:control_id](https://w3id.org/dataparade/ontology/control_id)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [ControlEvidence](ControlEvidence.md) |
+| Domain Of | [ControlEvidence](ControlEvidence.md), [Mitigation](Mitigation.md) |
 
 
 
@@ -85,6 +86,7 @@ from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - ControlEvidence
+- Mitigation
 range: string
 
 ```

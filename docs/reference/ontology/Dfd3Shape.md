@@ -33,8 +33,8 @@ URI: [dp:Dfd3Shape](https://w3id.org/dataparade/ontology/Dfd3Shape)
 
 | Name | Description |
 | ---  | --- |
+| [element_shape](element_shape.md) | The DFD3 shape of the element, as the STRIDE table or the LINDDUN mapping tab... |
 | [dfd3_shape](dfd3_shape.md) | The DFD3 shape this element is drawn with |
-| [element_shape](element_shape.md) | The DFD3 shape of the element, as the STRIDE table sees it |
 
 
 

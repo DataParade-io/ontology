@@ -20,8 +20,8 @@ URI: [dp:file_path](https://w3id.org/dataparade/ontology/file_path)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SourceRegion](SourceRegion.md) | A line range of one file in a source revision |  no  |
 | [ControlEvidence](ControlEvidence.md) | One line of code that is evidence for a threat status: a control that mitigat... |  no  |
+| [SourceRegion](SourceRegion.md) | A line range of one file in a source revision |  no  |
 
 
 
@@ -35,7 +35,7 @@ URI: [dp:file_path](https://w3id.org/dataparade/ontology/file_path)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [SourceRegion](SourceRegion.md), [ControlEvidence](ControlEvidence.md) |
+| Domain Of | [ControlEvidence](ControlEvidence.md), [SourceRegion](SourceRegion.md) |
 
 
 
@@ -78,8 +78,8 @@ name: file_path
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- SourceRegion
 - ControlEvidence
+- SourceRegion
 range: string
 
 ```

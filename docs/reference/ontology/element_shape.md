@@ -6,7 +6,7 @@ search:
 # Slot: element_shape 
 
 
-_The DFD3 shape of the element, as the STRIDE table sees it. For a threat the value is external_entity, process, data_store or data_flow; the table has no row for a boundary. This is frameworkElementKind in threat-model.json._
+_The DFD3 shape of the element, as the STRIDE table or the LINDDUN mapping table sees it. For a threat the value is external_entity, process, data_store or data_flow; neither table has a row for a boundary. This is frameworkElementKind in threat-model.json._
 
 
 
@@ -25,7 +25,9 @@ URI: [dp:element_shape](https://w3id.org/dataparade/ontology/element_shape)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [ThreatRecord](ThreatRecord.md) | The pattern STRIDE and LINDDUN threat records share: applies_to, element_shap... |  no  |
 | [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
+| [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  no  |
 
 
 
@@ -39,7 +41,7 @@ URI: [dp:element_shape](https://w3id.org/dataparade/ontology/element_shape)
 | Property | Value |
 | --- | --- |
 | Range | [Dfd3Shape](Dfd3Shape.md) |
-| Domain Of | [Threat](Threat.md) |
+| Domain Of | [ThreatRecord](ThreatRecord.md) |
 
 
 
@@ -79,13 +81,14 @@ URI: [dp:element_shape](https://w3id.org/dataparade/ontology/element_shape)
 <details>
 ```yaml
 name: element_shape
-description: The DFD3 shape of the element, as the STRIDE table sees it. For a threat
-  the value is external_entity, process, data_store or data_flow; the table has no
-  row for a boundary. This is frameworkElementKind in threat-model.json.
+description: The DFD3 shape of the element, as the STRIDE table or the LINDDUN mapping
+  table sees it. For a threat the value is external_entity, process, data_store or
+  data_flow; neither table has a row for a boundary. This is frameworkElementKind
+  in threat-model.json.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Threat
+- ThreatRecord
 range: Dfd3Shape
 
 ```

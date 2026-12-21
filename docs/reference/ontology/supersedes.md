@@ -6,7 +6,7 @@ search:
 # Slot: supersedes 
 
 
-_Prior Discovery this assertion replaces. Use for audit; no silent overwrite or source retcon._
+_Prior Fact this assertion replaces. Use for audit; no silent overwrite or source retcon._
 
 
 
@@ -25,7 +25,8 @@ URI: [dp:supersedes](https://w3id.org/dataparade/ontology/supersedes)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -38,8 +39,8 @@ URI: [dp:supersedes](https://w3id.org/dataparade/ontology/supersedes)
 
 | Property | Value |
 | --- | --- |
-| Range | [Discovery](Discovery.md) |
-| Domain Of | [Discovery](Discovery.md) |
+| Range | [Fact](Fact.md) |
+| Domain Of | [Fact](Fact.md) |
 
 
 
@@ -80,15 +81,15 @@ URI: [dp:supersedes](https://w3id.org/dataparade/ontology/supersedes)
 <details>
 ```yaml
 name: supersedes
-description: Prior Discovery this assertion replaces. Use for audit; no silent overwrite
+description: Prior Fact this assertion replaces. Use for audit; no silent overwrite
   or source retcon.
 from_schema: https://w3id.org/dataparade/ontology
 exact_mappings:
 - prov:wasRevisionOf
 rank: 1000
 domain_of:
-- Discovery
-range: Discovery
+- Fact
+range: Fact
 
 ```
 </details></div>

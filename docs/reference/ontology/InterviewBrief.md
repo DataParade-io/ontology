@@ -132,7 +132,7 @@ attributes:
     rank: 1000
     owner: InterviewBrief
     domain_of:
-    - Discovery
+    - Fact
     - InterviewBrief
     range: string
   id:
@@ -147,6 +147,8 @@ attributes:
     - PersonAgent
     - ProvenanceEntity
     - Rule
+    - Control
+    - WellArchitectedPractice
     range: uriorcurie
     required: true
   label:
@@ -160,6 +162,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
 
 ```

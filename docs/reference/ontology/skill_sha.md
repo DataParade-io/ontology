@@ -25,8 +25,9 @@ URI: [dp:skill_sha](https://w3id.org/dataparade/ontology/skill_sha)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
 | [InterviewSkill](InterviewSkill.md) | The interview skill contract |  no  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
 
 
 
@@ -40,7 +41,7 @@ URI: [dp:skill_sha](https://w3id.org/dataparade/ontology/skill_sha)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md), [InterviewSkill](InterviewSkill.md) |
+| Domain Of | [Fact](Fact.md), [InterviewSkill](InterviewSkill.md) |
 
 
 
@@ -84,7 +85,7 @@ description: Full SHA of the skill contract when asserted under an interview.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Discovery
+- Fact
 - InterviewSkill
 range: string
 

@@ -6,7 +6,7 @@ search:
 # Slot: in_scope 
 
 
-_True when this System is the focus of a system-context diagram._
+_The confirmed scope of this System, in plain text, for example which repositories or services it covers. A System with in_scope is the focus of the system-context diagram; leave it out until the scope is confirmed. Was a boolean until 0.9.0; dataparade-cli and knowledge base records always held text (interview slot shape D2). Text, not a flag (DATAP-1037; decided by the lead on the owner's delegation (2026-12-15): kept, because scope is often partial (e.g. one sub-application))._
 
 
 
@@ -38,7 +38,7 @@ URI: [dp:in_scope](https://w3id.org/dataparade/ontology/in_scope)
 
 | Property | Value |
 | --- | --- |
-| Range | [Boolean](Boolean.md) |
+| Range | [String](String.md) |
 | Domain Of | [System](System.md) |
 
 
@@ -79,12 +79,17 @@ URI: [dp:in_scope](https://w3id.org/dataparade/ontology/in_scope)
 <details>
 ```yaml
 name: in_scope
-description: True when this System is the focus of a system-context diagram.
+description: 'The confirmed scope of this System, in plain text, for example which
+  repositories or services it covers. A System with in_scope is the focus of the system-context
+  diagram; leave it out until the scope is confirmed. Was a boolean until 0.9.0; dataparade-cli
+  and knowledge base records always held text (interview slot shape D2). Text, not
+  a flag (DATAP-1037; decided by the lead on the owner''s delegation (2026-12-15):
+  kept, because scope is often partial (e.g. one sub-application)).'
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
 - System
-range: boolean
+range: string
 
 ```
 </details></div>

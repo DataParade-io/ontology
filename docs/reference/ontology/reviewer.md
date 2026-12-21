@@ -6,7 +6,7 @@ search:
 # Slot: reviewer 
 
 
-_Human who approved landing an interview-sourced Discovery into living KB. Must be a person — not the interview model, coding agent, or automated rubric pass._
+_Human who approved landing an interview- or agent-sourced Fact into living KB, or who set the value for a review-sourced Fact. Must be a person — not the interview model, coding agent, or automated rubric pass._
 
 
 
@@ -25,7 +25,13 @@ URI: [dp:reviewer](https://w3id.org/dataparade/ontology/reviewer)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Discovery](Discovery.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  no  |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  yes  |
+| [ThreatRecord](ThreatRecord.md) | The pattern STRIDE and LINDDUN threat records share: applies_to, element_shap... |  yes  |
+| [PillarAssessment](PillarAssessment.md) | Whether a workload follows one Well-Architected practice, for one pillar: the... |  no  |
+| [RiskFactorRating](RiskFactorRating.md) | The score of one OWASP factor on one RiskRating, and where it came from |  yes  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  no  |
+| [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  no  |
 
 
 
@@ -39,7 +45,7 @@ URI: [dp:reviewer](https://w3id.org/dataparade/ontology/reviewer)
 | Property | Value |
 | --- | --- |
 | Range | [String](String.md) |
-| Domain Of | [Discovery](Discovery.md) |
+| Domain Of | [Fact](Fact.md), [ThreatRecord](ThreatRecord.md), [PillarAssessment](PillarAssessment.md), [RiskFactorRating](RiskFactorRating.md) |
 
 
 
@@ -79,13 +85,16 @@ URI: [dp:reviewer](https://w3id.org/dataparade/ontology/reviewer)
 <details>
 ```yaml
 name: reviewer
-description: Human who approved landing an interview-sourced Discovery into living
-  KB. Must be a person — not the interview model, coding agent, or automated rubric
-  pass.
+description: Human who approved landing an interview- or agent-sourced Fact into living
+  KB, or who set the value for a review-sourced Fact. Must be a person — not the interview
+  model, coding agent, or automated rubric pass.
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Discovery
+- Fact
+- ThreatRecord
+- PillarAssessment
+- RiskFactorRating
 range: string
 
 ```

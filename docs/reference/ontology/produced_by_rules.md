@@ -25,11 +25,15 @@ URI: [dp:produced_by_rules](https://w3id.org/dataparade/ontology/produced_by_rul
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [Fact](Fact.md) | Sourced assertion of a graph fact in the same ontology graph — a learning rec... |  yes  |
+| [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  yes  |
 | [ScanFact](ScanFact.md) | A node or edge the scanner found |  no  |
+| [RiskFactorRating](RiskFactorRating.md) | The score of one OWASP factor on one RiskRating, and where it came from |  yes  |
+| [Discovery](Discovery.md) | Former name of Fact |  no  |
+| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  yes  |
 | [ComponentFact](ComponentFact.md) | A component (asset, actor or third party) the scanner found |  no  |
 | [DataFlowFact](DataFlowFact.md) | A data flow between two components |  no  |
 | [DataItemFact](DataItemFact.md) | A kind of data the scanner found in code, named by a W3C DPV concept, derived... |  no  |
-| [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  yes  |
 
 
 
@@ -43,7 +47,7 @@ URI: [dp:produced_by_rules](https://w3id.org/dataparade/ontology/produced_by_rul
 | Property | Value |
 | --- | --- |
 | Range | [Rule](Rule.md) |
-| Domain Of | [ScanFact](ScanFact.md) |
+| Domain Of | [Fact](Fact.md), [LinddunThreat](LinddunThreat.md), [ScanFact](ScanFact.md), [RiskFactorRating](RiskFactorRating.md) |
 ### Cardinality and Requirements
 
 | Property | Value |
@@ -103,7 +107,10 @@ broad_mappings:
 - prov:hadPlan
 rank: 1000
 domain_of:
+- Fact
+- LinddunThreat
 - ScanFact
+- RiskFactorRating
 range: Rule
 multivalued: true
 

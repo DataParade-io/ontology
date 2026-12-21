@@ -6,7 +6,7 @@ search:
 # Slot: threat_status 
 
 
-_The status the scanner rules gave this threat._
+_The status the rules gave this threat: unknown, or mitigated or open when evidence set it. Shared by STRIDE and LINDDUN threats._
 
 
 
@@ -25,7 +25,9 @@ URI: [dp:threat_status](https://w3id.org/dataparade/ontology/threat_status)
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [ThreatRecord](ThreatRecord.md) | The pattern STRIDE and LINDDUN threat records share: applies_to, element_shap... |  no  |
 | [Threat](Threat.md) | One STRIDE category applied to one diagram element, with the status the scann... |  yes  |
+| [LinddunThreat](LinddunThreat.md) | One LINDDUN privacy threat category applied to one diagram element or to the ... |  yes  |
 
 
 
@@ -39,7 +41,7 @@ URI: [dp:threat_status](https://w3id.org/dataparade/ontology/threat_status)
 | Property | Value |
 | --- | --- |
 | Range | [ThreatStatus](ThreatStatus.md) |
-| Domain Of | [Threat](Threat.md) |
+| Domain Of | [ThreatRecord](ThreatRecord.md) |
 
 
 
@@ -79,11 +81,12 @@ URI: [dp:threat_status](https://w3id.org/dataparade/ontology/threat_status)
 <details>
 ```yaml
 name: threat_status
-description: The status the scanner rules gave this threat.
+description: 'The status the rules gave this threat: unknown, or mitigated or open
+  when evidence set it. Shared by STRIDE and LINDDUN threats.'
 from_schema: https://w3id.org/dataparade/ontology
 rank: 1000
 domain_of:
-- Threat
+- ThreatRecord
 range: ThreatStatus
 
 ```

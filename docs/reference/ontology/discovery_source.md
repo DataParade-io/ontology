@@ -1,9 +1,14 @@
 ---
 search:
-  boost: 5.0
+  boost: 0.5
 ---
 
-# Slot: discovery_source 
+# Slot: discovery_source  <span style="color: red;"><strong> (DEPRECATED) </strong></span> 
+
+
+_Former name of fact_source. Use fact_source._
+
+
 
 <div data-search-exclude markdown="1">
 
@@ -34,7 +39,7 @@ URI: [dp:discovery_source](https://w3id.org/dataparade/ontology/discovery_source
 
 | Property | Value |
 | --- | --- |
-| Range | [DiscoverySource](DiscoverySource.md) |
+| Range | [FactSource](FactSource.md) |
 | Domain Of | [ScanRun](ScanRun.md), [CloudObservation](CloudObservation.md) |
 
 
@@ -75,12 +80,16 @@ URI: [dp:discovery_source](https://w3id.org/dataparade/ontology/discovery_source
 <details>
 ```yaml
 name: discovery_source
+description: Former name of fact_source. Use fact_source.
+deprecated: Renamed to fact_source in 0.9.0. Kept because dataparade-cli writes dp:discovery_source
+  on the ScanRun in provenance.jsonld.
 from_schema: https://w3id.org/dataparade/ontology
+deprecated_element_has_exact_replacement: fact_source
 rank: 1000
 domain_of:
 - ScanRun
 - CloudObservation
-range: DiscoverySource
+range: FactSource
 
 ```
 </details></div>

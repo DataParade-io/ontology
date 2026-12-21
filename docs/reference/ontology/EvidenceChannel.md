@@ -22,7 +22,7 @@ URI: [dp:EvidenceChannel](https://w3id.org/dataparade/ontology/EvidenceChannel)
 | --- | --- | --- |
 | code | None | Application source code |
 | infrastructure_as_code | None | Infrastructure as code, such as Terraform files or a Terraform plan |
-| cloud_api | None | A cloud provider API or infrastructure observation (Discovery source cloud) |
+| cloud_api | None | A cloud provider API or infrastructure observation (Fact source cloud) |
 
 
 
@@ -75,8 +75,7 @@ permissible_values:
     description: Infrastructure as code, such as Terraform files or a Terraform plan.
   cloud_api:
     text: cloud_api
-    description: A cloud provider API or infrastructure observation (Discovery source
-      cloud).
+    description: A cloud provider API or infrastructure observation (Fact source cloud).
 
 ```
 </details>

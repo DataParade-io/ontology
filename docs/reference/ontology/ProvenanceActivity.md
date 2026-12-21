@@ -30,6 +30,10 @@ URI: [dp:ProvenanceActivity](https://w3id.org/dataparade/ontology/ProvenanceActi
         click ScanRun href "../ScanRun/"
       ProvenanceActivity <|-- CloudObservation
         click CloudObservation href "../CloudObservation/"
+      ProvenanceActivity <|-- DerivationRun
+        click DerivationRun href "../DerivationRun/"
+      ProvenanceActivity <|-- AgentSession
+        click AgentSession href "../AgentSession/"
       ProvenanceActivity <|-- InterviewSession
         click InterviewSession href "../InterviewSession/"
       ProvenanceActivity <|-- ReviewSession
@@ -76,6 +80,8 @@ URI: [dp:ProvenanceActivity](https://w3id.org/dataparade/ontology/ProvenanceActi
 * **ProvenanceActivity**
     * [ScanRun](ScanRun.md)
     * [CloudObservation](CloudObservation.md)
+    * [DerivationRun](DerivationRun.md)
+    * [AgentSession](AgentSession.md)
     * [InterviewSession](InterviewSession.md)
     * [ReviewSession](ReviewSession.md)
 
@@ -179,6 +185,8 @@ attributes:
     - SoftwareAgent
     - PersonAgent
     - ProvenanceEntity
+    - SlotTemplate
+    - WellArchitectedPractice
     range: string
   started_at_time:
     name: started_at_time
