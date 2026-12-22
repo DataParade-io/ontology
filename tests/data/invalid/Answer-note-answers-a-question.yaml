@@ -1,0 +1,13 @@
+# Synthetic. A note answers no question: it names the question it is about with about_question.
+id: dp:example/answer/a_0102
+answer_id: a_0102
+source: interview
+answer_action: note
+asserted_at: "2026-12-22T10:20:00Z"
+asserts: dp:example/component/orders_api
+asserted_slot: linddun.Nr
+asserted_value: The API logs which staff role changed which order.
+raw_evidence_ref: transcripts/example-0006.md
+reviewer: person:example-answerer
+reviewed_at: "2026-12-22T10:20:00Z"
+answers_question: dp:example/question/q_orders_api_nr

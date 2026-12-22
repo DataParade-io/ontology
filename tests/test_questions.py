@@ -63,8 +63,12 @@ INVALID_REASONS = {
     "QuestionEvent-refer-kind-free-text.yaml": "'Example Person' is not one of ['person', 'team', 'document', 'unknown']",
     "QuestionEvent-refer-kind-on-answered.yaml": "'not_answered' was expected in /event_kind",
     "Answer-edited-without-proposal.yaml": "'accepted_proposal' is a required property",
+    "Answer-note-answers-a-question.yaml": "should not be valid under {'required': ['answers_question']}",
+    "Answer-note-too-long.yaml": "does not match '^[\\\\s\\\\S]{1,500}$'",
+    "Answer-part-on-a-set.yaml": "'note' was expected in /answer_action",
+    "Question-part-bad-id.yaml": "does not match '^[a-z][a-z0-9_]*$' in /question_parts/0/part_id",
 }
-PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-", "Answer-edited-", "Answer-review-")
+PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-", "Answer-edited-", "Answer-review-", "Answer-note-", "Answer-part-")
 
 
 class QuestionVocabularyTest(unittest.TestCase):
@@ -217,6 +221,35 @@ class QuestionModelTest(unittest.TestCase):
             self.assertTrue(question["id"].endswith(slot))
         self.assertTrue(subjects)
 
+    def test_a_note_sets_nothing_and_holds_no_one(self):
+        """A note is text about part of a question. It is not a value, a status or an answer, and it names no person."""
+        self.assertIn("note", PROVENANCE["enums"]["AnswerAction"]["permissible_values"])
+        answer = PROVENANCE["classes"]["Answer"]
+        absent = set()
+        for rule in answer["rules"]:
+            when = rule.get("preconditions", {}).get("slot_conditions", {}).get("answer_action", {})
+            if when.get("equals_string") == "note":
+                for slot, cond in rule["postconditions"]["slot_conditions"].items():
+                    if cond.get("value_presence") == "ABSENT":
+                        absent.add(slot)
+        self.assertEqual(absent, {"answers_question", "accepted_proposal", "edited_from_proposal"})
+        # No slot was added for a person, a team or a hint about who would know.
+        for slot in ("answer_part", "about_question", "question_parts", "part_id", "part_text"):
+            self.assertNotIn(slot, ("referred_to", "respondent", "owner", "who_would_know"))
+        for slot in ("referred_to", "respondent", "who_would_know", "note_by", "note_for_person"):
+            self.assertNotIn(slot, QUESTION["slots"])
+            self.assertNotIn(slot, PROVENANCE["slots"])
+        # The part is a token, not text.
+        self.assertEqual(PROVENANCE["slots"]["answer_part"]["pattern"], "^[a-z][a-z0-9_]*$")
+        self.assertEqual(QUESTION["slots"]["part_id"]["pattern"], "^[a-z][a-z0-9_]*$")
+
+    def test_a_question_part_is_not_a_question(self):
+        part = QUESTION["classes"]["QuestionPart"]
+        self.assertNotIn("is_a", part)
+        self.assertEqual(part["slots"], ["part_id", "part_text"])
+        self.assertEqual(QUESTION["slots"]["question_parts"]["range"], "QuestionPart")
+        self.assertIn("question_parts", QUESTION["classes"]["Question"]["slots"])
+
     def test_every_new_slot_has_a_description(self):
         for name, slot in QUESTION["slots"].items():
             with self.subTest(slot=name):
@@ -249,6 +282,8 @@ class QuestionExamplesTest(unittest.TestCase):
         for kind in ("created", "proposed", "accepted", "answered", "reopened", "dismissed", "not_answered"):
             self.assertIn(f"QuestionEvent-{kind}.yaml", valid)
         self.assertIn("QuestionEvent-not_answered-refer-document.yaml", valid)
+        self.assertIn("Answer-note.yaml", valid)
+        self.assertIn("Question-with-parts.yaml", valid)
 
 
 if __name__ == "__main__":

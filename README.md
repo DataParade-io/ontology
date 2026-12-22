@@ -41,6 +41,8 @@ Pushes to `main` run [Semantic Release](https://github.com/semantic-release/sema
 
 ## Status
 
+Schema **0.12.0** (unreleased): an `Answer` can be a `note` (`AnswerAction.note`): text about one part of a question that sets no value, no status and answers nothing. A `Question` can list its `question_parts`; a note names its part with `answer_part`. See the [decision note](docs/decisions/0.12.0-answer-notes-and-question-parts.md) and the [migration note](docs/migrations/0.12.0.md).
+
 Schema **0.11.0** (unreleased): a `QuestionEvent` of kind `not_answered` records that a question was asked and not answered. It has no `event_actor` and no text; `refer_kind` (new `ReferKind` vocabulary: `person`, `team`, `document`, `unknown`) is the only thing it can say about where the answer might be found. Two background questions take fixed choices from existing vocabularies. Descriptions of `produced_by_rules`, `Rule` and `PropertyEvidence` now cover rules over the knowledge base. See the [decision note](docs/decisions/0.11.0-question-not-answered.md) and the [migration note](docs/migrations/0.11.0.md).
 
 Schema **0.10.0** (unreleased, [DATAP-1079](https://dataparade.atlassian.net/browse/DATAP-1079)): `Question`, `ProposedAnswer` and `QuestionEvent` in `schema/question.yaml`, and `Answer` becomes a kind of `Fact` linked to them ([migration note](docs/migrations/0.10.0.md)). The knowledge base is the source of truth and the app is a view over it; the same proposal model covers `kb next` questions and `record_discovery` proposals. See the [decision note](docs/decisions/0.10.0-questions-and-proposals.md).

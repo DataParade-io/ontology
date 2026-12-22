@@ -70,6 +70,7 @@ classes:
       - ask_priority
       - ask_priority_band
       - created_at
+      - question_parts
     slot_usage:
       interview_question:
         required: true
@@ -119,6 +120,22 @@ classes:
           slot_conditions:
             slot_target:
               equals_string: system
+
+  QuestionPart:
+    description: >-
+      One short question that is a part of a larger Question. A Question about a threat, for
+      example, can be asked as several parts, each answered on its own. A part is not a Question: it
+      has no status, no rank and no answer of its own. What a person says to a part is saved as a note
+      (an Answer with answer_action note and answer_part set to part_id), and the Question is
+      answered by its own Answer, not by its parts.
+    slots:
+      - part_id
+      - part_text
+    slot_usage:
+      part_id:
+        required: true
+      part_text:
+        required: true
 
   ProposedAnswer:
     is_a: ProvenanceEntity
@@ -387,6 +404,20 @@ slots:
     description: When the question first appeared. The time of its created event.
     exact_mappings:
       - prov:generatedAtTime
+  question_parts:
+    range: QuestionPart
+    multivalued: true
+    inlined_as_list: true
+    description: >-
+      The parts the question is asked in, in the order they are asked. Absent when it is asked whole.
+      Each part is answered on its own by a note; the question stays open until its own Answer.
+  part_id:
+    range: string
+    pattern: "^[a-z][a-z0-9_]*$"
+    description: Names a part within its question, for example record. Unique within the question.
+  part_text:
+    range: string
+    description: The text of the part, written for the person answering.
   answers_question:
     range: Question
     description: >-
