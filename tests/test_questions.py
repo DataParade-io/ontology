@@ -59,6 +59,7 @@ INVALID_REASONS = {
     "QuestionEvent-not_answered-with-answers.yaml": "should not be valid under {'required': ['event_answers']}",
     "QuestionEvent-not_answered-with-association.yaml": "should not be valid under {'required': ['was_associated_with']}",
     "QuestionEvent-not_answered-with-label.yaml": "should not be valid under {'required': ['label']}",
+    "QuestionEvent-not_answered-with-source.yaml": "should not be valid under {'required': ['used']}",
     "QuestionEvent-refer-kind-free-text.yaml": "'Example Person' is not one of ['person', 'team', 'document', 'unknown']",
     "QuestionEvent-refer-kind-on-answered.yaml": "'not_answered' was expected in /event_kind",
     "Answer-edited-without-proposal.yaml": "'accepted_proposal' is a required property",
@@ -191,10 +192,10 @@ class QuestionModelTest(unittest.TestCase):
                         absent.add(slot)
         self.assertEqual(
             absent,
-            {"event_actor", "event_answers", "event_proposal", "was_associated_with", "qualified_association", "label"},
+            {"event_actor", "event_answers", "event_proposal", "was_associated_with", "qualified_association", "label", "used"},
         )
         # Every slot a QuestionEvent can carry is then either absent for not_answered or one of these.
-        allowed = {"id", "event_kind", "about_question", "started_at_time", "ended_at_time", "used", "refer_kind"}
+        allowed = {"id", "event_kind", "about_question", "started_at_time", "ended_at_time", "refer_kind"}
         provenance_activity = PROVENANCE["classes"]["ProvenanceActivity"]["slots"]
         carried = set(event["slots"]) | set(provenance_activity)
         self.assertEqual(carried - absent - allowed, set())

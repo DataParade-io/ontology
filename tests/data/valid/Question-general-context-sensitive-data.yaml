@@ -2,7 +2,7 @@
 # takes DataCategory values (a JSON-encoded list in asserted_value), so rules can read it, not text.
 id: dp:example/question/q_system_sensitive_data
 label: What sensitive data does the system handle?
-question_key: system_context:context.sensitive-data
+question_key: system_context|context.sensitive-data
 question_kind: general_context
 interview_question: What sensitive data does this system handle?
 asserts: dp:a0/system
@@ -13,6 +13,6 @@ answer_targets:
 produced_by_rules:
   - goal_skill/general_context
 raised_by_source: derived
-goal: general_context
+goal: well-architected
 question_status: open
 created_at: "2026-12-22T09:00:00Z"

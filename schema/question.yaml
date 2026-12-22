@@ -203,7 +203,7 @@ classes:
       acting person or agent is its prov:wasAssociatedWith. The events are the record. question_status
       and proposal_status are derived summaries of them, stored for filtering. A not_answered event is
       the one step that records an interview outcome and not a decision: it has no actor, no answers,
-      no proposal, no label and no association with an agent, only an optional refer_kind from a closed list. It does not
+      no proposal, no label, no source (used) and no association with an agent, only an optional refer_kind from a closed list. It does not
       change the status of the question.
     broad_mappings:
       - prov:Activity
@@ -314,6 +314,15 @@ classes:
         postconditions:
           slot_conditions:
             label:
+              value_presence: ABSENT
+      - description: "A question that was asked and not answered has no used: a transcript or other source it could point to may name a person."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            used:
               value_presence: ABSENT
       - description: A refer_kind is only for a question that was asked and not answered.
         preconditions:
