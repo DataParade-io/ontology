@@ -1,0 +1,7 @@
+# Synthetic. A not_answered event does not point to a transcript: a path can name a person.
+id: dp:example/event/e_0016
+event_kind: not_answered
+about_question: dp:example/question/q_flow_purpose
+used:
+  - dp:example/evidence/session
+started_at_time: "2026-12-22T10:16:00Z"

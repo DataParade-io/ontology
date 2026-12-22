@@ -5,8 +5,8 @@ title: QuestionKind vocabulary
 description: >-
   What a Question is about, at the level a reviewer sorts by: the standard general-context
   questions about the business and the system, one property of one element or flow, the data
-  categories of a flow, or a threat. questions.json does not store the kind today; it is read
-  from the rule that raised the question (see the decision note).
+  categories of a flow, or a threat. questions.json stores the kind. It follows from the rules
+  that raised the question and is recomputed on every kb next (see the decision note).
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/

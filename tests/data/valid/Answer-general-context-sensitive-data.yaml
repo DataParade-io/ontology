@@ -1,0 +1,16 @@
+# Synthetic. The person said "we handle patient records"; the agent read back "health data" and the
+# person said yes, so the fixed-choice answer is recorded with DataCategory values.
+id: dp:example/answer/a_0003
+answer_id: a_0003
+source: interview
+answer_action: set
+asserted_at: "2026-12-22T10:10:00Z"
+asserts: dp:a0/system
+asserted_slot: context.sensitive-data
+asserted_value: '["pd:MedicalHealth"]'
+raw_evidence_ref: transcripts/example-0005.md
+reviewer: person:example-answerer
+reviewed_at: "2026-12-22T10:10:00Z"
+was_generated_by: dp:interview-session/example-0005
+was_attributed_to: person:example-answerer
+answers_question: dp:example/question/q_system_sensitive_data
