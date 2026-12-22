@@ -31,7 +31,7 @@ def values(file, enum):
 # it may add values (withdrawn, accepted, rejected) that the knowledge base does not write yet.
 KB_QUESTION_STATUS = ["open", "proposed", "answered", "dismissed"]
 KB_PROPOSAL_STATUS = ["pending", "accepted", "rejected"]
-KB_EVENTS = ["created", "proposed", "answered", "reopened", "dismissed"]
+KB_EVENTS = ["created", "proposed", "answered", "reopened", "dismissed", "not_answered"]
 KB_ELEMENT_KINDS = ["system", "actor", "component", "flow"]
 KB_BANDS = ["high", "medium", "low"]
 # The discovery draft statuses of the app (diagram-discovery-draft.entity.ts).
@@ -55,6 +55,12 @@ INVALID_REASONS = {
     "Answer-edited-with-agent-source.yaml": "'review' was expected in /source",
     "Answer-review-proposal-not-edited.yaml": "'edited_from_proposal' is a required property",
     "Answer-proposal-without-reviewer.yaml": "'reviewer' is a required property",
+    "QuestionEvent-not_answered-with-actor.yaml": "should not be valid under {'required': ['event_actor']}",
+    "QuestionEvent-not_answered-with-answers.yaml": "should not be valid under {'required': ['event_answers']}",
+    "QuestionEvent-not_answered-with-association.yaml": "should not be valid under {'required': ['was_associated_with']}",
+    "QuestionEvent-not_answered-with-label.yaml": "should not be valid under {'required': ['label']}",
+    "QuestionEvent-refer-kind-free-text.yaml": "'Example Person' is not one of ['person', 'team', 'document', 'unknown']",
+    "QuestionEvent-refer-kind-on-answered.yaml": "'not_answered' was expected in /event_kind",
     "Answer-edited-without-proposal.yaml": "'accepted_proposal' is a required property",
 }
 PREFIXES = ("Question-", "ProposedAnswer-", "QuestionEvent-", "Answer-proposal-", "Answer-edited-", "Answer-review-")
@@ -74,6 +80,11 @@ class QuestionVocabularyTest(unittest.TestCase):
         found = values("question_event_kind.yaml", "QuestionEventKind")
         for event in KB_EVENTS + ["accepted", "rejected"]:
             self.assertIn(event, found)
+
+    def test_refer_kind_is_a_closed_list_of_kinds(self):
+        self.assertEqual(values("refer_kind.yaml", "ReferKind"), ["person", "team", "document", "unknown"])
+        self.assertEqual(QUESTION["slots"]["refer_kind"]["range"], "ReferKind")
+        self.assertIn("../taxonomy/refer_kind", QUESTION["imports"])
 
     def test_band_matches_questions_json(self):
         self.assertEqual(values("question_band.yaml", "QuestionBand"), KB_BANDS)
@@ -154,11 +165,56 @@ class QuestionModelTest(unittest.TestCase):
             record = yaml.safe_load(path.read_text())
             for rule in record.get("produced_by_rules", []):
                 with self.subTest(example=path.name):
-                    self.assertRegex(rule, r"^[a-z_]+/[a-z_]+(/[a-z_]+)?$")
+                    self.assertRegex(rule, r"^[a-z0-9_-]+(/[a-z0-9_-]+)+$")
+                    self.assertNotIn(rule, ("brief/interview_slot", "brief/threat_slot"))
 
     def test_citations_use_source_region(self):
         usage = QUESTION["classes"]["ProposedAnswer"]["slot_usage"]["was_derived_from"]
         self.assertEqual(usage["range"], "SourceRegion")
+
+    def test_not_answered_has_no_place_for_a_person_or_text(self):
+        """Hard limit: nothing here may store a name, an e-mail address or a free-text hint."""
+        event = QUESTION["classes"]["QuestionEvent"]
+        # The only slot added for not_answered is refer_kind, and its range is an enum.
+        self.assertEqual(QUESTION["slots"]["refer_kind"]["range"], "ReferKind")
+        self.assertNotIn("string", [QUESTION["slots"]["refer_kind"].get("range")])
+        for slot in ("session", "referred_to", "refer_to", "referred_by", "respondent", "rule_matches"):
+            self.assertNotIn(slot, QUESTION["slots"])
+            self.assertNotIn(slot, event["slots"])
+        # A not_answered event must leave out each slot that could name a person or hold text.
+        absent = set()
+        for rule in event["rules"]:
+            when = rule.get("preconditions", {}).get("slot_conditions", {}).get("event_kind", {})
+            if when.get("equals_string") == "not_answered":
+                for slot, cond in rule["postconditions"]["slot_conditions"].items():
+                    if cond.get("value_presence") == "ABSENT":
+                        absent.add(slot)
+        self.assertEqual(
+            absent,
+            {"event_actor", "event_answers", "event_proposal", "was_associated_with", "qualified_association", "label"},
+        )
+        # Every slot a QuestionEvent can carry is then either absent for not_answered or one of these.
+        allowed = {"id", "event_kind", "about_question", "started_at_time", "ended_at_time", "used", "refer_kind"}
+        provenance_activity = PROVENANCE["classes"]["ProvenanceActivity"]["slots"]
+        carried = set(event["slots"]) | set(provenance_activity)
+        self.assertEqual(carried - absent - allowed, set())
+
+    def test_context_slot_examples_take_ontology_enum_values(self):
+        import json
+
+        data_category = load("taxonomy/data_category.yaml")["enums"]["DataCategory"]["permissible_values"]
+        subjects = load("taxonomy/data_subject_category.yaml")["enums"]["DataSubjectCategory"]["permissible_values"]
+        answer = yaml.safe_load((DATA / "valid" / "Answer-general-context-sensitive-data.yaml").read_text())
+        self.assertEqual(answer["asserted_slot"], "context.sensitive-data")
+        for token in json.loads(answer["asserted_value"]):
+            self.assertIn(token, data_category)
+        for name, slot in (("sensitive-data", "q_system_sensitive_data"), ("data-subjects", "q_system_data_subjects")):
+            question = yaml.safe_load((DATA / "valid" / f"Question-general-context-{name}.yaml").read_text())
+            self.assertEqual(question["asserted_slot"], f"context.{name}")
+            self.assertEqual(question["question_kind"], "general_context")
+            self.assertEqual(question["slot_target"], "system")
+            self.assertTrue(question["id"].endswith(slot))
+        self.assertTrue(subjects)
 
     def test_every_new_slot_has_a_description(self):
         for name, slot in QUESTION["slots"].items():
@@ -189,8 +245,9 @@ class QuestionExamplesTest(unittest.TestCase):
             self.assertIn(f"ProposedAnswer-{status}.yaml", valid)
         for name in ("Answer-accepted-proposal.yaml", "Answer-accepted-proposal-edited.yaml", "Answer-direct-person.yaml"):
             self.assertIn(name, valid)
-        for kind in ("created", "proposed", "accepted", "answered", "reopened", "dismissed"):
+        for kind in ("created", "proposed", "accepted", "answered", "reopened", "dismissed", "not_answered"):
             self.assertIn(f"QuestionEvent-{kind}.yaml", valid)
+        self.assertIn("QuestionEvent-not_answered-refer-document.yaml", valid)
 
 
 if __name__ == "__main__":

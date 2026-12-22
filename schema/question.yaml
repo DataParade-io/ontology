@@ -10,9 +10,13 @@ description: >-
   (record_discovery). A ProposedAnswer is one agent's proposal for a question; it is not an answer
   and changes nothing until a person accepts it. An Answer (provenance.yaml) is a kind of Fact: what a person gave,
   directly or by accepting a proposal (with or without an edit). A QuestionEvent records each step with
-  its actor and time; the events are the record and the statuses are summaries of them. The knowledge base (questions.json, answers.json, facts.json) is the source of
-  truth; the DataParade app is a view and editor over it. The ranking of the list (rank, rank history,
-  signals, reranker decisions) is not modelled: it is recomputed on every kb next. The existing
+  its actor and time; the events are the record and the statuses are summaries of them. A question that
+  was asked and not answered is also an event (not_answered), with no actor and no text. The knowledge
+  base (questions.json, answers.json, facts.json) is the source of truth; the DataParade app is a view
+  and editor over it. The ranking of the list (rank, rank history, signals, reranker decisions), the
+  rule matches of a question (rule_matches) and the session id of a not_answered event (session) are
+  not modelled: the ranking is recomputed on every kb next, and the other two are local fields of
+  questions.json. The existing
   interview_question text on threat records, DPIA slots, controls, risk factors and pillar assessments is
   the text of a Question; settles links the two. See docs/decisions/0.10.0-questions-and-proposals.md.
 license: MIT
@@ -33,6 +37,7 @@ imports:
   - ../taxonomy/question_band
   - ../taxonomy/proposal_status
   - ../taxonomy/question_event_kind
+  - ../taxonomy/refer_kind
 
 classes:
   Question:
@@ -42,7 +47,8 @@ classes:
       raised it, its status and its current priority. It exists once per element and slot (question_key
       is the dedup key). It is a prov:Entity: it has a life (created, proposed, answered, reopened,
       dismissed) that QuestionEvent records, and its proposals and answers point back to it. A question
-      is never deleted. Its subject uses the same asserts and asserted_slot as the Answers and Facts
+      is never deleted. Its kind and rules are written by the knowledge base on every kb next, from the
+      rules that raised it, and not guessed from its slot name. Its subject uses the same asserts and asserted_slot as the Answers and Facts
       that settle it, so a question and its answers join on those two slots.
     broad_mappings:
       - prov:Entity
@@ -92,11 +98,15 @@ classes:
           element.kind). The app's asset and third_party are both component.
       produced_by_rules:
         description: >-
-          The rule that raised the question, with an id of the form <pack>/<rule> as in scanner rule
-          provenance: goal_skill/general_context, sparse_flow_categories/high, brief/interview_slot or
-          brief/threat_slot. The slot is not in the rule id; it is asserted_slot (questions.json rule).
-          Absent for the implicit question of
-          an agent proposal, which no rule raised; raised_by_source says so.
+          The rules that raised the question, with ids of the form <pack>/<rule> as in scanner rule
+          provenance, for example brief/third_party_flow, goal_skill/general_context,
+          sparse_flow_categories/high or a linddun/... rule. Several rules can apply to one question
+          (for example a flow to a third party that also has few data categories), so the list can hold
+          more than one. The list is as of the last time kb next raised the question: it is replaced
+          when the rules change, and the ontology keeps no history of earlier lists. The slot is not in
+          the rule id; it is asserted_slot. Absent for the implicit question of an agent proposal, which
+          no rule raised; raised_by_source says so. The same slot, with the same Rule class, as on a
+          scanner fact.
       goal:
         description: The interview goal the question belongs to, for example well_architected (questions.json goal_id).
     rules:
@@ -187,11 +197,14 @@ classes:
     is_a: ProvenanceActivity
     description: >-
       One step in the life of a question or of one of its proposals: created, proposed, accepted, rejected,
-      withdrawn, answered, reopened or dismissed (QuestionEventKind), who did it and when. The events of a
+      withdrawn, answered, reopened, dismissed or not_answered (QuestionEventKind), who did it and when. The events of a
       question are its decision provenance, in the order of started_at_time. An event happens at one moment:
       started_at_time is that moment and ended_at_time is left out. A prov:Activity, so the
       acting person or agent is its prov:wasAssociatedWith. The events are the record. question_status
-      and proposal_status are derived summaries of them, stored for filtering.
+      and proposal_status are derived summaries of them, stored for filtering. A not_answered event is
+      the one step that records an interview outcome and not a decision: it has no actor, no answers,
+      no proposal, no label and no association with an agent, only an optional refer_kind from a closed list. It does not
+      change the status of the question.
     broad_mappings:
       - prov:Activity
     slots:
@@ -201,6 +214,7 @@ classes:
       - event_proposal
       - event_answers
       - event_actor
+      - refer_kind
     slot_usage:
       started_at_time:
         required: true
@@ -247,6 +261,69 @@ classes:
           slot_conditions:
             event_actor:
               required: true
+      - description: "A question that was asked and not answered names no event_actor: nobody decided anything, and who was asked is not recorded."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            event_actor:
+              value_presence: ABSENT
+      - description: "A question that was asked and not answered names no Answer: it is not an answer."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            event_answers:
+              value_presence: ABSENT
+      - description: "A question that was asked and not answered names no proposal."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            event_proposal:
+              value_presence: ABSENT
+      - description: "A question that was asked and not answered names no was_associated_with: who was asked is not recorded."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            was_associated_with:
+              value_presence: ABSENT
+      - description: "A question that was asked and not answered has no qualified_association: who was asked is not recorded."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            qualified_association:
+              value_presence: ABSENT
+      - description: "A question that was asked and not answered has no label: free text, such as who the person pointed to, is not recorded."
+        preconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
+        postconditions:
+          slot_conditions:
+            label:
+              value_presence: ABSENT
+      - description: A refer_kind is only for a question that was asked and not answered.
+        preconditions:
+          slot_conditions:
+            refer_kind:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            event_kind:
+              equals_string: not_answered
 
 slots:
   question_key:
@@ -257,7 +334,8 @@ slots:
     range: QuestionKind
     description: >-
       The kind of question: general_context, element_property, flow_categories, threat or other.
-      questions.json does not store it; it follows from the rule that raised the question.
+      questions.json stores it. It follows from the rules that raised the question and is recomputed on
+      every kb next.
   answer_targets:
     range: uriorcurie
     multivalued: true
@@ -380,6 +458,14 @@ slots:
     range: uriorcurie
     description: >-
       Who did it: the PersonAgent for a decision (accepted, rejected, answered, dismissed), the SoftwareAgent
-      for proposed. Absent for created and reopened, which the system does. questions.json actor, a string.
+      for proposed. Absent for created and reopened, which the system does, and absent for not_answered,
+      which is not a decision and must not name the person who was asked. questions.json actor, a string.
     broad_mappings:
       - prov:wasAssociatedWith
+  refer_kind:
+    range: ReferKind
+    description: >-
+      On a not_answered event: what kind of source the person pointed to when they could not answer
+      (person, team, document or unknown). A closed list. It holds no name, e-mail address or other
+      text, and there is no slot beside it for one: who was asked, and who or what was named, are not
+      recorded. Only on a not_answered event; optional there.

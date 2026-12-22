@@ -29,7 +29,8 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `question_kind.yaml` | `QuestionKind` | Kind of a `Question`: general context, element property, flow categories, threat, other |
 | `question_band.yaml` | `QuestionBand` | Priority band of a `Question`: high, medium, low |
 | `proposal_status.yaml` | `ProposalStatus` | Status of a `ProposedAnswer`: pending, accepted, rejected, withdrawn |
-| `question_event_kind.yaml` | `QuestionEventKind` | Kind of `QuestionEvent`: created, proposed, accepted, rejected, withdrawn, answered, reopened, dismissed |
+| `question_event_kind.yaml` | `QuestionEventKind` | Kind of `QuestionEvent`: created, proposed, accepted, rejected, withdrawn, answered, reopened, dismissed, not_answered |
+| `refer_kind.yaml` | `ReferKind` | What kind of source a person pointed to when they could not answer: person, team, document, unknown. A closed list, no names |
 | `control_kind.yaml` | `ControlKind` | Control terms shared by policies, goals and threat mitigations: encryption at rest, role-based access control, access review, … |
 | `control_family.yaml` | `ControlFamily` | Family of a `Control`: identity and access, data protection, change management, … |
 | `control_implementation_status.yaml` | `ControlImplementationStatus` | Status of a `Control`: unknown, implemented, partially implemented, planned, not implemented, not applicable |

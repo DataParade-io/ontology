@@ -1,0 +1,6 @@
+# Synthetic. A not_answered event has no place for free text, such as who the person pointed to.
+id: dp:example/event/e_0009
+event_kind: not_answered
+about_question: dp:example/question/q_flow_purpose
+label: Ask the billing team lead
+started_at_time: "2026-12-22T10:14:00Z"

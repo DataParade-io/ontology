@@ -6,7 +6,8 @@ description: >-
   The steps in the life of a question and its proposals. created, proposed, answered, reopened
   and dismissed are the event values of questions.json; accepted, rejected and withdrawn are
   new, because the decision on a proposal is its own step (today it is implied by answered,
-  or by a status change that leaves no event).
+  or by a status change that leaves no event). not_answered records that a question was asked
+  and not answered: it is a fact about an interview, not a decision, and it names no person.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -38,3 +39,10 @@ enums:
           or a person asked it again.
       dismissed:
         description: A person decided the question needs no answer.
+      not_answered:
+        description: >-
+          The question was put to a person in an interview and they could not answer it. Not an
+          answer and not a decision: the question stays open, no Answer or Fact is written, and a
+          later answered or reopened event ends the wait. The event has no event_actor and no text.
+          It may carry refer_kind, a ReferKind value saying what kind of source the person pointed
+          to. It never records who was asked or who was named.

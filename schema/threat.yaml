@@ -203,10 +203,11 @@ classes:
 
   PropertyEvidence:
     description: >-
-      One diagram property that is evidence for a threat status: the property path
-      and the value it had, for example flow.security.encryption = none. It is the
-      evidence a LINDDUN rule cites, as ControlEvidence is the code line a STRIDE
-      rule cites.
+      One diagram property that a rule read: the property path and the value it had,
+      for example flow.security.encryption = none. It is the evidence a LINDDUN rule
+      cites for a threat status, as ControlEvidence is the code line a STRIDE rule cites.
+      It is also what a rule over the knowledge base read when it raised a question, for
+      example flow.dataCategories.count = 1 for a flow whose data categories are few.
     slots:
       - property_path
       - property_value
@@ -269,8 +270,10 @@ slots:
     inlined: true
     inlined_as_list: true
     description: >-
-      The diagram properties that set the status or made the threat apply. Required
-      for a LINDDUN threat whose source is derived.
+      The diagram properties that a rule read: the ones that set the status or made
+      the threat apply (required for a LINDDUN threat whose source is derived), and, in
+      the knowledge base's own records of why a question was raised, the properties the
+      rule that raised it read. The shape is the same in both uses.
   interview_question:
     description: >-
       The question an interview asks to settle a LINDDUN threat that rules cannot

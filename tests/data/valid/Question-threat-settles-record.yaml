@@ -7,7 +7,7 @@ asserts: dp:example/flow/flow_0001
 asserted_slot: linddun.U
 slot_target: flow
 produced_by_rules:
-  - brief/threat_slot
+  - linddun/v1/unawareness/third-party
 settles:
   - dp:example/threat/linddun-u-flow_0001
 question_status: open

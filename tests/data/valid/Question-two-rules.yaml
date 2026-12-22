@@ -1,0 +1,19 @@
+# Synthetic. One question, two rules: the flow goes to a third party, and the scan found only one data
+# category for it. produced_by_rules lists both, as of the last time kb next raised the question.
+id: dp:example/question/q_flow_categories_two_rules
+question_key: flow_0002:data_categories
+question_kind: flow_categories
+interview_question: What data goes from the web app to the mailer?
+asserts: dp:example/flow/flow_0002
+asserted_slot: data_categories
+slot_target: flow
+answer_targets:
+  - dp:example/flow/flow_0002
+produced_by_rules:
+  - brief/third_party_flow
+  - sparse_flow_categories/high
+raised_by_source: derived
+question_status: open
+ask_priority: 0.81
+ask_priority_band: high
+created_at: "2026-12-22T09:00:00Z"

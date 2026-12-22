@@ -1,0 +1,29 @@
+# Written by hand, from the plan for recording "asked, not answered" in questions.json.
+id: https://w3id.org/dataparade/ontology/taxonomy/refer-kind
+name: dataparade_refer_kind
+title: ReferKind vocabulary
+description: >-
+  Where the person who was asked a question said the answer can be found, when they could not give
+  it themselves. A closed list of kinds. It says what sort of source to try next; it never says who
+  or which: there is no name, e-mail address or text beside it, and a value of this list is the only
+  thing a not_answered QuestionEvent records about the pointer.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dp: https://w3id.org/dataparade/ontology/
+default_prefix: dp
+imports:
+  - linkml:types
+
+enums:
+  ReferKind:
+    description: The kind of source a person pointed to when they could not answer a question.
+    permissible_values:
+      person:
+        description: Another individual would know. Which individual is not recorded.
+      team:
+        description: A group or a role would know, such as a team or a function. Which one is not recorded.
+      document:
+        description: The answer is written down somewhere, such as a runbook, a contract or a policy. Which one is not recorded.
+      unknown:
+        description: Nobody could say where to look.
