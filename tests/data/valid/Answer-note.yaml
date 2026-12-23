@@ -1,0 +1,17 @@
+# Synthetic. The person knows one part of a threat question: the API keeps a record of who did what.
+# They have not said whether the threat is handled, so the note sets no status and answers nothing.
+id: dp:example/answer/a_0101
+answer_id: a_0101
+source: interview
+answer_action: note
+answer_part: record
+asserted_at: "2026-12-22T10:20:00Z"
+asserts: dp:example/component/orders_api
+asserted_slot: linddun.Nr
+asserted_value: The API logs which staff role changed which order.
+raw_evidence_ref: transcripts/example-0006.md
+reviewer: person:example-answerer
+reviewed_at: "2026-12-22T10:20:00Z"
+was_generated_by: dp:interview-session/example-0006
+was_attributed_to: person:example-answerer
+about_question: dp:example/question/q_orders_api_nr

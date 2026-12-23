@@ -1,0 +1,22 @@
+# Synthetic. A threat question asked in two parts. Each part is saved as a note when it is answered;
+# the question itself stays open until a status is given.
+id: dp:example/question/q_orders_api_nr
+label: Does the service keep a record of who did what?
+question_key: component:orders-api|linddun.Nr
+question_kind: threat
+interview_question: A few questions about what the orders service records.
+asserts: dp:example/component/orders_api
+asserted_slot: linddun.Nr
+slot_target: component
+answer_targets:
+  - dp:example/component/orders_api
+produced_by_rules:
+  - linddun/v1/gap/non-repudiation
+raised_by_source: derived
+question_status: open
+created_at: "2026-12-22T09:00:00Z"
+question_parts:
+  - part_id: record
+    part_text: Does the service keep a record of who did what?
+  - part_id: harm
+    part_text: Is there any case where a person should be able to do this without it being traced to them?

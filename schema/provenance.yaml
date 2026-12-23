@@ -54,6 +54,12 @@ enums:
         description: Sets asserted_slot on the fact to asserted_value.
       remove:
         description: Removes the fact from the applied knowledge base.
+      note:
+        description: >-
+          Records what a person said about one part of a question, as text. It sets nothing: it is
+          not a value, not a status and not an answer, and it never changes what the knowledge base
+          holds for asserted_slot. asserted_value is the text, at most 500 characters. A later note
+          for the same element, slot and part replaces the earlier one (supersedes).
 
 classes:
   ProvenanceActivity:
@@ -343,6 +349,8 @@ classes:
       - answers_question
       - accepted_proposal
       - edited_from_proposal
+      - answer_part
+      - about_question
     slot_usage:
       was_attributed_to:
         description: >-
@@ -395,6 +403,52 @@ classes:
           slot_conditions:
             accepted_proposal:
               required: true
+      - description: A part of a question is named only on a note.
+        preconditions:
+          slot_conditions:
+            answer_part:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            answer_action:
+              equals_string: note
+      - description: A note holds text of at most 500 characters.
+        preconditions:
+          slot_conditions:
+            answer_action:
+              equals_string: note
+        postconditions:
+          slot_conditions:
+            asserted_value:
+              required: true
+              pattern: "^[\\s\\S]{1,500}$"
+      - description: A note is not an answer, so it names no question it answers (about_question says which question it is about).
+        preconditions:
+          slot_conditions:
+            answer_action:
+              equals_string: note
+        postconditions:
+          slot_conditions:
+            answers_question:
+              value_presence: ABSENT
+      - description: A note comes from no proposal.
+        preconditions:
+          slot_conditions:
+            answer_action:
+              equals_string: note
+        postconditions:
+          slot_conditions:
+            accepted_proposal:
+              value_presence: ABSENT
+      - description: A note is not an edit of a proposal.
+        preconditions:
+          slot_conditions:
+            answer_action:
+              equals_string: note
+        postconditions:
+          slot_conditions:
+            edited_from_proposal:
+              value_presence: ABSENT
 
 slots:
   label:
@@ -533,5 +587,11 @@ slots:
       until a person accepts it; the Answer exists only from then on.
     deprecated_element_has_exact_replacement: source
     description: Former name of Answer.source. Use source.
+  answer_part:
+    range: string
+    pattern: "^[a-z][a-z0-9_]*$"
+    description: >-
+      The part of a question that a note is about: the part_id of one of its question_parts, for
+      example record. Only on an Answer whose answer_action is note.
   answer_action:
     range: AnswerAction
