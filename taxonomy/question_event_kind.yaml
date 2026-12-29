@@ -43,6 +43,7 @@ enums:
         description: >-
           The question was put to a person in an interview and they could not answer it. Not an
           answer and not a decision: the question stays open, no Answer or Fact is written, and a
-          later answered or reopened event ends the wait. The event has no event_actor and no text.
-          It may carry refer_kind, a ReferKind value saying what kind of source the person pointed
-          to. It never records who was asked or who was named.
+          later answered or reopened event ends the wait. The event has no event_actor. It may carry
+          refer_kind, a ReferKind value saying what kind of source the person pointed to, and
+          referred_to, the roles, team or organization that can answer. It never records the name of
+          a person, neither who was asked nor who was named.

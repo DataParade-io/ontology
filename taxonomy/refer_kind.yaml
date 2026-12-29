@@ -4,9 +4,9 @@ name: dataparade_refer_kind
 title: ReferKind vocabulary
 description: >-
   Where the person who was asked a question said the answer can be found, when they could not give
-  it themselves. A closed list of kinds. It says what sort of source to try next; it never says who
-  or which: there is no name, e-mail address or text beside it, and a value of this list is the only
-  thing a not_answered QuestionEvent records about the pointer.
+  it themselves. A closed list of kinds. For role, team and organization, referred_to on the same
+  QuestionEvent says which one. No value records a person's name or e-mail address: person means that
+  somebody was named and their role is not known.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -19,10 +19,14 @@ enums:
   ReferKind:
     description: The kind of source a person pointed to when they could not answer a question.
     permissible_values:
-      person:
-        description: Another individual would know. Which individual is not recorded.
+      role:
+        description: Whoever holds a role would know, such as the head of support. referred_to names the role, never the person.
       team:
-        description: A group or a role would know, such as a team or a function. Which one is not recorded.
+        description: A group would know, such as a team or a department. referred_to names it.
+      organization:
+        description: Another organization would know, such as a supplier. referred_to names it.
+      person:
+        description: Another individual would know, and their role is not known. Neither the individual nor their name is recorded.
       document:
         description: The answer is written down somewhere, such as a runbook, a contract or a policy. Which one is not recorded.
       unknown:

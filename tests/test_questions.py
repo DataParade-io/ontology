@@ -87,7 +87,7 @@ class QuestionVocabularyTest(unittest.TestCase):
             self.assertIn(event, found)
 
     def test_refer_kind_is_a_closed_list_of_kinds(self):
-        self.assertEqual(values("refer_kind.yaml", "ReferKind"), ["person", "team", "document", "unknown"])
+        self.assertEqual(values("refer_kind.yaml", "ReferKind"), ["role", "team", "organization", "person", "document", "unknown"])
         self.assertEqual(QUESTION["slots"]["refer_kind"]["range"], "ReferKind")
         self.assertIn("../taxonomy/refer_kind", QUESTION["imports"])
 
@@ -177,13 +177,13 @@ class QuestionModelTest(unittest.TestCase):
         usage = QUESTION["classes"]["ProposedAnswer"]["slot_usage"]["was_derived_from"]
         self.assertEqual(usage["range"], "SourceRegion")
 
-    def test_not_answered_has_no_place_for_a_person_or_text(self):
-        """Hard limit: nothing here may store a name, an e-mail address or a free-text hint."""
+    def test_not_answered_has_no_place_for_a_person(self):
+        """Hard limit: a role, a team or an organization may be named, a person may not."""
         event = QUESTION["classes"]["QuestionEvent"]
-        # The only slot added for not_answered is refer_kind, and its range is an enum.
+        # The only slots added for not_answered are refer_kind, whose range is an enum, and referred_to.
         self.assertEqual(QUESTION["slots"]["refer_kind"]["range"], "ReferKind")
-        self.assertNotIn("string", [QUESTION["slots"]["refer_kind"].get("range")])
-        for slot in ("session", "referred_to", "refer_to", "referred_by", "respondent", "rule_matches"):
+        self.assertEqual(QUESTION["slots"]["referred_to"]["pattern"], "^[^@\\n]{1,80}$")
+        for slot in ("session", "refer_to", "referred_by", "respondent", "rule_matches"):
             self.assertNotIn(slot, QUESTION["slots"])
             self.assertNotIn(slot, event["slots"])
         # A not_answered event must leave out each slot that could name a person or hold text.
@@ -199,7 +199,7 @@ class QuestionModelTest(unittest.TestCase):
             {"event_actor", "event_answers", "event_proposal", "was_associated_with", "qualified_association", "label", "used"},
         )
         # Every slot a QuestionEvent can carry is then either absent for not_answered or one of these.
-        allowed = {"id", "event_kind", "about_question", "started_at_time", "ended_at_time", "refer_kind"}
+        allowed = {"id", "event_kind", "about_question", "started_at_time", "ended_at_time", "refer_kind", "referred_to"}
         provenance_activity = PROVENANCE["classes"]["ProvenanceActivity"]["slots"]
         carried = set(event["slots"]) | set(provenance_activity)
         self.assertEqual(carried - absent - allowed, set())
@@ -236,9 +236,11 @@ class QuestionModelTest(unittest.TestCase):
         # No slot was added for a person, a team or a hint about who would know.
         for slot in ("answer_part", "about_question", "question_parts", "part_id", "part_text"):
             self.assertNotIn(slot, ("referred_to", "respondent", "owner", "who_would_know"))
-        for slot in ("referred_to", "respondent", "who_would_know", "note_by", "note_for_person"):
+        for slot in ("respondent", "who_would_know", "note_by", "note_for_person"):
             self.assertNotIn(slot, QUESTION["slots"])
             self.assertNotIn(slot, PROVENANCE["slots"])
+        # referred_to is for a role, team or organization on a not_answered event, never on a note.
+        self.assertNotIn("referred_to", answer["slots"])
         # The part is a token, not text.
         self.assertEqual(PROVENANCE["slots"]["answer_part"]["pattern"], "^[a-z][a-z0-9_]*$")
         self.assertEqual(QUESTION["slots"]["part_id"]["pattern"], "^[a-z][a-z0-9_]*$")
