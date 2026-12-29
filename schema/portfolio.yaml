@@ -19,10 +19,10 @@ classes:
       - Evidenced
     description: Enterprise, organization, or department grouping for landscape diagrams.
     slots:
-      - in_portfolio
+      - inPortfolio
 
 slots:
-  in_portfolio:
+  inPortfolio:
     range: System
     multivalued: true
     description: Systems that belong to this Scope.

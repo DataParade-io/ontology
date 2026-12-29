@@ -1,0 +1,2 @@
+# Synthetic. Invalid: the names from before 1.0.0 are not accepted beside the new ones.
+data_categories: [pd:EmailAddress]

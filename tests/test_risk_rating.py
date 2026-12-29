@@ -20,17 +20,17 @@ VOCAB = yaml.safe_load((ROOT / "taxonomy" / "owasp_risk_rating.yaml").read_text(
 THREAT = yaml.safe_load((ROOT / "schema" / "threat.yaml").read_text())
 
 LIKELIHOOD = [
-    "threat_agent_skill_level",
-    "threat_agent_motive",
-    "threat_agent_opportunity",
-    "threat_agent_size",
-    "ease_of_discovery",
-    "ease_of_exploit",
-    "vulnerability_awareness",
-    "intrusion_detection",
+    "threatAgentSkillLevel",
+    "threatAgentMotive",
+    "threatAgentOpportunity",
+    "threatAgentSize",
+    "easeOfDiscovery",
+    "easeOfExploit",
+    "vulnerabilityAwareness",
+    "intrusionDetection",
 ]
-TECHNICAL = ["loss_of_confidentiality", "loss_of_integrity", "loss_of_availability", "loss_of_accountability"]
-BUSINESS = ["financial_damage", "reputation_damage", "non_compliance_exposure", "privacy_violation"]
+TECHNICAL = ["lossOfConfidentiality", "lossOfIntegrity", "lossOfAvailability", "lossOfAccountability"]
+BUSINESS = ["financialDamage", "reputationDamage", "nonComplianceExposure", "privacyViolation"]
 FACTORS = LIKELIHOOD + TECHNICAL + BUSINESS
 LEVELS = ["low", "medium", "high"]
 SEVERITIES = ["note", "low", "medium", "high", "critical"]
@@ -51,15 +51,14 @@ INVALID_REASONS = {
     "RiskRating-factor-score-ten.yaml": "10 is greater than the maximum of 9",
     "RiskRating-severity-off-matrix.yaml": "'critical' was expected",
     "RiskRating-levels-without-severity.yaml": "'severity' is a required property",
-    "RiskRating-impact-without-basis.yaml": "'impact_basis' is a required property",
+    "RiskRating-impact-without-basis.yaml": "'impactBasis' is a required property",
     "RiskRating-severity-unknown-value.yaml": "'severe' is not one of",
-    "RiskFactorRating-score-without-source.yaml": "'factor_source' is a required property",
-    "RiskFactorRating-interview-without-answer.yaml": "'answered_by' is a required property",
-    "RiskFactorRating-priority-on-known-factor.yaml": "should not be valid under {'required': ['factor_score']}",
+    "RiskFactorRating-score-without-source.yaml": "'factorSource' is a required property",
+    "RiskFactorRating-interview-without-answer.yaml": "'answeredBy' is a required property",
+    "RiskFactorRating-priority-on-known-factor.yaml": "should not be valid under {'required': ['factorScore']}",
     "RiskFactorRating-priority-above-four.yaml": "5 is greater than the maximum of 4",
     "RiskFactorRating-agent-unreviewed.yaml": "'reviewer' is a required property",
-    "RiskFactorRating-agent-no-reviewed-at.yaml": "'reviewed_at' is a required property",
-    "RiskFactorRating-ai-alias-unreviewed.yaml": "'reviewer' is a required property",
+    "RiskFactorRating-agent-no-reviewed-at.yaml": "'reviewedAt' is a required property",
 }
 CORE = yaml.safe_load((ROOT / "schema" / "core.yaml").read_text())
 
@@ -69,12 +68,12 @@ def level(score):
 
 
 def scores(record):
-    return {f: record[f]["factor_score"] for f in FACTORS if "factor_score" in record.get(f, {})}
+    return {f: record[f]["factorScore"] for f in FACTORS if "factorScore" in record.get(f, {})}
 
 
 def basis(record):
     known = scores(record)
-    return record.get("impact_basis") or ("business" if all(f in known for f in BUSINESS) else "technical")
+    return record.get("impactBasis") or ("business" if all(f in known for f in BUSINESS) else "technical")
 
 
 def levels(record, fill, override=None):
@@ -134,21 +133,21 @@ class RiskRatingSchemaTest(unittest.TestCase):
                 self.assertTrue(RISK["slots"][factor]["inlined"])
 
     def test_factor_score_is_zero_to_nine(self):
-        score = RISK["slots"]["factor_score"]
+        score = RISK["slots"]["factorScore"]
         self.assertEqual((score["range"], score["minimum_value"], score["maximum_value"]), ("integer", 0, 9))
         self.assertNotIn("required", score)
 
     def test_factor_source_is_fact_source(self):
-        self.assertEqual(RISK["slots"]["factor_source"]["range"], "FactSource")
+        self.assertEqual(RISK["slots"]["factorSource"]["range"], "FactSource")
 
     def test_matrix_rules_cover_every_cell(self):
         cells = {}
         for rule in RISK["classes"]["RiskRating"]["rules"]:
             pre = rule["preconditions"]["slot_conditions"]
-            if "likelihood_level" in pre:
+            if "likelihoodLevel" in pre:
                 post = rule["postconditions"]["slot_conditions"]["severity"]
                 self.assertTrue(post["required"])
-                cells[(pre["likelihood_level"]["equals_string"], pre["impact_level"]["equals_string"])] = post[
+                cells[(pre["likelihoodLevel"]["equals_string"], pre["impactLevel"]["equals_string"])] = post[
                     "equals_string"
                 ]
         self.assertEqual(cells, MATRIX)
@@ -172,23 +171,20 @@ class RiskRatingSchemaTest(unittest.TestCase):
         )
         factor = review_rule(
             RISK["classes"]["RiskFactorRating"]["rules"],
-            lambda c: "agent" in c.get("factor_source", {}).get("equals_string_in", []),
+            lambda c: c.get("factorSource", {}).get("equals_string") == "agent",
         )
         self.assertEqual(len(fact), 1)
         self.assertEqual(len(factor), 1)
-        self.assertEqual(
-            set(factor[0]["preconditions"]["slot_conditions"]["factor_source"]["equals_string_in"]), {"agent", "ai"}
-        )
         self.assertEqual(factor[0]["postconditions"], fact[0]["postconditions"])
-        self.assertTrue({"reviewer", "reviewed_at"} <= set(RISK["classes"]["RiskFactorRating"]["slots"]))
+        self.assertTrue({"reviewer", "reviewedAt"} <= set(RISK["classes"]["RiskFactorRating"]["slots"]))
         self.assertNotIn("reviewer", RISK["slots"])
-        self.assertNotIn("reviewed_at", RISK["slots"])
+        self.assertNotIn("reviewedAt", RISK["slots"])
 
     def test_no_hand_ranking_levels(self):
         names = set(RISK["slots"]) | set(RISK["classes"]) | set(VOCAB["enums"])
         self.assertFalse({n for n in names if "rank" in n.lower()})
         self.assertIn("DATAP-1061", RISK["classes"]["RiskFactorRating"]["description"])
-        self.assertIn("question_priority", RISK["classes"]["RiskFactorRating"]["slots"])
+        self.assertIn("questionPriority", RISK["classes"]["RiskFactorRating"]["slots"])
 
 
 class RiskRatingExamplesTest(unittest.TestCase):
@@ -204,22 +200,22 @@ class RiskRatingExamplesTest(unittest.TestCase):
                 impact = BUSINESS if basis(record) == "business" else TECHNICAL
                 if all(f in known for f in LIKELIHOOD):
                     mean = sum(known[f] for f in LIKELIHOOD) / len(LIKELIHOOD)
-                    self.assertAlmostEqual(record["likelihood_score"], mean, places=3)
+                    self.assertAlmostEqual(record["likelihoodScore"], mean, places=3)
                 else:
-                    self.assertNotIn("likelihood_score", record)
+                    self.assertNotIn("likelihoodScore", record)
                 if all(f in known for f in impact):
                     mean = sum(known[f] for f in impact) / len(impact)
-                    self.assertAlmostEqual(record["impact_score"], mean, places=3)
+                    self.assertAlmostEqual(record["impactScore"], mean, places=3)
                 else:
-                    self.assertNotIn("impact_score", record)
+                    self.assertNotIn("impactScore", record)
                 floor, ceiling = levels(record, 0), levels(record, 9)
-                for i, slot in enumerate(("likelihood_level", "impact_level")):
+                for i, slot in enumerate(("likelihoodLevel", "impactLevel")):
                     if floor[i] == ceiling[i]:
                         self.assertEqual(record[slot], floor[i])
                     else:
                         self.assertNotIn(slot, record)
-                self.assertEqual(record["severity_floor"], severity(record, 0))
-                self.assertEqual(record["severity_ceiling"], severity(record, 9))
+                self.assertEqual(record["severityFloor"], severity(record, 0))
+                self.assertEqual(record["severityCeiling"], severity(record, 9))
                 if severity(record, 0) == severity(record, 9):
                     self.assertEqual(record["severity"], severity(record, 0))
                 else:
@@ -230,20 +226,20 @@ class RiskRatingExamplesTest(unittest.TestCase):
         for name, record in self.examples():
             for factor in FACTORS:
                 rating = record.get(factor, {})
-                if "question_priority" in rating:
+                if "questionPriority" in rating:
                     asked += 1
                     with self.subTest(example=name, factor=factor):
-                        self.assertEqual(rating["question_priority"], question_priority(record, factor))
+                        self.assertEqual(rating["questionPriority"], question_priority(record, factor))
                         # Plain OWASP means: one factor crosses at most one level boundary.
-                        self.assertLessEqual(rating["question_priority"], 1)
+                        self.assertLessEqual(rating["questionPriority"], 1)
         self.assertGreater(asked, 0)
 
     def test_priorities_include_zero_and_one(self):
         seen = {
-            record[f]["question_priority"]
+            record[f]["questionPriority"]
             for _, record in self.examples()
             for f in FACTORS
-            if "question_priority" in record.get(f, {})
+            if "questionPriority" in record.get(f, {})
         }
         self.assertEqual(seen, {0, 1})
 
@@ -252,17 +248,17 @@ class RiskRatingExamplesTest(unittest.TestCase):
             record[f]
             for _, record in self.examples()
             for f in FACTORS
-            if record.get(f, {}).get("factor_source") == "agent"
+            if record.get(f, {}).get("factorSource") == "agent"
         ]
         self.assertTrue(found)
         for rating in found:
             self.assertIn("reviewer", rating)
-            self.assertIn("reviewed_at", rating)
+            self.assertIn("reviewedAt", rating)
 
     def test_examples_cover_both_sources(self):
         sources = set()
         for _, record in self.examples():
-            sources |= {record[f]["factor_source"] for f in FACTORS if "factor_source" in record.get(f, {})}
+            sources |= {record[f]["factorSource"] for f in FACTORS if "factorSource" in record.get(f, {})}
         self.assertTrue({"scan", "derived", "interview"} <= sources)
 
 

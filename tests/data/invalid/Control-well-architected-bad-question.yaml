@@ -1,8 +1,8 @@
 # Synthetic. Invalid: a Well-Architected security id is SEC01 to SEC11.
 id: dp:example/control/tls
 name: TLS everywhere
-control_kind: encryption_in_transit
-implementation_status: implemented
-framework_mappings:
+controlKind: encryption_in_transit
+implementationStatus: implemented
+frameworkMappings:
   - framework: aws_well_architected_security
     criterion: REL09

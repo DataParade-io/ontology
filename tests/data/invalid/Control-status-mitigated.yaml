@@ -1,5 +1,5 @@
 # Synthetic. Invalid: mitigated is a threat status, not a control status.
 id: dp:example/control/tls
 name: TLS everywhere
-control_kind: encryption_in_transit
-implementation_status: mitigated
+controlKind: encryption_in_transit
+implementationStatus: mitigated

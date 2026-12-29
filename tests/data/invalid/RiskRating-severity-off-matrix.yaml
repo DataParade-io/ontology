@@ -2,6 +2,6 @@
 id: dp:example/risk/severity-off-matrix
 rates: dp:example/threat/Threat-stride-open
 # High likelihood and high impact are critical in the OWASP matrix.
-likelihood_level: high
-impact_level: high
+likelihoodLevel: high
+impactLevel: high
 severity: high

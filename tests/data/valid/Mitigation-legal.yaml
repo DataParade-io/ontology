@@ -1,5 +1,5 @@
 # Synthetic.
 description: An Art. 28 processing agreement with Mailer is signed.
-measure_type: legal
+measureType: legal
 mitigates:
   - dp:example/threat/LinddunThreat-non-compliance-interview-question

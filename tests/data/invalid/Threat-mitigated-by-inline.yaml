@@ -1,9 +1,9 @@
-# Synthetic. Invalid: mitigated_by points at controls by id; it does not inline them.
+# Synthetic. Invalid: mitigatedBy points at controls by id; it does not inline them.
 id: dp:example/threat/Threat-mitigated-by-inline
-applies_to: dp:example/flow/web-to-api
-element_shape: data_flow
-stride_category: I
-threat_status: mitigated
-mitigated_by:
+appliesTo: dp:example/flow/web-to-api
+elementShape: data_flow
+strideCategory: I
+threatStatus: mitigated
+mitigatedBy:
   - name: TLS everywhere
-    control_kind: encryption_in_transit
+    controlKind: encryption_in_transit

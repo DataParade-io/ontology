@@ -6,7 +6,7 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 
 | File | Enum | Use |
 |------|------|-----|
-| `data_category.yaml` | `DataCategory` | Kinds of data on `sends_data_to`, as W3C DPV / DPV-PD concepts (generated; see below) |
+| `data_category.yaml` | `DataCategory` | Kinds of data on `sendsDataTo`, as W3C DPV / DPV-PD concepts (generated; see below) |
 | `stride_category.yaml` | `StrideCategory` | STRIDE threat categories (S, T, R, I, D, E) that apply to an element (generated) |
 | `data_action.yaml` | `DataAction` | What an element does with data: collect, store, disclose and so on, with DPV processing terms where they exist (generated) |
 | `dfd3_shape.yaml` | `Dfd3Shape` | DFD3 shape of an element: external entity, process, data store, data flow, boundary (generated) |
@@ -36,7 +36,7 @@ Each file is a LinkML enum module imported by a schema module in `../schema/`:
 | `control_implementation_status.yaml` | `ControlImplementationStatus` | Status of a `Control`: unknown, implemented, partially implemented, planned, not implemented, not applicable |
 | `control_framework.yaml` | `ControlFramework`, `Soc2CriteriaSeries`, `WellArchitectedSecurityQuestion` | Frameworks a `Control` maps to, and the SOC 2 and Well-Architected security ids (ids and short titles only) |
 | `owasp_risk_rating.yaml` | `OwaspLevel`, `OwaspSeverity`, `ImpactBasis` | OWASP Risk Rating levels (low, medium, high), overall severity (note to critical) and impact basis of a `RiskRating` (hand-edited, from the OWASP method) |
-| `purpose.yaml` | `Purpose` | Why a flow exists, with W3C DPV purposes as `meaning` / `close_mappings` and the app values that collapse onto each term as `aliases` |
+| `purpose.yaml` | `Purpose` | Why an element or a flow processes data, with W3C DPV purposes as `meaning` / `close_mappings` and other names in use for a term as `aliases` |
 | `actor_kind.yaml` | `ActorKind` | Person / role / persona |
 | `external_system_category.yaml` | `ExternalSystemCategory` | Rollup bucket for `ExternalSystem` |
 
@@ -51,7 +51,7 @@ These are often hierarchical (`DataCategory` uses `is_a` on permissible values).
 The four `control_*.yaml` files are hand-edited ([DATAP-1065](https://dataparade.atlassian.net/browse/DATAP-1065)). `mappings/control_kind_frameworks.yaml` gives each `ControlKind` its family and its NIST Privacy Framework 1.1 (the reference crosswalk, empty where no subcategory fits), SOC 2 and Well-Architected references; `tests/test_control_vocabulary.py` keeps it in step with the vocabularies. The framework files hold ids and titles DataParade wrote, never the frameworks' criteria text. The reasoning is in [docs/decisions/control-vocabulary.md](../docs/decisions/control-vocabulary.md).
 `linddun_category.yaml` is hand-edited, from the LINDDUN PRD in the monorepo and [linddun.org](https://linddun.org), because there is no LINDDUN rule catalog to generate it from yet ([DATAP-575](https://dataparade.atlassian.net/browse/DATAP-575)). Generate it once the catalog exists, as `stride_category.yaml` is. `threat_triage_status.yaml` is hand-edited too, from the PRD's threat lifecycle: it holds what a person decides, which no scanner type has.
 
-The DPIA vocabularies (`lawful_basis.yaml` to `slot_status.yaml` in the table) are hand-edited ([DATAP-1064](https://dataparade.atlassian.net/browse/DATAP-1064)). Their values name W3C DPV or DPV-GDPR (`eu-gdpr:`) concepts, and `aliases` hold the DataParade app's values where they differ; `tests/test_dpia.py` checks both. None has an `unknown` or `other` value: an unknown is a `DpiaSlot` with status `unknown`. See [docs/decisions/0.9.0-dpia.md](../docs/decisions/0.9.0-dpia.md).
+The DPIA vocabularies (`lawful_basis.yaml` to `slot_status.yaml` in the table) are hand-edited ([DATAP-1064](https://dataparade.atlassian.net/browse/DATAP-1064)). Their values name W3C DPV or DPV-GDPR (`eu-gdpr:`) concepts, and `aliases` hold other names in use for a value; `tests/test_dpia.py` checks both. None has an `unknown` or `other` value: an unknown is a `DpiaSlot` with status `unknown`. See [docs/decisions/0.9.0-dpia.md](../docs/decisions/0.9.0-dpia.md).
 
 `purpose.yaml` is hand-edited. `mappings/app_processing_purposes.yaml` maps each of the DataParade app's processing purposes to a `Purpose` value, or marks it as an open question. It is a lookup table, not a LinkML module, so the `taxonomy/*.yaml` globs skip it; `tests/test_purpose_taxonomy.py` keeps it in step with `purpose.yaml`. The reasoning is in [docs/decisions/0.9.0-purposes.md](../docs/decisions/0.9.0-purposes.md) ([DATAP-1037](https://dataparade.atlassian.net/browse/DATAP-1037)).
 

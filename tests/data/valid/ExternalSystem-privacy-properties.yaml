@@ -1,0 +1,6 @@
+# Synthetic. What a third party does with the data, and on which lawful basis.
+dataCategories: [pd:EmailAddress]
+purpose: [transactional_messaging]
+dataActions: [use]
+lawfulBasis: contract
+retentionPeriod: P1Y

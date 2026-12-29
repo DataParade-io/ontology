@@ -1,5 +1,5 @@
 # Synthetic. Invalid: a goal skill cannot invent a DPIA slot name.
-dpia_slot: legal_basis
+dpiaSlot: legal_basis
 asserts: dp:example/flow/web_app-mailer
-slot_status: unknown
-interview_question: What is the legal basis?
+slotStatus: unknown
+interviewQuestion: What is the legal basis?

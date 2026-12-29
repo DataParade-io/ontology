@@ -1,7 +1,6 @@
 # Written by hand (DATAP-1064). Values are the six GDPR Art. 6(1) lawful bases; meaning is the
-# DPV-GDPR concept for the article point, broad_mappings the core DPV legal basis. aliases are the
-# DataParade app's legalBasis values (docs/technical-docs/node-entities/DATA_FLOW_PROPERTY_MODEL.md
-# in DataParade-io/dataparade) that differ from the value name.
+# DPV-GDPR concept for the article point, broad_mappings the core DPV legal basis. aliases are other
+# names in use for a value.
 id: https://w3id.org/dataparade/ontology/taxonomy/lawful-basis
 name: dataparade_lawful_basis
 title: LawfulBasis vocabulary
@@ -23,7 +22,7 @@ imports:
 
 enums:
   LawfulBasis:
-    description: GDPR Art. 6(1) lawful basis of a processing operation, such as a sends_data_to flow.
+    description: GDPR Art. 6(1) lawful basis of a processing operation, such as a sendsDataTo flow.
     permissible_values:
       consent:
         title: Consent

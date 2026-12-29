@@ -38,35 +38,35 @@ classes:
     description: >-
       A boundary across which the level of trust changes (for example "user's
       browser", "AWS account", "Stripe"). Can itself be inside another boundary.
-      A region boundary (boundary_kind region) is a country, cloud region or legal
+      A region boundary (boundaryKind region) is a country, cloud region or legal
       jurisdiction; a flow between elements in two different region boundaries
       crosses a border, and each side's region is on its region boundary.
     slots:
-      - boundary_kind
+      - boundaryKind
       - inside
-      - country_code
-      - cloud_region
+      - countryCode
+      - cloudRegion
       - jurisdiction
-      - interview_question
+      - interviewQuestion
     slot_usage:
-      interview_question:
+      interviewQuestion:
         description: >-
           On a region boundary whose country is unknown, the question an interview
           asks to settle it, for example which country the data of a vendor or a
-          cloud account is stored in. Present only when country_code is unknown.
+          cloud account is stored in. Present only when countryCode is unknown.
     rules:
       - description: A region boundary says where it is, or says that the country is unknown.
         preconditions:
           slot_conditions:
-            boundary_kind:
+            boundaryKind:
               equals_string: region
         postconditions:
           any_of:
             - slot_conditions:
-                country_code:
+                countryCode:
                   required: true
             - slot_conditions:
-                cloud_region:
+                cloudRegion:
                   required: true
             - slot_conditions:
                 jurisdiction:
@@ -74,38 +74,38 @@ classes:
       - description: An unknown country carries the interview question that settles it.
         preconditions:
           slot_conditions:
-            country_code:
+            countryCode:
               equals_string: unknown
         postconditions:
           slot_conditions:
-            interview_question:
+            interviewQuestion:
               required: true
       - description: Only a region boundary whose country is unknown carries an interview question.
         preconditions:
           slot_conditions:
-            interview_question:
+            interviewQuestion:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            country_code:
+            countryCode:
               equals_string: unknown
       - description: Only a region boundary has a country code.
         preconditions:
           slot_conditions:
-            country_code:
+            countryCode:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            boundary_kind:
+            boundaryKind:
               equals_string: region
       - description: Only a region boundary has a cloud region.
         preconditions:
           slot_conditions:
-            cloud_region:
+            cloudRegion:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            boundary_kind:
+            boundaryKind:
               equals_string: region
       - description: Only a region boundary has a jurisdiction.
         preconditions:
@@ -114,14 +114,14 @@ classes:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            boundary_kind:
+            boundaryKind:
               equals_string: region
 
   BoundaryEvidence:
     description: One piece of evidence for an inside edge.
     slots:
-      - evidence_kind
-      - evidence_ref
+      - evidenceKind
+      - evidenceRef
 
   Inside:
     is_a: Association
@@ -139,7 +139,7 @@ classes:
         range: Boundary
 
 slots:
-  boundary_kind:
+  boundaryKind:
     range: BoundaryKind
   inside:
     range: Inside
@@ -160,12 +160,12 @@ slots:
     inlined: true
     inlined_as_list: true
     description: Evidence for this edge (file path, package, deployment config, section).
-  evidence_kind:
+  evidenceKind:
     range: BoundaryEvidenceKind
-  evidence_ref:
+  evidenceRef:
     range: string
     description: The file path, package name, deployment resource or section id.
-  country_code:
+  countryCode:
     range: string
     pattern: "^([A-Z]{2}|unknown)$"
     close_mappings:
@@ -173,9 +173,9 @@ slots:
     description: >-
       ISO 3166-1 alpha-2 code of the country a region boundary is in, for example DE
       or IE, or unknown when the code shows that data leaves for another region but
-      not which country (then interview_question is required). Only on region
+      not which country (then interviewQuestion is required). Only on region
       boundaries. Uses the codes DPV's location extension uses (loc:DE).
-  cloud_region:
+  cloudRegion:
     range: string
     pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
     description: >-

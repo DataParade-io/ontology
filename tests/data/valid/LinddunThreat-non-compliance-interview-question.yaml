@@ -1,12 +1,12 @@
 # Synthetic.
 id: dp:example/threat/LinddunThreat-non-compliance-interview-question
-# A diagram-wide non-compliance threat: no applies_to, and an interview question.
-linddun_category: Nc
-threat_status: unknown
+# A diagram-wide non-compliance threat: no appliesTo, and an interview question.
+linddunCategory: Nc
+threatStatus: unknown
 source: derived
-produced_by_rules:
+producedByRules:
   - Nc-diagram-personal-data
-property_evidence:
-  - property_path: dataFlow[flow_0005].dataCategories
-    property_value: pd:EmailAddress
-interview_question: Is there a documented legal basis for each kind of personal data this system processes?
+propertyEvidence:
+  - propertyPath: dataFlow[flow_0005].dataCategories
+    propertyValue: pd:EmailAddress
+interviewQuestion: Is there a documented legal basis for each kind of personal data this system processes?

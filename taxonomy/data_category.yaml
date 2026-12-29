@@ -21,7 +21,7 @@ imports:
 
 enums:
   DataCategory:
-    description: Kind of data moving on a sends_data_to edge, as a DPV, DPV-PD or dpx concept.
+    description: Kind of data moving on a sendsDataTo edge, as a DPV, DPV-PD or dpx concept.
     permissible_values:
       "dpv:PersonalData":
         title: "Personal Data"

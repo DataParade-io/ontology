@@ -1,0 +1,4 @@
+# Synthetic. Invalid: ai is not a source. A model's proposal has source agent.
+source: ai
+assertedAt: "2026-01-01T10:00:00Z"
+asserts: dp:example/flow/flow_0002

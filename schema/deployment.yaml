@@ -41,7 +41,7 @@ classes:
       - Evidenced
     description: Nestable runtime node (physical, VM, Kubernetes, pod, execution environment).
     slots:
-      - node_kind
+      - nodeKind
       - contains
       - environment
     slot_usage:
@@ -55,9 +55,9 @@ classes:
       - Evidenced
     description: Supporting infrastructure (load balancer, DNS, firewall, …).
     slots:
-      - infrastructure_kind
+      - infrastructureKind
       - exposes
-      - routes_to
+      - routesTo
       - environment
 
   Instance:
@@ -68,13 +68,13 @@ classes:
     slots:
       - instantiates
       - environment
-      - deployed_on
-      - runs_on
+      - deployedOn
+      - runsOn
 
 slots:
-  node_kind:
+  nodeKind:
     range: DeploymentNodeKind
-  infrastructure_kind:
+  infrastructureKind:
     range: InfrastructureNodeKind
   environment:
     range: Environment
@@ -84,17 +84,17 @@ slots:
     any_of:
       - range: System
       - range: Container
-  deployed_on:
+  deployedOn:
     range: DeploymentNode
     description: Deployment node that hosts this Instance.
-  runs_on:
+  runsOn:
     range: DeploymentNode
     description: Alias of hosted-on when emphasizing runtime rather than placement.
   exposes:
     range: NamedThing
     multivalued: true
     description: Endpoints or nodes this infrastructure makes reachable.
-  routes_to:
+  routesTo:
     range: NamedThing
     multivalued: true
     description: Where this infrastructure forwards traffic.

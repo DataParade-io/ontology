@@ -1,7 +1,7 @@
 version: "0.1.0"
 entries:
   - id: dp:external/stripe
-    canonical_name: Stripe
+    canonicalName: Stripe
     category: payment_processor
     aliases:
       packages:
@@ -10,13 +10,13 @@ entries:
       hosts:
         - stripe.com
         - api.stripe.com
-      import_fragments:
+      importFragments:
         - stripe
       keys:
         - stripe
 
   - id: dp:external/braintree
-    canonical_name: Braintree
+    canonicalName: Braintree
     category: payment_processor
     aliases:
       packages:
@@ -24,14 +24,14 @@ entries:
       hosts:
         - braintreepayments.com
         - api.braintreepayments.com
-      import_fragments:
+      importFragments:
         - braintree
       keys:
         - braintree
         - api.braintreepayments.com
 
   - id: dp:external/adyen
-    canonical_name: Adyen
+    canonicalName: Adyen
     category: payment_processor
     aliases:
       packages:
@@ -39,14 +39,14 @@ entries:
       hosts:
         - adyen.com
         - checkout.adyen.com
-      import_fragments:
+      importFragments:
         - adyen
       keys:
         - adyen
         - checkout.adyen.com
 
   - id: dp:external/paypal
-    canonical_name: PayPal
+    canonicalName: PayPal
     category: payment_processor
     aliases:
       packages:
@@ -55,7 +55,7 @@ entries:
         - paypal.com
         - api.paypal.com
         - paypalobjects.com
-      import_fragments:
+      importFragments:
         - paypal
       keys:
         - paypal
@@ -63,20 +63,20 @@ entries:
         - paypalobjects.com
 
   - id: dp:external/sendgrid
-    canonical_name: SendGrid
+    canonicalName: SendGrid
     category: email_provider
     aliases:
       packages:
         - sendgrid
       hosts:
         - sendgrid.com
-      import_fragments:
+      importFragments:
         - sendgrid
       keys:
         - sendgrid
 
   - id: dp:external/twilio
-    canonical_name: Twilio
+    canonicalName: Twilio
     category: messaging
     aliases:
       packages:
@@ -84,13 +84,13 @@ entries:
       hosts:
         - twilio.com
         - api.twilio.com
-      import_fragments:
+      importFragments:
         - twilio
       keys:
         - twilio
 
   - id: dp:external/firebase
-    canonical_name: Firebase
+    canonicalName: Firebase
     category: saas_service
     aliases:
       packages:
@@ -100,13 +100,13 @@ entries:
         - firebase.com
         - firebase.google
         - firebasestorage.googleapis.com
-      import_fragments:
+      importFragments:
         - firebase
       keys:
         - firebase
 
   - id: dp:external/supabase
-    canonical_name: Supabase
+    canonicalName: Supabase
     category: saas_service
     aliases:
       packages:
@@ -117,7 +117,7 @@ entries:
       hosts:
         - supabase.co
         - supabase.com
-      import_fragments:
+      importFragments:
         - supabase
       keys:
         - supabase
@@ -125,7 +125,7 @@ entries:
         - supabase.com
 
   - id: dp:external/openai
-    canonical_name: OpenAI
+    canonicalName: OpenAI
     category: ai_provider
     aliases:
       packages:
@@ -133,13 +133,13 @@ entries:
       hosts:
         - openai.com
         - api.openai.com
-      import_fragments:
+      importFragments:
         - openai
       keys:
         - openai
 
   - id: dp:external/anthropic
-    canonical_name: Anthropic
+    canonicalName: Anthropic
     category: ai_provider
     aliases:
       packages:
@@ -148,7 +148,7 @@ entries:
       hosts:
         - anthropic.com
         - api.anthropic.com
-      import_fragments:
+      importFragments:
         - "@anthropic-ai/"
         - anthropic
       keys:
@@ -156,7 +156,7 @@ entries:
         - api.anthropic.com
 
   - id: dp:external/openrouter
-    canonical_name: OpenRouter
+    canonicalName: OpenRouter
     category: ai_provider
     aliases:
       packages:
@@ -165,7 +165,7 @@ entries:
       hosts:
         - openrouter.ai
         - openrouter.com
-      import_fragments:
+      importFragments:
         - openrouter
         - "@openrouter/"
       keys:
@@ -174,7 +174,7 @@ entries:
         - openrouter.com
 
   - id: dp:external/google_ai
-    canonical_name: Google AI
+    canonicalName: Google AI
     category: ai_provider
     aliases:
       packages:
@@ -186,7 +186,7 @@ entries:
         - generativelanguage.googleapis.com
         - aiplatform.googleapis.com
         - vertexai.googleapis.com
-      import_fragments:
+      importFragments:
         - "@google/genai"
         - "@google-cloud/vertexai"
         - vertexai
@@ -196,7 +196,7 @@ entries:
         - vertexai
 
   - id: dp:external/clipdrop
-    canonical_name: Clipdrop
+    canonicalName: Clipdrop
     category: ai_provider
     aliases:
       keys:
@@ -204,7 +204,7 @@ entries:
         - clipdrop-api.co
 
   - id: dp:external/thenextleg
-    canonical_name: The Next Leg
+    canonicalName: The Next Leg
     category: ai_provider
     aliases:
       keys:
@@ -212,7 +212,7 @@ entries:
         - thenextleg.io
 
   - id: dp:external/vectorizer
-    canonical_name: Vectorizer
+    canonicalName: Vectorizer
     category: ai_provider
     aliases:
       keys:
@@ -220,7 +220,7 @@ entries:
         - vectorizer.ai
 
   - id: dp:external/aws
-    canonical_name: Amazon Web Services
+    canonicalName: Amazon Web Services
     category: cloud_provider
     aliases:
       packages:
@@ -234,7 +234,7 @@ entries:
       hosts:
         - amazonaws.com
         - aws.amazon.com
-      import_fragments:
+      importFragments:
         - "@aws-sdk/"
         - boto3
         - aws-sdk
@@ -246,12 +246,12 @@ entries:
         - "@aws-sdk/"
 
   - id: dp:external/gcp
-    canonical_name: Google Cloud
+    canonicalName: Google Cloud
     category: cloud_provider
     aliases:
       packages:
         - "@google-cloud/"
-      import_fragments:
+      importFragments:
         - "@google-cloud/"
         - google-cloud
       keys:
@@ -260,19 +260,19 @@ entries:
         - google-cloud
 
   - id: dp:external/azure
-    canonical_name: Microsoft Azure
+    canonicalName: Microsoft Azure
     category: cloud_provider
     aliases:
       packages:
         - "@azure/"
-      import_fragments:
+      importFragments:
         - "@azure/"
       keys:
         - azure
         - "@azure/"
 
   - id: dp:external/google_auth
-    canonical_name: Google Sign-In
+    canonicalName: Google Sign-In
     category: auth_provider
     aliases:
       packages:
@@ -284,7 +284,7 @@ entries:
         - accounts.google.com
         - oauth2.googleapis.com
         - www.googleapis.com/oauth2
-      import_fragments:
+      importFragments:
         - google-auth-library
         - googleapis
       keys:
@@ -294,7 +294,7 @@ entries:
         - google-auth-library
 
   - id: dp:external/auth0
-    canonical_name: Auth0
+    canonicalName: Auth0
     category: auth_provider
     aliases:
       packages:
@@ -302,7 +302,7 @@ entries:
         - auth0/auth0-php
       hosts:
         - auth0.com
-      import_fragments:
+      importFragments:
         - "@auth0/"
         - auth0
       keys:
@@ -311,7 +311,7 @@ entries:
         - AUTH0_
 
   - id: dp:external/sentry
-    canonical_name: Sentry
+    canonicalName: Sentry
     category: monitoring
     aliases:
       packages:
@@ -321,7 +321,7 @@ entries:
       hosts:
         - sentry.io
         - ingest.sentry.io
-      import_fragments:
+      importFragments:
         - "@sentry/"
         - sentry
       keys:

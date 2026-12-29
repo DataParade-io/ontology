@@ -13,12 +13,12 @@ LINKML = shutil.which("linkml")
 
 EXPECTED_ERRORS = {
     "Boundary-region-no-location.yaml": "is not valid under any of the given schemas",
-    "Boundary-region-unknown-no-question.yaml": "'interview_question' is a required property",
-    "Boundary-region-question-known-country.yaml": "'unknown' was expected in /country_code",
+    "Boundary-region-unknown-no-question.yaml": "'interviewQuestion' is a required property",
+    "Boundary-region-question-known-country.yaml": "'unknown' was expected in /countryCode",
     "Boundary-region-lowercase-country.yaml": "does not match",
     "Boundary-region-alpha3-country.yaml": "does not match",
-    "Boundary-service-country-code.yaml": "'region' was expected in /boundary_kind",
-    "Boundary-service-cloud-region.yaml": "'region' was expected in /boundary_kind",
+    "Boundary-service-country-code.yaml": "'region' was expected in /boundaryKind",
+    "Boundary-service-cloud-region.yaml": "'region' was expected in /boundaryKind",
 }
 
 

@@ -30,7 +30,7 @@ classes:
     is_a: ProvenanceEntity
     description: >-
       The OWASP risk rating of one STRIDE Threat or LinddunThreat (rates). Each factor
-      slot holds a RiskFactorRating; an absent factor, or one without a factor_score,
+      slot holds a RiskFactorRating; an absent factor, or one without a factorScore,
       is unknown. The derived values (likelihood, impact, severity and their bounds)
       are written by the producer that computed them from the factors; the schema
       checks only that severity follows the OWASP matrix. A new rating of the same
@@ -39,148 +39,148 @@ classes:
       RiskFactorRating).
     slots:
       - rates
-      - threat_agent_skill_level
-      - threat_agent_motive
-      - threat_agent_opportunity
-      - threat_agent_size
-      - ease_of_discovery
-      - ease_of_exploit
-      - vulnerability_awareness
-      - intrusion_detection
-      - loss_of_confidentiality
-      - loss_of_integrity
-      - loss_of_availability
-      - loss_of_accountability
-      - financial_damage
-      - reputation_damage
-      - non_compliance_exposure
-      - privacy_violation
-      - likelihood_score
-      - likelihood_level
-      - impact_score
-      - impact_level
-      - impact_basis
+      - threatAgentSkillLevel
+      - threatAgentMotive
+      - threatAgentOpportunity
+      - threatAgentSize
+      - easeOfDiscovery
+      - easeOfExploit
+      - vulnerabilityAwareness
+      - intrusionDetection
+      - lossOfConfidentiality
+      - lossOfIntegrity
+      - lossOfAvailability
+      - lossOfAccountability
+      - financialDamage
+      - reputationDamage
+      - nonComplianceExposure
+      - privacyViolation
+      - likelihoodScore
+      - likelihoodLevel
+      - impactScore
+      - impactLevel
+      - impactBasis
       - severity
-      - severity_floor
-      - severity_ceiling
-      - was_generated_by
-      - generated_at_time
+      - severityFloor
+      - severityCeiling
+      - wasGeneratedBy
+      - generatedAtTime
     rules:
       # The OWASP overall risk severity matrix, one rule per cell.
       - description: Likelihood low and impact low give severity note.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: low}
-            impact_level: {equals_string: low}
+            likelihoodLevel: {equals_string: low}
+            impactLevel: {equals_string: low}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: note}
       - description: Likelihood medium and impact low give severity low.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: medium}
-            impact_level: {equals_string: low}
+            likelihoodLevel: {equals_string: medium}
+            impactLevel: {equals_string: low}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: low}
       - description: Likelihood high and impact low give severity medium.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: high}
-            impact_level: {equals_string: low}
+            likelihoodLevel: {equals_string: high}
+            impactLevel: {equals_string: low}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: medium}
       - description: Likelihood low and impact medium give severity low.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: low}
-            impact_level: {equals_string: medium}
+            likelihoodLevel: {equals_string: low}
+            impactLevel: {equals_string: medium}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: low}
       - description: Likelihood medium and impact medium give severity medium.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: medium}
-            impact_level: {equals_string: medium}
+            likelihoodLevel: {equals_string: medium}
+            impactLevel: {equals_string: medium}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: medium}
       - description: Likelihood high and impact medium give severity high.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: high}
-            impact_level: {equals_string: medium}
+            likelihoodLevel: {equals_string: high}
+            impactLevel: {equals_string: medium}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: high}
       - description: Likelihood low and impact high give severity medium.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: low}
-            impact_level: {equals_string: high}
+            likelihoodLevel: {equals_string: low}
+            impactLevel: {equals_string: high}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: medium}
       - description: Likelihood medium and impact high give severity high.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: medium}
-            impact_level: {equals_string: high}
+            likelihoodLevel: {equals_string: medium}
+            impactLevel: {equals_string: high}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: high}
       - description: Likelihood high and impact high give severity critical.
         preconditions:
           slot_conditions:
-            likelihood_level: {equals_string: high}
-            impact_level: {equals_string: high}
+            likelihoodLevel: {equals_string: high}
+            impactLevel: {equals_string: high}
         postconditions:
           slot_conditions:
             severity: {required: true, equals_string: critical}
       - description: An impact score says which impact factors it came from.
         preconditions:
           slot_conditions:
-            impact_score:
+            impactScore:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            impact_basis:
+            impactBasis:
               required: true
 
   RiskFactorRating:
     description: >-
       The score of one OWASP factor on one RiskRating, and where it came from. Which
-      factor it is is the slot that holds it. Without a factor_score the factor is
-      unknown; an unknown factor can carry the interview_question that would settle it
-      and its question_priority. A score a model proposed (factor_source agent) counts
+      factor it is is the slot that holds it. Without a factorScore the factor is
+      unknown; an unknown factor can carry the interviewQuestion that would settle it
+      and its questionPriority. A score a model proposed (factorSource agent) counts
       only after a person reviews it, as an agent Fact lands only after review.
       Extension point: DATAP-1061's hand-ranking orders these questions (the unknown
       factors an interview could ask), as the answer key of the interview ranking eval.
       Its levels are not in this schema; they will be a separate slot here, with its
-      own vocabulary, next to the computed question_priority, which it does not replace.
+      own vocabulary, next to the computed questionPriority, which it does not replace.
     slots:
-      - factor_score
-      - factor_source
-      - produced_by_rules
-      - answered_by
+      - factorScore
+      - factorSource
+      - producedByRules
+      - answeredBy
       - reviewer
-      - reviewed_at
-      - interview_question
-      - question_priority
+      - reviewedAt
+      - interviewQuestion
+      - questionPriority
     slot_usage:
       reviewer:
         description: >-
           The person who accepted an agent-proposed score. Must be a person, not an
-          agent. Required, with reviewed_at, when factor_source is agent.
-      reviewed_at:
+          agent. Required, with reviewedAt, when factorSource is agent.
+      reviewedAt:
         description: When reviewer accepted the score (paired with reviewer).
-      produced_by_rules:
+      producedByRules:
         description: >-
-          The scanner or derivation rules that set the score, when factor_source is
+          The scanner or derivation rules that set the score, when factorSource is
           scan or derived.
-      interview_question:
+      interviewQuestion:
         description: >-
           The question an interview asks to score this factor, for example who can
           reach the endpoint (threat agent size). Set while the factor is unknown, and
@@ -189,44 +189,42 @@ classes:
       - description: A known factor says where its score came from.
         preconditions:
           slot_conditions:
-            factor_score:
+            factorScore:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            factor_source:
+            factorSource:
               required: true
       - description: >-
           An agent-proposed score counts only after a person reviews it, as for an
-          agent Fact. ai is the deprecated alias of agent.
+          agent Fact.
         preconditions:
           slot_conditions:
-            factor_source:
-              equals_string_in:
-                - agent
-                - ai
+            factorSource:
+              equals_string: agent
         postconditions:
           slot_conditions:
             reviewer:
               required: true
-            reviewed_at:
+            reviewedAt:
               required: true
       - description: A factor scored from an interview cites the answer.
         preconditions:
           slot_conditions:
-            factor_source:
+            factorSource:
               equals_string: interview
         postconditions:
           slot_conditions:
-            answered_by:
+            answeredBy:
               required: true
       - description: Only an unknown factor has a question priority.
         preconditions:
           slot_conditions:
-            question_priority:
+            questionPriority:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            factor_score:
+            factorScore:
               value_presence: ABSENT
 
 slots:
@@ -238,7 +236,7 @@ slots:
       - range: LinddunThreat
 
   # Likelihood: threat agent factors. Values in brackets are the OWASP anchor scores.
-  threat_agent_skill_level:
+  threatAgentSkillLevel:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -246,14 +244,14 @@ slots:
       attackers are. Anchors: no technical skills (1), some technical skills (3),
       advanced computer user (5), network and programming skills (6), security
       penetration skills (9).
-  threat_agent_motive:
+  threatAgentMotive:
     range: RiskFactorRating
     inlined: true
     description: >-
       OWASP likelihood factor, threat agent motive: how motivated the attackers are to
       find and exploit the weakness. Anchors: low or no reward (1), possible reward (4),
       high reward (9).
-  threat_agent_opportunity:
+  threatAgentOpportunity:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -261,7 +259,7 @@ slots:
       attackers need. Anchors: full access or expensive resources required (0), special
       access or resources required (4), some access or resources required (7), no
       access or resources required (9).
-  threat_agent_size:
+  threatAgentSize:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -270,27 +268,27 @@ slots:
       (4), partners (5), authenticated users (6), anonymous Internet users (9).
 
   # Likelihood: vulnerability factors.
-  ease_of_discovery:
+  easeOfDiscovery:
     range: RiskFactorRating
     inlined: true
     description: >-
       OWASP likelihood factor, ease of discovery: how easy it is for the attackers to
       find the weakness. Anchors: practically impossible (1), difficult (3), easy (7),
       automated tools available (9).
-  ease_of_exploit:
+  easeOfExploit:
     range: RiskFactorRating
     inlined: true
     description: >-
       OWASP likelihood factor, ease of exploit: how easy it is for the attackers to
       exploit the weakness. Anchors: theoretical (1), difficult (3), easy (5),
       automated tools available (9).
-  vulnerability_awareness:
+  vulnerabilityAwareness:
     range: RiskFactorRating
     inlined: true
     description: >-
       OWASP likelihood factor, awareness: how well known the weakness is to the
       attackers. Anchors: unknown (1), hidden (4), obvious (6), public knowledge (9).
-  intrusion_detection:
+  intrusionDetection:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -299,7 +297,7 @@ slots:
       logged without review (8), not logged (9).
 
   # Impact: technical factors.
-  loss_of_confidentiality:
+  lossOfConfidentiality:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -307,7 +305,7 @@ slots:
       disclosed and how sensitive it is. Anchors: minimal non-sensitive data disclosed
       (2), minimal critical data disclosed (6), extensive non-sensitive data disclosed
       (6), extensive critical data disclosed (7), all data disclosed (9).
-  loss_of_integrity:
+  lossOfIntegrity:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -315,7 +313,7 @@ slots:
       corrupted and how badly. Anchors: minimal slightly corrupt data (1), minimal
       seriously corrupt data (3), extensive slightly corrupt data (5), extensive
       seriously corrupt data (7), all data totally corrupt (9).
-  loss_of_availability:
+  lossOfAvailability:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -324,7 +322,7 @@ slots:
       minimal primary services interrupted (5), extensive secondary services
       interrupted (5), extensive primary services interrupted (7), all services
       completely lost (9).
-  loss_of_accountability:
+  lossOfAccountability:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -333,21 +331,21 @@ slots:
       (7), completely anonymous (9).
 
   # Impact: business factors.
-  financial_damage:
+  financialDamage:
     range: RiskFactorRating
     inlined: true
     description: >-
       OWASP business impact factor, financial damage: how much money an exploit could
       cost. Anchors: less than the cost to fix the weakness (1), minor effect on annual
       profit (3), significant effect on annual profit (7), bankruptcy (9).
-  reputation_damage:
+  reputationDamage:
     range: RiskFactorRating
     inlined: true
     description: >-
       OWASP business impact factor, reputation damage: whether an exploit would harm
       the business's reputation. Anchors: minimal damage (1), loss of major accounts
       (4), loss of goodwill (5), brand damage (9).
-  non_compliance_exposure:
+  nonComplianceExposure:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -355,7 +353,7 @@ slots:
       contractual non-compliance an exploit introduces. Not the LINDDUN non-compliance
       (Nc) category, which is a kind of threat. Anchors: minor violation (2), clear
       violation (5), high profile violation (7).
-  privacy_violation:
+  privacyViolation:
     range: RiskFactorRating
     inlined: true
     description: >-
@@ -363,24 +361,24 @@ slots:
       could be disclosed. Anchors: one individual (3), hundreds of people (5),
       thousands of people (7), millions of people (9).
 
-  factor_score:
+  factorScore:
     range: integer
     minimum_value: 0
     maximum_value: 9
     description: >-
       The factor's OWASP score, 0 to 9. Absent means unknown: nobody has scored the
       factor yet. Unknown is not 0.
-  factor_source:
+  factorSource:
     range: FactSource
     description: >-
       Where the score came from: scan or derived when a rule set it from code or
-      diagram properties, interview when a person's answer set it (with answered_by),
+      diagram properties, interview when a person's answer set it (with answeredBy),
       review when a person set it directly, agent when a model proposed it (then
-      reviewer and reviewed_at are required). Required when factor_score is set.
-  answered_by:
+      reviewer and reviewedAt are required). Required when factorScore is set.
+  answeredBy:
     range: Answer
-    description: The interview answer that set the score. Required when factor_source is interview.
-  question_priority:
+    description: The interview answer that set the score. Required when factorSource is interview.
+  questionPriority:
     range: integer
     minimum_value: 0
     maximum_value: 4
@@ -389,55 +387,55 @@ slots:
       of OwaspSeverity (note, low, medium, high, critical): the largest number of steps
       between the severity with this factor scored 0 and with it scored 9, taken over
       every possible score (0 to 9) of the other unknown factors, with the rating's
-      impact_basis kept. 0 means no answer to this question can change the severity,
+      impactBasis kept. 0 means no answer to this question can change the severity,
       whatever the other answers are. Computed by the producer; higher is more worth
       asking. Only on unknown factors. Not a hand-ranking (DATAP-1061). With OWASP's
       plain means one factor moves its group's mean by at most 9/4, which crosses at
       most one level boundary, so the value is 0 or 1; the range allows up to 4 so that
       weighted factors would still fit.
 
-  likelihood_score:
+  likelihoodScore:
     range: float
     minimum_value: 0
     maximum_value: 9
     description: >-
       Mean of the eight likelihood factor scores. Present only when all eight are known.
-  likelihood_level:
+  likelihoodLevel:
     range: OwaspLevel
     description: >-
       Level of the likelihood: low below 3, medium below 6, high from 6. Present when it
-      is determined: when likelihood_score is, or when every possible score of the
+      is determined: when likelihoodScore is, or when every possible score of the
       unknown likelihood factors gives the same level.
-  impact_score:
+  impactScore:
     range: float
     minimum_value: 0
     maximum_value: 9
     description: >-
-      Mean of the four impact factor scores named by impact_basis (technical or
+      Mean of the four impact factor scores named by impactBasis (technical or
       business). Present only when those four are known.
-  impact_level:
+  impactLevel:
     range: OwaspLevel
     description: >-
       Level of the impact: low below 3, medium below 6, high from 6. Present when it is
-      determined, as for likelihood_level.
-  impact_basis:
+      determined, as for likelihoodLevel.
+  impactBasis:
     range: ImpactBasis
     description: >-
       Which impact factors the impact uses: business when the four business factors
-      are known, otherwise technical, as OWASP recommends. Required with impact_score.
+      are known, otherwise technical, as OWASP recommends. Required with impactScore.
   severity:
     range: OwaspSeverity
     description: >-
-      Overall risk severity from the OWASP matrix of likelihood_level and impact_level.
+      Overall risk severity from the OWASP matrix of likelihoodLevel and impactLevel.
       Present when both levels are present, and then required to follow the matrix.
-      Absent while unknown factors could still change it; see severity_floor and
-      severity_ceiling.
-  severity_floor:
+      Absent while unknown factors could still change it; see severityFloor and
+      severityCeiling.
+  severityFloor:
     range: OwaspSeverity
     description: >-
       The severity if every unknown factor scored 0: the least severe the threat can be
       once all factors are known. Equal to severity when severity is present.
-  severity_ceiling:
+  severityCeiling:
     range: OwaspSeverity
     description: >-
       The severity if every unknown factor scored 9: the most severe the threat can be

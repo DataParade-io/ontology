@@ -2,10 +2,10 @@
 id: dp:example/wa/assessment/idle-scale-down
 pillar: sustainability
 practice: dp:wa/scale_down_idle
-assessment_status: gap
+assessmentStatus: gap
 source: agent
-was_derived_from:
+wasDerivedFrom:
   - dp:example/scan-fact/staging-always-on
 reviewer: person:example-reviewer
-reviewed_at: "2026-01-03T09:00:00Z"
-was_generated_by: dp:agent-session/example-0004
+reviewedAt: "2026-01-03T09:00:00Z"
+wasGeneratedBy: dp:agent-session/example-0004
