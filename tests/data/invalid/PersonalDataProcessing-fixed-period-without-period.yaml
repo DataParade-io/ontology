@@ -1,2 +1,2 @@
 # Synthetic. Invalid: a fixed retention period states the period.
-retention_duration: fixed_period
+retentionDuration: fixed_period

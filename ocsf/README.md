@@ -10,7 +10,7 @@
 
 | Record kind | OCSF category | `class_uid` | Role |
 | --- | --- | --- | --- |
-| **Architecture Discovery** (this extension) | Architecture (`9001`) | `900101` | A Fact: sourced graph-fact assertion (`scan` \| `cloud` \| `derived` \| `agent` \| `interview` \| `review`; `ai` is a deprecated alias of `agent`) |
+| **Architecture Discovery** (this extension) | Architecture (`9001`) | `900101` | A Fact: sourced graph-fact assertion (`scan` \| `cloud` \| `derived` \| `agent` \| `interview` \| `review`) |
 | **Finding** (OCSF native) | Findings (`2`) | `2002`–`2008`, … | Security-event / posture observation |
 
 **Fact ≠ Finding.** Same interchange envelope; different class/category and semantics.
@@ -51,16 +51,16 @@ Wire record = OCSF envelope + `dataparade` extension object (validated by `ocsf-
 
 ### `dataparade` extension object (required)
 
-Aligns 1:1 with LinkML `Fact` (`schema/core.yaml`).
+Carries the LinkML `Fact` (`schema/core.yaml`). OCSF uses snake_case, so the field names here are snake_case and stay as they are: the wire field `asserted_at` is the property `assertedAt`. A value that names an ontology property (`asserted_slot`) uses the property's camelCase name.
 
 | Field | Required | Rule |
 | --- | --- | --- |
 | `record_kind` | yes | `"discovery"` (wire name kept; the record is a Fact) |
 | `ontology_version` | yes | The ontology release the record was written for. The schema requires the version of the release it ships in, so validate a record against the schema at the tag it names (`v<ontology_version>`) |
-| `source` | yes | `FactSource`: `scan` \| `cloud` \| `derived` \| `agent` \| `interview` \| `review`, or the deprecated `ai` (read as `agent`) — **immutable** after create |
+| `source` | yes | `FactSource`: `scan` \| `cloud` \| `derived` \| `agent` \| `interview` \| `review` — **immutable** after create |
 | `asserted_at` | yes | ISO-8601 datetime |
 | `asserts` | yes | URI of asserted entity/association (`dp:…`) |
-| `asserted_slot` | when slot fill | e.g. `actor_kind`, `data_categories`, `purpose`, `in_scope` |
+| `asserted_slot` | when slot fill | The ontology property the Fact sets, by its camelCase name, e.g. `dataCategories`, `purpose`, `inScope` |
 | `asserted_value` | when `asserted_slot` | Ontology-shaped value (enum token or JSON list string) |
 | `eligible_shape` | interview A0 | `D2` \| `D4` \| `D7` \| `D8` when from interview land |
 | `raw_evidence_ref` | interview land | Unedited transcript/notes pointer, or the agent's cited code locations (recommended for agent) |
@@ -79,7 +79,7 @@ Conditional requirements in the schema: `source: interview` needs `raw_evidence_
 
 1. **Primary (resource identity):** OCSF Finding `resources[].uid` (ARN or stable id) resolves to graph entity URI (`dp:scan/entity/cmp_*`, `flow_*`, deployed resource) via entity-resolution / catalog. Match Facts where `asserts` equals or subsumes that entity URI.
 2. **Secondary (explicit back-link):** Finding may carry `unmapped.dataparade.related_discovery_ids[]` (optional). A Fact may carry `related_resource_refs[]` (optional). Either direction is valid; at least one side required for automated fusion — never invent joins.
-3. **Scan wins identity:** When a `source=scan` Fact and a Fact from another source (`interview`, `agent`, `ai`, `cloud`) conflict on the identity of the same `asserts`, **scan-backed identity wins**; the other records do not overwrite — escalate or `supersedes` with human ticket.
+3. **Scan wins identity:** When a `source=scan` Fact and a Fact from another source (`interview`, `agent`, `cloud`) conflict on the identity of the same `asserts`, **scan-backed identity wins**; the other records do not overwrite — escalate or `supersedes` with human ticket.
 4. **Distinct classes:** Never map a Finding `class_uid` in category `2` to a Fact record. Never emit `class_uid` `900101` for security events.
 
 ## Store / interchange

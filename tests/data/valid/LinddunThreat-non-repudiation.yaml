@@ -1,14 +1,14 @@
 # Synthetic.
 id: dp:example/threat/LinddunThreat-non-repudiation
-applies_to: dp:example/flow/flow_0004
-element_shape: data_flow
-linddun_category: Nr
-threat_status: open
+appliesTo: dp:example/flow/flow_0004
+elementShape: data_flow
+linddunCategory: Nr
+threatStatus: open
 source: derived
-produced_by_rules:
+producedByRules:
   - Nr-flow-sensitive-audit-indefinite
-property_evidence:
-  - property_path: flow.privacy.dataCategories
-    property_value: health_data
-  - property_path: flow.security.auditLogging
-    property_value: "true"
+propertyEvidence:
+  - propertyPath: flow.privacy.dataCategories
+    propertyValue: health_data
+  - propertyPath: flow.security.auditLogging
+    propertyValue: "true"

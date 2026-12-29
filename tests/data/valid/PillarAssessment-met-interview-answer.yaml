@@ -2,12 +2,12 @@
 id: dp:example/wa/assessment/recovery-objectives
 pillar: reliability
 practice: dp:wa/recovery_objectives
-slot_template: wa_rel_recovery_time_objective
-assessment_status: met
+slotTemplate: wa_rel_recovery_time_objective
+assessmentStatus: met
 source: interview
-was_derived_from:
+wasDerivedFrom:
   - dp:example/answer/rto-answer
   - dp:example/answer/rpo-answer
 reviewer: person:example-reviewer
-reviewed_at: "2026-01-02T10:30:00Z"
+reviewedAt: "2026-01-02T10:30:00Z"
 description: RTO of four hours and RPO of fifteen minutes, set by the business owner.

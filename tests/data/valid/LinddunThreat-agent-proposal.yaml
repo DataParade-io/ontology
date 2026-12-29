@@ -1,9 +1,9 @@
 # Synthetic.
 id: dp:example/threat/LinddunThreat-agent-proposal
 # A coding agent's proposal: no rule, status unknown until someone triages it.
-applies_to: dp:example/flow/flow_0003
-element_shape: data_flow
-linddun_category: L
-threat_status: unknown
+appliesTo: dp:example/flow/flow_0003
+elementShape: data_flow
+linddunCategory: L
+threatStatus: unknown
 source: agent
-was_generated_by: dp:agent-session/example-0001
+wasGeneratedBy: dp:agent-session/example-0001

@@ -1,5 +1,5 @@
-# Synthetic. Invalid: control_kind comes from the ControlKind vocabulary.
+# Synthetic. Invalid: controlKind comes from the ControlKind vocabulary.
 id: dp:example/control/firewall
 name: Firewall
-control_kind: firewall
-implementation_status: implemented
+controlKind: firewall
+implementationStatus: implemented

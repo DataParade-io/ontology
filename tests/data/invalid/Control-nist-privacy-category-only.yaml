@@ -2,8 +2,8 @@
 # category id such as CT.DM.
 id: dp:example/control/deletion
 name: Account deletion on request
-control_kind: data_subject_access
-implementation_status: planned
-framework_mappings:
+controlKind: data_subject_access
+implementationStatus: planned
+frameworkMappings:
   - framework: nist_privacy_framework_1_1
     criterion: CT.DM

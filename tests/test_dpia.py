@@ -32,9 +32,8 @@ VOCABULARIES = {
     "slot_status.yaml": "SlotStatus",
 }
 
-# The DataParade app's options (docs/technical-docs/node-entities/DATA_FLOW_PROPERTY_MODEL.md in
-# DataParade-io/dataparade). Each is a value or an alias of one; "other" is left out on purpose.
-APP_VALUES = {
+# Names in use outside the ontology. Each is a value or an alias of one.
+NAMES_IN_USE = {
     "LawfulBasis": [
         "consent", "legitimate_interest", "contractual_necessity", "legal_obligation", "vital_interest", "public_interest",
     ],
@@ -51,30 +50,30 @@ APP_VALUES = {
 # Ontology slots that hold each DPIA slot's value, and the class they are on.
 DPIA_SLOT_TARGETS = {
     "purpose": ("SendsDataTo", ["purpose"]),
-    "data_categories": ("SendsDataTo", ["data_categories"]),
-    "data_subject_categories": ("SendsDataTo", ["data_subject_categories"]),
-    "lawful_basis": ("SendsDataTo", ["lawful_basis"]),
-    "special_category_condition": ("SendsDataTo", ["special_category_condition"]),
-    "retention": ("SendsDataTo", ["retention_duration", "retention_period", "retention_trigger", "retention_policy"]),
-    "transfer": ("SendsDataTo", ["third_country", "transfer_mechanism"]),
+    "dataCategories": ("SendsDataTo", ["dataCategories"]),
+    "dataSubjectCategories": ("SendsDataTo", ["dataSubjectCategories"]),
+    "lawfulBasis": ("SendsDataTo", ["lawfulBasis"]),
+    "specialCategoryCondition": ("SendsDataTo", ["specialCategoryCondition"]),
+    "retention": ("SendsDataTo", ["retentionDuration", "retentionPeriod", "retentionTrigger", "retentionPolicy"]),
+    "transfer": ("SendsDataTo", ["thirdCountry", "transferMechanism"]),
     "recipients": ("Dpia", ["recipients"]),
-    "necessity": ("Dpia", ["necessity_assessment", "necessity_justification"]),
+    "necessity": ("Dpia", ["necessityAssessment", "necessityJustification"]),
     "risks": ("Dpia", ["risks"]),
     "mitigations": ("Dpia", ["mitigations"]),
 }
 
 INVALID_REASONS = {
-    "DpiaSlot-unknown-no-question.yaml": "'interview_question' is a required property",
-    "DpiaSlot-answered-with-question.yaml": "'unknown' was expected in /slot_status",
-    "DpiaSlot-answered-without-facts.yaml": "'asserted_by' is a required property",
+    "DpiaSlot-unknown-no-question.yaml": "'interviewQuestion' is a required property",
+    "DpiaSlot-answered-with-question.yaml": "'unknown' was expected in /slotStatus",
+    "DpiaSlot-answered-without-facts.yaml": "'assertedBy' is a required property",
     "DpiaSlot-known-status.yaml": "'known' is not one of",
     "DpiaSlot-slot-name.yaml": "'legal_basis' is not one of",
     "Dpia-without-assesses.yaml": "'assesses' is a required property",
     "Mitigation-without-description.yaml": "'description' is a required property",
     "Recipient-without-recipient.yaml": "'recipient' is a required property",
-    "PersonalDataProcessing-fixed-period-without-period.yaml": "'retention_period' is a required property",
-    "PersonalDataProcessing-until-event-without-trigger.yaml": "'retention_trigger' is a required property",
-    "PersonalDataProcessing-mechanism-without-country.yaml": "'third_country' is a required property",
+    "PersonalDataProcessing-fixed-period-without-period.yaml": "'retentionPeriod' is a required property",
+    "PersonalDataProcessing-until-event-without-trigger.yaml": "'retentionTrigger' is a required property",
+    "PersonalDataProcessing-mechanism-without-country.yaml": "'thirdCountry' is a required property",
     "PersonalDataProcessing-retention-period-text.yaml": "'90 days' does not match",
     "PersonalDataProcessing-third-country-name.yaml": "'United States' does not match",
     "PersonalDataProcessing-lawful-basis-app-value.yaml": "'contractual_necessity' is not one of",
@@ -104,14 +103,14 @@ class DpiaVocabularyTest(unittest.TestCase):
         meanings = [pv["meaning"] for pv in values("special_category_condition.yaml", "SpecialCategoryCondition").values()]
         self.assertEqual(meanings, [f"eu-gdpr:A9-2-{p}" for p in "abcdefghij"])
 
-    def test_app_values_are_values_or_aliases(self):
+    def test_names_in_use_are_values_or_aliases(self):
         files = {enum: file for file, enum in VOCABULARIES.items()}
-        for enum, app_values in APP_VALUES.items():
+        for enum, names in NAMES_IN_USE.items():
             terms = values(files[enum], enum)
             known = set(terms) | {alias for pv in terms.values() for alias in (pv or {}).get("aliases", [])}
-            for app_value in app_values:
-                with self.subTest(enum=enum, app_value=app_value):
-                    self.assertIn(app_value, known)
+            for name in names:
+                with self.subTest(enum=enum, name=name):
+                    self.assertIn(name, known)
 
     def test_aliases_are_unique_and_not_terms(self):
         for file, enum in VOCABULARIES.items():
@@ -162,9 +161,9 @@ class DpiaSchemaTest(unittest.TestCase):
                     self.assertIn(slot, names[name]["description"])
 
     def test_interview_question_is_the_linddun_slot(self):
-        self.assertNotIn("interview_question", DPIA.get("slots", {}))
-        self.assertEqual(self.view.get_slot("interview_question").from_schema, "https://w3id.org/dataparade/ontology/threat")
-        self.assertIn("interview_question", self.view.class_slots("DpiaSlot"))
+        self.assertNotIn("interviewQuestion", DPIA.get("slots", {}))
+        self.assertEqual(self.view.get_slot("interviewQuestion").from_schema, "https://w3id.org/dataparade/ontology/threat")
+        self.assertIn("interviewQuestion", self.view.class_slots("DpiaSlot"))
 
     def test_dpia_slot_rules(self):
         rules = DPIA["classes"]["DpiaSlot"]["rules"]
@@ -172,9 +171,9 @@ class DpiaSchemaTest(unittest.TestCase):
         for rule in rules:
             ((slot, condition),) = rule["preconditions"]["slot_conditions"].items()
             by_pre[(slot, condition.get("equals_string", condition.get("value_presence")))] = rule["postconditions"]["slot_conditions"]
-        self.assertTrue(by_pre[("slot_status", "unknown")]["interview_question"]["required"])
-        self.assertEqual(by_pre[("interview_question", "PRESENT")]["slot_status"]["equals_string"], "unknown")
-        self.assertTrue(by_pre[("slot_status", "answered")]["asserted_by"]["required"])
+        self.assertTrue(by_pre[("slotStatus", "unknown")]["interviewQuestion"]["required"])
+        self.assertEqual(by_pre[("interviewQuestion", "PRESENT")]["slotStatus"]["equals_string"], "unknown")
+        self.assertTrue(by_pre[("slotStatus", "answered")]["assertedBy"]["required"])
 
     def test_risks_and_mitigations_cite_stride_and_linddun_threat_records(self):
         self.assertEqual(self.view.get_slot("risks").range, "uriorcurie")
@@ -196,14 +195,14 @@ class DpiaSchemaTest(unittest.TestCase):
         records = []
         for path in (DATA / "valid").glob("Dpia*-*.yaml"):
             record = yaml.safe_load(path.read_text())
-            records += record.get("dpia_slots", [record] if "slot_status" in record else [])
-        statuses = {r["slot_status"] for r in records}
+            records += record.get("dpiaSlots", [record] if "slotStatus" in record else [])
+        statuses = {r["slotStatus"] for r in records}
         self.assertEqual(statuses, {"unknown", "answered", "not_applicable"})
         for record in records:
             with self.subTest(record=record):
-                self.assertEqual("interview_question" in record, record["slot_status"] == "unknown")
-                if record["slot_status"] == "answered":
-                    self.assertTrue(record["asserted_by"])
+                self.assertEqual("interviewQuestion" in record, record["slotStatus"] == "unknown")
+                if record["slotStatus"] == "answered":
+                    self.assertTrue(record["assertedBy"])
 
 
 @unittest.skipUnless(LINKML, "linkml CLI not installed (pip install -r requirements.txt)")

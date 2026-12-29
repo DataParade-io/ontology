@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "uid": 9001,
   "caption": "DataParade architecture and privacy graph Facts",
-  "description": "OCSF extension for DataParade Fact records (named Discovery before ontology 0.9.0) — sourced graph-fact assertions distinct from OCSF Finding security events. The extension, class and record_kind names keep the word discovery for existing consumers.",
+  "description": "OCSF extension for DataParade Fact records — sourced graph-fact assertions distinct from OCSF Finding security events. The extension, class and record_kind names keep the word discovery for existing consumers.",
   "extends": "base",
   "ocsf_base_version": "1.7.0",
   "linkml_ontology_version": "0.10.0",
@@ -40,7 +40,7 @@
       "attributes": {
         "record_kind": { "type": "string_t", "enum": ["discovery"] },
         "ontology_version": { "type": "string_t" },
-        "source": { "type": "string_t", "enum": ["scan", "cloud", "derived", "agent", "ai", "interview", "review"], "description": "LinkML FactSource; ai is a deprecated alias of agent." },
+        "source": { "type": "string_t", "enum": ["scan", "cloud", "derived", "agent", "interview", "review"], "description": "LinkML FactSource." },
         "asserted_at": { "type": "timestamp_t" },
         "asserts": { "type": "string_t" },
         "asserted_slot": { "type": "string_t" },
@@ -62,6 +62,6 @@
     "primary": "Finding.resources[].uid resolves to Fact.asserts via entity resolution",
     "secondary_finding": "Finding.unmapped.dataparade.related_discovery_ids[]",
     "secondary_discovery": "dataparade.related_resource_refs[]",
-    "conflict_rule": "scan wins identity; interview and agent (or ai) do not overwrite scan-backed asserts+slot"
+    "conflict_rule": "scan wins identity; interview and agent do not overwrite scan-backed asserts+slot"
   }
 }

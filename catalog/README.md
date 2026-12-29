@@ -18,9 +18,9 @@ Validated against `../schema/catalog.yaml` in CI.
 Each `entries[]` row has:
 
 - `id` — stable URI for the canonical `ExternalSystem` (e.g. `dp:external/stripe`)
-- `canonical_name` — display label for landscape/context diagrams
+- `canonicalName` — display label for landscape/context diagrams
 - `category` — `ExternalSystemCategory` from `../taxonomy/external_system_category.yaml`
-- `aliases` — `packages`, `hosts`, `import_fragments`, `keys` (at least one list non-empty)
+- `aliases` — `packages`, `hosts`, `importFragments`, `keys` (at least one list non-empty)
 
 Ingest resolves any alias hit to `id`. Instance graphs may still attach customer-specific aliases in closed intelligence.
 

@@ -1,3 +1,210 @@
+# 1.0.0 — DATAP-1108 (unreleased)
+
+Breaking: every property name is camelCase ([DATAP-1108](https://dataparade.atlassian.net/browse/DATAP-1108)). There are no aliases for the old names. Read [docs/migrations/1.0.0.md](docs/migrations/1.0.0.md) first.
+
+### Changed
+
+- Every property name with more than one word is camelCase. The table below lists each one. A value that names a property changes too: `assertedSlot`, `slotName` and the `DpiaSlotName` values `dataCategories`, `dataSubjectCategories`, `lawfulBasis` and `specialCategoryCondition`.
+- `purpose` is a list, also when there is one purpose.
+- `dataActions` is on assets and third parties only. It was on every `NamedThing`.
+- The reference docs have a folder each for classes, slots, enums and types, because `boundaryKind` and `BoundaryKind` are the same file name on a file system that ignores case. Links to pages under `docs/reference/ontology/` change.
+- `FactSource` on the OCSF wire has no `ai` either. The OCSF field names do not change.
+
+### Added
+
+- `System`, `Container` and `Component` take `dataCategories`, `purpose`, `dataSubjectCategories` and `retentionPeriod`. `ExternalSystem` takes `dataCategories`, `purpose`, `lawfulBasis` and `retentionPeriod`. `Actor` takes `purpose`.
+- A `retentionPeriod` without a `retentionDuration` means a fixed period.
+
+### Removed
+
+| Removed | Was | Use |
+| --- | --- | --- |
+| `Discovery` | deprecated class | `Fact` |
+| `ai` | deprecated `FactSource` value | `agent` |
+| `AnswerSource` | deprecated enum | `FactSource` |
+| `discovery_source` | deprecated property | `factSource` |
+| `answer_source` | deprecated property | `source` |
+| `was_revision_of` | deprecated property | `supersedes` |
+
+### Renamed properties
+
+| Old name | New name |
+| --- | --- |
+| `about_question` | `aboutQuestion` |
+| `accepted_proposal` | `acceptedProposal` |
+| `ai_inference` | `aiInference` |
+| `answer_action` | `answerAction` |
+| `answer_id` | `answerId` |
+| `answer_part` | `answerPart` |
+| `answer_targets` | `answerTargets` |
+| `answered_by` | `answeredBy` |
+| `answers_question` | `answersQuestion` |
+| `applies_to` | `appliesTo` |
+| `ask_priority` | `askPriority` |
+| `ask_priority_band` | `askPriorityBand` |
+| `asserted_at` | `assertedAt` |
+| `asserted_by` | `assertedBy` |
+| `asserted_slot` | `assertedSlot` |
+| `asserted_value` | `assertedValue` |
+| `assessment_status` | `assessmentStatus` |
+| `boundary_kind` | `boundaryKind` |
+| `brief_sha` | `briefSha` |
+| `canonical_name` | `canonicalName` |
+| `catalog_hash` | `catalogHash` |
+| `cli_version` | `cliVersion` |
+| `cloud_framework` | `cloudFramework` |
+| `cloud_region` | `cloudRegion` |
+| `commit_sha` | `commitSha` |
+| `component_type` | `componentType` |
+| `config_hash` | `configHash` |
+| `container_kind` | `containerKind` |
+| `control_evidence` | `controlEvidence` |
+| `control_family` | `controlFamily` |
+| `control_id` | `controlId` |
+| `control_kind` | `controlKind` |
+| `country_code` | `countryCode` |
+| `created_at` | `createdAt` |
+| `data_actions` | `dataActions` |
+| `data_categories` | `dataCategories` |
+| `data_subject_categories` | `dataSubjectCategories` |
+| `deployed_on` | `deployedOn` |
+| `dfd3_shape` | `dfd3Shape` |
+| `dpia_slot` | `dpiaSlot` |
+| `dpia_slots` | `dpiaSlots` |
+| `ease_of_discovery` | `easeOfDiscovery` |
+| `ease_of_exploit` | `easeOfExploit` |
+| `edited_from_proposal` | `editedFromProposal` |
+| `element_shape` | `elementShape` |
+| `end_line` | `endLine` |
+| `ended_at_time` | `endedAtTime` |
+| `event_actor` | `eventActor` |
+| `event_answers` | `eventAnswers` |
+| `event_kind` | `eventKind` |
+| `event_proposal` | `eventProposal` |
+| `evidence_channel` | `evidenceChannel` |
+| `evidence_kind` | `evidenceKind` |
+| `evidence_ref` | `evidenceRef` |
+| `fact_id` | `factId` |
+| `fact_source` | `factSource` |
+| `factor_score` | `factorScore` |
+| `factor_source` | `factorSource` |
+| `file_path` | `filePath` |
+| `financial_damage` | `financialDamage` |
+| `finding_refs` | `findingRefs` |
+| `flow_type` | `flowType` |
+| `framework_mappings` | `frameworkMappings` |
+| `framework_refs` | `frameworkRefs` |
+| `generated_at_time` | `generatedAtTime` |
+| `git_branch` | `gitBranch` |
+| `had_plan` | `hadPlan` |
+| `has_data` | `hasData` |
+| `identity_key` | `identityKey` |
+| `impact_basis` | `impactBasis` |
+| `impact_level` | `impactLevel` |
+| `impact_score` | `impactScore` |
+| `implementation_status` | `implementationStatus` |
+| `import_fragments` | `importFragments` |
+| `in_portfolio` | `inPortfolio` |
+| `in_revision` | `inRevision` |
+| `in_scope` | `inScope` |
+| `infrastructure_kind` | `infrastructureKind` |
+| `interacts_with` | `interactsWith` |
+| `interview_question` | `interviewQuestion` |
+| `intrusion_detection` | `intrusionDetection` |
+| `lawful_basis` | `lawfulBasis` |
+| `likelihood_level` | `likelihoodLevel` |
+| `likelihood_score` | `likelihoodScore` |
+| `linddun_categories` | `linddunCategories` |
+| `linddun_category` | `linddunCategory` |
+| `loss_of_accountability` | `lossOfAccountability` |
+| `loss_of_availability` | `lossOfAvailability` |
+| `loss_of_confidentiality` | `lossOfConfidentiality` |
+| `loss_of_integrity` | `lossOfIntegrity` |
+| `mapping_relation` | `mappingRelation` |
+| `mcp_client` | `mcpClient` |
+| `measure_type` | `measureType` |
+| `mitigated_by` | `mitigatedBy` |
+| `necessity_assessment` | `necessityAssessment` |
+| `necessity_justification` | `necessityJustification` |
+| `node_kind` | `nodeKind` |
+| `non_compliance_exposure` | `nonComplianceExposure` |
+| `occurrence_count` | `occurrenceCount` |
+| `ocsf_category` | `ocsfCategory` |
+| `ocsf_class_uid` | `ocsfClassUid` |
+| `on_behalf_of` | `onBehalfOf` |
+| `pack_version` | `packVersion` |
+| `part_id` | `partId` |
+| `part_text` | `partText` |
+| `privacy_violation` | `privacyViolation` |
+| `produced_by_rules` | `producedByRules` |
+| `project_name` | `projectName` |
+| `property_evidence` | `propertyEvidence` |
+| `property_path` | `propertyPath` |
+| `property_value` | `propertyValue` |
+| `proposal_status` | `proposalStatus` |
+| `proposed_at` | `proposedAt` |
+| `proposed_by` | `proposedBy` |
+| `proposed_value` | `proposedValue` |
+| `provenance_method` | `provenanceMethod` |
+| `qualified_association` | `qualifiedAssociation` |
+| `question_key` | `questionKey` |
+| `question_kind` | `questionKind` |
+| `question_parts` | `questionParts` |
+| `question_priority` | `questionPriority` |
+| `question_status` | `questionStatus` |
+| `raised_by_source` | `raisedBySource` |
+| `raw_evidence_ref` | `rawEvidenceRef` |
+| `recipient_role` | `recipientRole` |
+| `refer_kind` | `referKind` |
+| `reputation_damage` | `reputationDamage` |
+| `retention_duration` | `retentionDuration` |
+| `retention_period` | `retentionPeriod` |
+| `retention_policy` | `retentionPolicy` |
+| `retention_trigger` | `retentionTrigger` |
+| `reviewed_at` | `reviewedAt` |
+| `root_commit_sha` | `rootCommitSha` |
+| `routes_to` | `routesTo` |
+| `runs_on` | `runsOn` |
+| `scan_root` | `scanRoot` |
+| `scanner_commit` | `scannerCommit` |
+| `scanner_control_ids` | `scannerControlIds` |
+| `scanner_version` | `scannerVersion` |
+| `sends_data_to` | `sendsDataTo` |
+| `severity_ceiling` | `severityCeiling` |
+| `severity_floor` | `severityFloor` |
+| `skill_sha` | `skillSha` |
+| `slot_name` | `slotName` |
+| `slot_status` | `slotStatus` |
+| `slot_target` | `slotTarget` |
+| `slot_template` | `slotTemplate` |
+| `slot_templates` | `slotTemplates` |
+| `special_category_condition` | `specialCategoryCondition` |
+| `start_line` | `startLine` |
+| `started_at_time` | `startedAtTime` |
+| `status_rule` | `statusRule` |
+| `stride_categories` | `strideCategories` |
+| `stride_category` | `strideCategory` |
+| `structure_graph` | `structureGraph` |
+| `sub_type` | `subType` |
+| `target_scope` | `targetScope` |
+| `third_country` | `thirdCountry` |
+| `threat_agent_motive` | `threatAgentMotive` |
+| `threat_agent_opportunity` | `threatAgentOpportunity` |
+| `threat_agent_size` | `threatAgentSize` |
+| `threat_agent_skill_level` | `threatAgentSkillLevel` |
+| `threat_status` | `threatStatus` |
+| `transfer_mechanism` | `transferMechanism` |
+| `triage_status` | `triageStatus` |
+| `value_enum` | `valueEnum` |
+| `value_kind` | `valueKind` |
+| `value_when_proposed` | `valueWhenProposed` |
+| `vulnerability_awareness` | `vulnerabilityAwareness` |
+| `was_associated_with` | `wasAssociatedWith` |
+| `was_attributed_to` | `wasAttributedTo` |
+| `was_derived_from` | `wasDerivedFrom` |
+| `was_generated_by` | `wasGeneratedBy` |
+| `was_informed_by` | `wasInformedBy` |
+
 # [0.10.0](https://github.com/DataParade-io/ontology/compare/v0.9.0...v0.10.0) (2026-12-21)
 
 

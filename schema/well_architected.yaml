@@ -53,14 +53,14 @@ classes:
       - PillarScoped
     description: >-
       A cloud-neutral best practice that belongs to one pillar, for example "define recovery
-      objectives for downtime and data loss". framework_refs maps it to the matching best
+      objectives for downtime and data loss". frameworkRefs maps it to the matching best
       practices of the cloud frameworks. Interview slots cite the practices their answers
       are evidence for, and a PillarAssessment says whether the workload follows one.
     slots:
       - id
       - label
       - description
-      - framework_refs
+      - frameworkRefs
     slot_usage:
       label:
         required: true
@@ -71,7 +71,7 @@ classes:
       maps to, for example aws REL13-BP01 or azure RE:04. A reference, not a definition: the
       cloud's own wording and numbering can change.
     slots:
-      - cloud_framework
+      - cloudFramework
       - reference
 
   PillarSlotTemplate:
@@ -84,7 +84,7 @@ classes:
       with wa_ and the code of its pillar (ops, sec, rel, perf, cost, sus), for example
       wa_rel_recovery_time_objective; a slot that asks for an existing shared ontology slot,
       such as purpose, keeps that slot's name. An answer lands as a Fact with that
-      asserted_slot.
+      assertedSlot.
     slots:
       - practices
 
@@ -98,24 +98,24 @@ classes:
       Whether a workload follows one Well-Architected practice, for one pillar: the record an
       auditor, regulator or engineer reads. The same pattern as a LINDDUN threat record: the
       status starts unknown, and while it is unknown the record carries the
-      interview_question that settles it; evidence (was_derived_from: interview Answers to
+      interviewQuestion that settles it; evidence (wasDerivedFrom: interview Answers to
       the pillar's slots, or scanner facts) sets met, gap or not_applicable. No evidence
       never sets gap. Not an OCSF Finding (security event) and not a Fact: it cites them.
     slots:
-      - assessment_status
+      - assessmentStatus
       - practice
-      - slot_template
+      - slotTemplate
       - asserts
-      - interview_question
+      - interviewQuestion
       - source
       - reviewer
-      - reviewed_at
-      - was_derived_from
-      - raw_evidence_ref
-      - was_generated_by
+      - reviewedAt
+      - wasDerivedFrom
+      - rawEvidenceRef
+      - wasGeneratedBy
       - description
     slot_usage:
-      assessment_status:
+      assessmentStatus:
         required: true
       asserts:
         required: false
@@ -128,14 +128,14 @@ classes:
         description: >-
           The kind of activity that set the status (FactSource), as on a Fact. An agent
           proposal needs a person's review before its status leaves unknown.
-      interview_question:
+      interviewQuestion:
         description: >-
-          The question that settles an unknown assessment, usually the interview_question
-          of slot_template. Present only while the status is unknown.
-      was_derived_from:
+          The question that settles an unknown assessment, usually the interviewQuestion
+          of slotTemplate. Present only while the status is unknown.
+      wasDerivedFrom:
         description: >-
           The evidence that set the status (prov:wasDerivedFrom): the Answers to the
-          pillar's slots (asserted_slot is the slot_name) and scanner facts such as a
+          pillar's slots (assertedSlot is the slotName) and scanner facts such as a
           ComponentFact. Required for every status except unknown.
       description:
         description: A short rationale for the status, for the person reading the assessment.
@@ -143,30 +143,30 @@ classes:
       - description: Only an unknown assessment carries an interview question.
         preconditions:
           slot_conditions:
-            interview_question:
+            interviewQuestion:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            assessment_status:
+            assessmentStatus:
               equals_string: unknown
       - description: A known status (met, gap, not_applicable) cites the evidence that set it.
         preconditions:
           slot_conditions:
-            assessment_status:
+            assessmentStatus:
               equals_string_in:
                 - met
                 - gap
                 - not_applicable
         postconditions:
           slot_conditions:
-            was_derived_from:
+            wasDerivedFrom:
               required: true
       - description: An agent-proposed assessment leaves unknown only through a person's review.
         preconditions:
           slot_conditions:
             source:
               equals_string: agent
-            assessment_status:
+            assessmentStatus:
               equals_string_in:
                 - met
                 - gap
@@ -175,7 +175,7 @@ classes:
           slot_conditions:
             reviewer:
               required: true
-            reviewed_at:
+            reviewedAt:
               required: true
 
   WellArchitectedSlotTemplates:
@@ -185,7 +185,7 @@ classes:
     slots:
       - goal
       - practices
-      - slot_templates
+      - slotTemplates
     slot_usage:
       goal:
         required: true
@@ -198,13 +198,13 @@ slots:
   pillar:
     range: WellArchitectedPillar
     description: The Well-Architected pillar this belongs to.
-  framework_refs:
+  frameworkRefs:
     range: FrameworkReference
     multivalued: true
     inlined: true
     inlined_as_list: true
     description: The cloud framework best practices this practice maps to.
-  cloud_framework:
+  cloudFramework:
     range: CloudFramework
     required: true
     description: The cloud framework the reference belongs to.
@@ -220,17 +220,17 @@ slots:
   practice:
     range: WellArchitectedPractice
     description: The practice this assessment is about.
-  slot_template:
+  slotTemplate:
     range: PillarSlotTemplate
     description: The slot whose answer settles this assessment.
-  assessment_status:
+  assessmentStatus:
     range: PillarAssessmentStatus
     description: >-
       Whether the workload follows the practice: unknown until evidence sets met, gap or
       not_applicable.
   goal:
     description: The interview goal id, for example well_architected.
-  slot_templates:
+  slotTemplates:
     range: PillarSlotTemplate
     multivalued: true
     inlined: true

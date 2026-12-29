@@ -1,0 +1,2 @@
+# Synthetic. Invalid: actors do not have data actions.
+dataActions: [collect]

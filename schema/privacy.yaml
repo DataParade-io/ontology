@@ -2,7 +2,7 @@ id: https://w3id.org/dataparade/ontology/privacy
 name: dataparade_privacy
 title: DataParade ontology — privacy / data flow
 description: >-
-  sends_data_to is distinct from interacts_with / uses. Generators choose which
+  sendsDataTo is distinct from interactsWith / uses. Generators choose which
   edge set to draw (or offer a toggle).
 license: MIT
 prefixes:
@@ -17,22 +17,21 @@ imports:
 classes:
   NamedThing:
     slots:
-      - sends_data_to
-      - data_actions
-      - stride_categories
-      - linddun_categories
-      - dfd3_shape
+      - sendsDataTo
+      - strideCategories
+      - linddunCategories
+      - dfd3Shape
 
   SendsDataTo:
     is_a: Association
     mixins:
       - PersonalDataProcessing
     description: >-
-      Data/privacy flow from source to target. data_categories and purpose
+      Data/privacy flow from source to target. dataCategories and purpose
       are vocabulary terms, not free text. The DPIA facts of the flow (lawful
       basis, data subjects, retention, transfer) come from PersonalDataProcessing.
     slots:
-      - data_categories
+      - dataCategories
       - purpose
     slot_usage:
       source:
@@ -41,39 +40,42 @@ classes:
         description: Receiver.
 
 slots:
-  sends_data_to:
+  sendsDataTo:
     range: SendsDataTo
     multivalued: true
     inlined: true
     inlined_as_list: true
     description: Privacy/data-flow edges originating at this node.
-  data_categories:
+  dataCategories:
     range: DataCategory
     multivalued: true
-    description: Kinds of data on this flow.
+    description: Kinds of data this element handles or this flow carries.
   purpose:
     range: Purpose
-    description: Why this flow exists. Use unspecified rather than omitting the slot when unknown.
-  data_actions:
+    multivalued: true
+    description: >-
+      Why this element processes data or this flow exists: one or more purposes. On a flow,
+      use unspecified rather than omitting the slot when unknown.
+  dataActions:
     range: DataAction
     multivalued: true
     description: >-
-      What this element does with data. The scanner assigns these to assets and
-      third parties, never to actors.
-  stride_categories:
+      What this element does with data. Assets (System, Container, Component) and third
+      parties (ExternalSystem) have data actions; actors do not.
+  strideCategories:
     range: StrideCategory
     multivalued: true
     description: >-
       STRIDE threat categories that apply to this element. Which categories apply
       depends on the DFD3 shape; a category applying does not mean a threat is present.
-  linddun_categories:
+  linddunCategories:
     range: LinddunCategory
     multivalued: true
     description: >-
       LINDDUN privacy threat categories that apply to this element, as
-      stride_categories lists the STRIDE ones. Which categories apply depends on the
+      strideCategories lists the STRIDE ones. Which categories apply depends on the
       DFD3 shape and the LINDDUN mapping table; a category applying does not mean a
       threat is present (DATAP-575).
-  dfd3_shape:
+  dfd3Shape:
     range: Dfd3Shape
     description: The DFD3 shape this element is drawn with.

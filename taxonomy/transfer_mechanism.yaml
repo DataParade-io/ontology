@@ -1,6 +1,5 @@
 # Written by hand (DATAP-1064). Values are the GDPR Chapter V transfer tools; meaning is the
-# DPV-GDPR concept. aliases are the DataParade app's transferSafeguards values
-# (docs/technical-docs/node-entities/DATA_FLOW_PROPERTY_MODEL.md in DataParade-io/dataparade).
+# DPV-GDPR concept. aliases are other names in use for a value.
 id: https://w3id.org/dataparade/ontology/taxonomy/transfer-mechanism
 name: dataparade_transfer_mechanism
 title: TransferMechanism vocabulary

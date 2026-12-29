@@ -2,10 +2,10 @@
 # carries the question that settles it.
 id: dp:example/control/access-review
 name: Quarterly review of production access
-control_kind: access_review
-implementation_status: unknown
-interview_question: Who reviews access to production, and how often?
-framework_mappings:
+controlKind: access_review
+implementationStatus: unknown
+interviewQuestion: Who reviews access to production, and how often?
+frameworkMappings:
   - framework: nist_privacy_framework_1_1
     criterion: PR.AA-P5
   - framework: soc2_tsc_2017

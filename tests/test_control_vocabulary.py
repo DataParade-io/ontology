@@ -32,16 +32,16 @@ WA_QUESTIONS = FRAMEWORK_ENUMS["WellArchitectedSecurityQuestion"]["permissible_v
 MAPPINGS = load("taxonomy/mappings/control_kind_frameworks.yaml")
 
 INVALID_REASONS = {
-    "Control-unknown-no-question.yaml": "'interview_question' is a required property",
-    "Control-question-implemented.yaml": "'unknown' was expected in /implementation_status",
-    "Control-no-status.yaml": "'implementation_status' is a required property",
+    "Control-unknown-no-question.yaml": "'interviewQuestion' is a required property",
+    "Control-question-implemented.yaml": "'unknown' was expected in /implementationStatus",
+    "Control-no-status.yaml": "'implementationStatus' is a required property",
     "Control-unknown-kind.yaml": "'firewall' is not one of",
     "Control-status-mitigated.yaml": "'mitigated' is not one of",
     "Control-soc2-bad-criterion.yaml": "'CC10.1' does not match",
     "Control-well-architected-bad-question.yaml": "'REL09' does not match",
     "Control-mapping-text-not-id.yaml": "'Use of cryptography' does not match",
     "Control-unknown-framework.yaml": "'pci_dss' is not one of",
-    "Threat-mitigated-by-inline.yaml": "is not of type 'string' in /mitigated_by/0",
+    "Threat-mitigated-by-inline.yaml": "is not of type 'string' in /mitigatedBy/0",
     "Control-nist-privacy-csf-style-id.yaml": "'PR.DS-01' does not match",
     "Control-nist-privacy-category-only.yaml": "'CT.DM' does not match",
 }
@@ -193,8 +193,8 @@ class ControlKindMappingTest(unittest.TestCase):
 
 class ControlReferencesTest(unittest.TestCase):
     def test_threat_records_point_at_controls(self):
-        self.assertIn("mitigated_by", THREAT["classes"]["ThreatRecord"]["slots"])
-        self.assertEqual(CONTROL["slots"]["mitigated_by"]["range"], "Control")
+        self.assertIn("mitigatedBy", THREAT["classes"]["ThreatRecord"]["slots"])
+        self.assertEqual(CONTROL["slots"]["mitigatedBy"]["range"], "Control")
 
     def test_policies_and_goals_have_a_mixin(self):
         mixin = CONTROL["classes"]["ControlReferencing"]
@@ -205,7 +205,7 @@ class ControlReferencesTest(unittest.TestCase):
 
     def test_control_reuses_existing_slots(self):
         slots = CONTROL["classes"]["Control"]["slots"]
-        for reused in ("id", "name", "description", "interview_question", "control_evidence"):
+        for reused in ("id", "name", "description", "interviewQuestion", "controlEvidence"):
             self.assertIn(reused, slots)
             self.assertNotIn(reused, CONTROL["slots"])
         self.assertIn("Evidenced", CONTROL["classes"]["Control"]["mixins"])
@@ -213,8 +213,8 @@ class ControlReferencesTest(unittest.TestCase):
     def test_unknown_needs_a_question_and_only_unknown_has_one(self):
         rules = CONTROL["classes"]["Control"]["rules"]
         pre = [rule["preconditions"]["slot_conditions"] for rule in rules]
-        self.assertIn({"implementation_status": {"equals_string": "unknown"}}, pre)
-        self.assertIn({"interview_question": {"value_presence": "PRESENT"}}, pre)
+        self.assertIn({"implementationStatus": {"equals_string": "unknown"}}, pre)
+        self.assertIn({"interviewQuestion": {"value_presence": "PRESENT"}}, pre)
 
 
 @unittest.skipUnless(LINKML, "linkml CLI not installed (pip install -r requirements.txt)")
@@ -225,11 +225,11 @@ class ControlSchemaViewTest(unittest.TestCase):
         view = SchemaView(str(ROOT / "schema" / "ontology.yaml"))
         for name in ("Threat", "LinddunThreat"):
             with self.subTest(record=name):
-                self.assertIn("mitigated_by", [s.name for s in view.class_induced_slots(name)])
+                self.assertIn("mitigatedBy", [s.name for s in view.class_induced_slots(name)])
         induced = {s.name: s for s in view.class_induced_slots("Control")}
         self.assertTrue(induced["id"].identifier)
         self.assertTrue(induced["name"].required)
-        self.assertIn("asserted_by", induced)
+        self.assertIn("assertedBy", induced)
 
 
 @unittest.skipUnless(LINKML, "linkml CLI not installed (pip install -r requirements.txt)")

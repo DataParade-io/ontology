@@ -6,7 +6,7 @@ title: MeasureType vocabulary
 description: >-
   The kind of measure a DPIA mitigation is (GDPR Art. 32 and Art. 35(7)(d)): technical,
   organisational, legal or physical. Each value names the top-level W3C DPV measure concept as
-  meaning. Which control a mitigation is goes in control_id.
+  meaning. Which control a mitigation is goes in controlId.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/

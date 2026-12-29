@@ -2,5 +2,5 @@
 id: dp:wa/example
 pillar: reliability
 label: Example practice
-framework_refs:
-  - {cloud_framework: oracle, reference: X-1}
+frameworkRefs:
+  - {cloudFramework: oracle, reference: X-1}

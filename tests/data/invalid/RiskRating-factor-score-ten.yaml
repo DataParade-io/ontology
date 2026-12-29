@@ -1,4 +1,4 @@
 # Synthetic.
 id: dp:example/risk/factor-score-ten
 rates: dp:example/threat/Threat-stride-open
-threat_agent_size: {factor_score: 10, factor_source: derived}
+threatAgentSize: {factorScore: 10, factorSource: derived}

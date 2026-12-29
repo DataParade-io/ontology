@@ -2,6 +2,6 @@
 # service processes no personal data on the basis of consent.
 id: dp:example/control/consent-records
 name: Consent records for marketing email
-control_kind: consent_management
-control_family: privacy
-implementation_status: not_applicable
+controlKind: consent_management
+controlFamily: privacy
+implementationStatus: not_applicable

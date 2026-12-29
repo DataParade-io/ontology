@@ -13,8 +13,8 @@ description: >-
   control, so one encryption-at-rest control carries a SOC 2 criterion and a
   Well-Architected question at once. Code proves a control is present, never that it
   operates effectively. Threat records point at the controls that mitigate them
-  (mitigated_by); policies and goals point at the controls they claim or ask about
-  (ControlReferencing). This module imports threat.yaml for interview_question and
+  (mitigatedBy); policies and goals point at the controls they claim or ask about
+  (ControlReferencing). This module imports threat.yaml for interviewQuestion and
   ControlEvidence, and threat.yaml imports it for Control; LinkML resolves the cycle.
 license: MIT
 prefixes:
@@ -59,28 +59,28 @@ classes:
     mixins:
       - Evidenced
     description: >-
-      One control of one organisation or system: what it is (control_kind,
-      control_family), how far it is implemented (implementation_status), the evidence
+      One control of one organisation or system: what it is (controlKind,
+      controlFamily), how far it is implemented (implementationStatus), the evidence
       for that status, and its references to external frameworks. Every control starts
       as unknown and carries the interview question that would settle it; code
       evidence, a cloud observation, a policy claim or a person's answer moves it. The
-      evidence is the Facts that assert its status (asserted_by, with
-      asserted_slot implementation_status), security Findings (finding_refs) and the
-      code lines the scanner cited (control_evidence). Not a NamedThing: NamedThing's
+      evidence is the Facts that assert its status (assertedBy, with
+      assertedSlot implementationStatus), security Findings (findingRefs) and the
+      code lines the scanner cited (controlEvidence). Not a NamedThing: NamedThing's
       id, name and description do not reach instances in LinkML 1.12 (see
-      tests/data/valid/System-in_scope-text.yaml), so Control lists them itself.
+      tests/data/valid/System-inScope-text.yaml), so Control lists them itself.
     slots:
       - id
       - name
       - description
-      - control_kind
-      - control_family
-      - implementation_status
-      - interview_question
+      - controlKind
+      - controlFamily
+      - implementationStatus
+      - interviewQuestion
       - covers
-      - scanner_control_ids
-      - control_evidence
-      - framework_mappings
+      - scannerControlIds
+      - controlEvidence
+      - frameworkMappings
     slot_usage:
       name:
         required: true
@@ -89,37 +89,37 @@ classes:
           databases".
       description:
         description: What the control does in this organisation, in a sentence or two.
-      control_kind:
+      controlKind:
         required: true
-      implementation_status:
+      implementationStatus:
         required: true
-      interview_question:
+      interviewQuestion:
         description: >-
           The question an interview asks to settle a control whose status is unknown,
           for example "Is the orders database encrypted at rest?". Required while the
           status is unknown, and only then.
-      control_evidence:
+      controlEvidence:
         description: >-
           The code lines the scanner cited for this control, as on a threat record.
-          Their control_id is one of scanner_control_ids.
+          Their controlId is one of scannerControlIds.
     rules:
       - description: A control whose status is unknown carries the question that settles it.
         preconditions:
           slot_conditions:
-            implementation_status:
+            implementationStatus:
               equals_string: unknown
         postconditions:
           slot_conditions:
-            interview_question:
+            interviewQuestion:
               required: true
       - description: Only a control whose status is unknown carries an interview question.
         preconditions:
           slot_conditions:
-            interview_question:
+            interviewQuestion:
               value_presence: PRESENT
         postconditions:
           slot_conditions:
-            implementation_status:
+            implementationStatus:
               equals_string: unknown
 
   FrameworkMapping:
@@ -131,7 +131,7 @@ classes:
     slots:
       - framework
       - criterion
-      - mapping_relation
+      - mappingRelation
     slot_usage:
       framework:
         required: true
@@ -190,21 +190,21 @@ classes:
       For anything that claims, requires or asks about controls: a policy claim
       (DATAP-1060), a goal and its slots, such as SOC 2 readiness or the Well-Architected
       security pillar (DATAP-1062, DATAP-1063). Add the mixin and the controls slot
-      points at Control records by id. Threat records use mitigated_by instead.
+      points at Control records by id. Threat records use mitigatedBy instead.
     slots:
       - controls
 
 slots:
-  control_kind:
+  controlKind:
     range: ControlKind
     description: What the control does, from the shared ControlKind vocabulary.
-  control_family:
+  controlFamily:
     range: ControlFamily
     description: >-
       The family of the control. Optional: the family of each control kind is in
       taxonomy/mappings/control_kind_frameworks.yaml; set it to group a control
       differently.
-  implementation_status:
+  implementationStatus:
     range: ControlImplementationStatus
     description: How far the control is implemented, as far as the evidence shows.
   covers:
@@ -213,12 +213,12 @@ slots:
     description: >-
       The graph elements this control covers, for example the data stores that are
       encrypted at rest. Absent means the whole system.
-  scanner_control_ids:
+  scannerControlIds:
     multivalued: true
     description: >-
       The scanner's control ids that are evidence of this control, as written in
-      ControlEvidence.control_id, for example tls or auth:signed_request.
-  framework_mappings:
+      ControlEvidence.controlId, for example tls or auth:signed_request.
+  frameworkMappings:
     range: FrameworkMapping
     multivalued: true
     inlined: true
@@ -231,7 +231,7 @@ slots:
     description: >-
       The criterion's id in its framework, for example PR.DS-P1, CC6.1, SEC08 or
       A.8.24. Ids only, never the framework's text.
-  mapping_relation:
+  mappingRelation:
     range: MappingRelation
     ifabsent: string(related)
     description: How the control relates to the criterion. Absent means related.
@@ -239,9 +239,9 @@ slots:
     range: Control
     multivalued: true
     description: The controls this policy claim, goal or goal slot is about.
-  mitigated_by:
+  mitigatedBy:
     range: Control
     multivalued: true
     description: >-
-      The controls that mitigate this threat, by id. Separate from control_evidence,
-      the code lines that set threat_status: a mitigated threat usually cites both.
+      The controls that mitigate this threat, by id. Separate from controlEvidence,
+      the code lines that set threatStatus: a mitigated threat usually cites both.

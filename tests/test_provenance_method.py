@@ -37,13 +37,13 @@ class ProvenanceMethodModelTest(unittest.TestCase):
         for where in (
             CORE["enums"]["FactSource"]["description"],
             CORE["enums"]["ProvenanceMethod"]["description"],
-            CORE["slots"]["provenance_method"]["description"],
+            CORE["slots"]["provenanceMethod"]["description"],
             (ROOT / "schema" / "README.md").read_text(),
         ):
             self.assertIn(SEPARATION, " ".join(where.split()))
 
     def test_vocabulary_is_reusable_beyond_fact(self):
-        slot = CORE["slots"]["provenance_method"]
+        slot = CORE["slots"]["provenanceMethod"]
         self.assertEqual(slot["range"], "ProvenanceMethod")
         self.assertNotIn("attributes", CORE["classes"]["Fact"])
         for value, pv in VOCAB["enums"]["ProvenanceMethod"]["permissible_values"].items():
@@ -52,28 +52,28 @@ class ProvenanceMethodModelTest(unittest.TestCase):
 
     def test_fact_carries_method_rule_and_confirmer(self):
         fact = CORE["classes"]["Fact"]
-        for slot in ("provenance_method", "produced_by_rules", "reviewer", "reviewed_at"):
+        for slot in ("provenanceMethod", "producedByRules", "reviewer", "reviewedAt"):
             with self.subTest(slot=slot):
                 self.assertIn(slot, fact["slots"])
-        self.assertFalse(CORE["slots"]["provenance_method"].get("required", False))
-        self.assertNotIn("provenance_method", fact["slot_usage"])
+        self.assertFalse(CORE["slots"]["provenanceMethod"].get("required", False))
+        self.assertNotIn("provenanceMethod", fact["slot_usage"])
 
     def test_rule_slot_is_the_scan_fact_slot(self):
-        self.assertNotIn("produced_by_rules", CORE["slots"])
-        self.assertEqual(PROVENANCE["slots"]["produced_by_rules"]["range"], "Rule")
-        self.assertIn("produced_by_rules", PROVENANCE["classes"]["ScanFact"]["slots"])
+        self.assertNotIn("producedByRules", CORE["slots"])
+        self.assertEqual(PROVENANCE["slots"]["producedByRules"]["range"], "Rule")
+        self.assertIn("producedByRules", PROVENANCE["classes"]["ScanFact"]["slots"])
 
     def test_confirmed_by_person_names_the_person(self):
         rules = [
             r for r in CORE["classes"]["Fact"]["rules"]
-            if r["preconditions"]["slot_conditions"].get("provenance_method", {}).get("equals_string") == "confirmed_by_person"
+            if r["preconditions"]["slot_conditions"].get("provenanceMethod", {}).get("equals_string") == "confirmed_by_person"
         ]
         self.assertEqual(len(rules), 1)
         required = {k for k, v in rules[0]["postconditions"]["slot_conditions"].items() if v.get("required")}
-        self.assertEqual(required, {"reviewer", "reviewed_at"})
+        self.assertEqual(required, {"reviewer", "reviewedAt"})
 
     def test_every_method_has_a_valid_example(self):
-        seen = {yaml.safe_load(p.read_text())["provenance_method"] for p in (DATA / "valid").glob("Fact-method-*.yaml")}
+        seen = {yaml.safe_load(p.read_text())["provenanceMethod"] for p in (DATA / "valid").glob("Fact-method-*.yaml")}
         self.assertEqual(seen, set(METHODS))
 
 

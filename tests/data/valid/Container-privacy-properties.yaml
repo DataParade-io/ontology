@@ -1,0 +1,7 @@
+# Synthetic. An asset says what data it handles, why, whose it is, what it does with it and how long it keeps it.
+# retentionPeriod without a retentionDuration means a fixed period.
+dataCategories: [pd:EmailAddress]
+purpose: [service_provision, analytics]
+dataSubjectCategories: [customer]
+dataActions: [collect, store]
+retentionPeriod: P90D

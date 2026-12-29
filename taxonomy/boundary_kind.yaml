@@ -39,6 +39,6 @@ enums:
       "external_actor":
         description: "People and other actors outside the system."
       "region":
-        description: "A geographic region or legal jurisdiction (a country, a cloud region, or a grouping such as the EEA) that the elements inside it run or store data in. A flow between two region boundaries crosses a border. The region is in country_code, cloud_region and jurisdiction on the Boundary (DATAP-1071)."
+        description: "A geographic region or legal jurisdiction (a country, a cloud region, or a grouping such as the EEA) that the elements inside it run or store data in. A flow between two region boundaries crosses a border. The region is in countryCode, cloudRegion and jurisdiction on the Boundary (DATAP-1071)."
       "other":
         description: "Code that fits no other kind."

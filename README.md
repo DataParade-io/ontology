@@ -4,7 +4,7 @@ Public **LinkML** schema, **taxonomy**, and **catalog** for DataParade architect
 
 Instance knowledge, ingest, diagram generation, and customer-specific aliases stay in closed intelligence (Papyrus); this repo is the public contract.
 
-**Fact** (sourced assertion of a graph fact — `scan` | `cloud` | `derived` | `agent` | `interview` | `review`, with `ai` a deprecated alias of `agent`; called **Discovery** before 0.9.0) and **Finding** (security-event / OCSF-ish) are different types — not synonyms.
+**Fact** (sourced assertion of a graph fact — `scan` | `cloud` | `derived` | `agent` | `interview` | `review`) and **Finding** (security-event / OCSF-ish) are different types — not synonyms.
 
 Prefer the full word **vocabulary** in prose. The folder for controlled term sets is **`taxonomy/`**.
 
@@ -40,6 +40,8 @@ Browse the [reference docs](docs/reference/index.md). They are generated with Li
 Pushes to `main` run [Semantic Release](https://github.com/semantic-release/semantic-release) (same Angular commit types as `scanner`). A `feat` or `fix` commit cuts a GitHub release and updates `CHANGELOG.md`, sets `version:` in `schema/ontology.yaml` and regenerates `docs/reference/`. This repo is not published to npm. Consumers should pin the release tag.
 
 ## Status
+
+Schema **1.0.0** (unreleased, [DATAP-1108](https://dataparade.atlassian.net/browse/DATAP-1108)): every property name is camelCase, with no aliases for the old names. The deprecated names are gone, `purpose` is a list, and assets, actors and third parties take the privacy properties that apply to them. The entries below use the names of their own version. See the [migration note](docs/migrations/1.0.0.md).
 
 Schema **0.12.0** (unreleased): an `Answer` can be a `note` (`AnswerAction.note`): text about one part of a question that sets no value, no status and answers nothing. A `Question` can list its `question_parts`; a note names its part with `answer_part`. See the [decision note](docs/decisions/0.12.0-answer-notes-and-question-parts.md) and the [migration note](docs/migrations/0.12.0.md).
 

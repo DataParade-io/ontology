@@ -9,7 +9,9 @@ rm -rf "$out"
 mkdir -p "$out"
 
 # Main ontology: ontology.yaml imports core, static, portfolio, deployment, privacy, provenance.
-gen-doc --render-imports --no-genmeta -d "$out/ontology" schema/ontology.yaml
+# Classes, slots and enums go in their own folders: boundaryKind (slot) and BoundaryKind (enum)
+# would be the same file on a file system that ignores case.
+gen-doc --render-imports --no-genmeta --subfolder-type-separation -d "$out/ontology" schema/ontology.yaml
 
 # Public alias catalog schema.
 gen-doc -d "$out/catalog" schema/catalog.yaml

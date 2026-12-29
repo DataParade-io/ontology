@@ -1,0 +1,2 @@
+# Synthetic. A retentionPeriod without a retentionDuration means a fixed period.
+retentionPeriod: P90D

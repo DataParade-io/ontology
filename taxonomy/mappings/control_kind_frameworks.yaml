@@ -7,7 +7,7 @@
 # Each kind has a family (ControlFamily) and, per framework, a list of criterion ids.
 # The keys after family are ControlFramework values, so ISO/IEC 27001 Annex A
 # (iso_27001_2022_annex_a) and NIST CSF (nist_csf_2_0) lists can be added the same way.
-# Every reference is "related" (FrameworkMapping.mapping_relation): the control helps meet
+# Every reference is "related" (FrameworkMapping.mappingRelation): the control helps meet
 # the criterion, it does not satisfy it alone. An empty list means the framework has no
 # matching criterion in scope (the Well-Architected security pillar does not cover
 # backups, vendors or privacy notices); no match is forced.

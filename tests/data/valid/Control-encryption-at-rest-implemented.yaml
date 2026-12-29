@@ -3,28 +3,28 @@
 id: dp:example/control/encryption-at-rest
 name: Encryption at rest for customer databases
 description: The orders and accounts databases use storage encryption with AES-256.
-control_kind: encryption_at_rest
-control_family: data_protection
-implementation_status: implemented
+controlKind: encryption_at_rest
+controlFamily: data_protection
+implementationStatus: implemented
 covers:
   - dp:example/data_store/orders-db
   - dp:example/data_store/accounts-db
-scanner_control_ids:
+scannerControlIds:
   - storage_encryption
-control_evidence:
-  - control_id: storage_encryption
-    file_path: infra/databases.tf
+controlEvidence:
+  - controlId: storage_encryption
+    filePath: infra/databases.tf
     line: 42
-framework_mappings:
+frameworkMappings:
   - framework: nist_privacy_framework_1_1
     criterion: PR.DS-P1
   - framework: soc2_tsc_2017
     criterion: CC6.1
   - framework: soc2_tsc_2017
     criterion: C1
-    mapping_relation: related
+    mappingRelation: related
   - framework: aws_well_architected_security
     criterion: SEC08-BP02
-    mapping_relation: close
+    mappingRelation: close
   - framework: iso_27001_2022_annex_a
     criterion: A.8.24

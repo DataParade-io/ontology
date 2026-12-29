@@ -18,6 +18,13 @@ VERSION = yaml.safe_load((ROOT / "schema" / "ontology.yaml").read_text())["versi
 FACT_SOURCES = list(CORE["enums"]["FactSource"]["permissible_values"])
 SHA = "0" * 40
 
+# OCSF uses snake_case, so these do not follow the camelCase names of the LinkML properties.
+WIRE_FIELDS = [
+    "record_kind", "ontology_version", "source", "asserted_at", "asserts", "asserted_slot", "asserted_value",
+    "eligible_shape", "raw_evidence_ref", "reviewer", "reviewed_at", "brief_sha", "skill_sha", "supersedes",
+    "provenance_method", "produced_by_rules", "related_resource_refs",
+]
+
 
 def record(source, **payload):
     base = {
@@ -41,7 +48,7 @@ def record(source, **payload):
             "asserted_at": "2026-01-01T00:00:00Z",
             "asserts": "dp:example/flow/flow_0001",
             "asserted_slot": "purpose",
-            "asserted_value": "analytics",
+            "asserted_value": '["analytics"]',
         },
     }
     base["dataparade"].update(payload)
@@ -50,7 +57,7 @@ def record(source, **payload):
 
 REVIEW = {"reviewer": "person:example-reviewer", "reviewed_at": "2026-01-02T00:00:00Z"}
 INTERVIEW = {**REVIEW, "raw_evidence_ref": "evidence/example-transcript.md", "brief_sha": SHA, "skill_sha": SHA}
-VALID_PAYLOAD = {"scan": {}, "cloud": {}, "derived": {}, "agent": REVIEW, "ai": {}, "interview": INTERVIEW, "review": REVIEW}
+VALID_PAYLOAD = {"scan": {}, "cloud": {}, "derived": {}, "agent": REVIEW, "interview": INTERVIEW, "review": REVIEW}
 
 
 def errors(instance):
@@ -88,31 +95,12 @@ class OcsfFactRecordTest(unittest.TestCase):
                 payload = {k: v for k, v in REVIEW.items() if k != missing}
                 self.assertTrue(errors(record("agent", **payload)))
 
-    def test_deprecated_sources_name_a_live_replacement(self):
-        values = CORE["enums"]["FactSource"]["permissible_values"]
-        for source, pv in values.items():
-            if not (pv or {}).get("deprecated"):
-                continue
-            with self.subTest(source=source):
-                replacement = pv.get("deprecated_element_has_exact_replacement")
-                self.assertIn(replacement, values)
-                self.assertFalse((values[replacement] or {}).get("deprecated"))
-                wire = SCHEMA["properties"]["dataparade"]["properties"]["source"]["description"]
-                self.assertIn(f"{source} is a deprecated alias of {replacement}", wire)
-                manifest = MANIFEST["types"]["dataparade_discovery_t"]["attributes"]["source"]["description"]
-                self.assertIn(f"{source} is a deprecated alias of {replacement}", manifest)
-
-    def test_ai_is_a_deprecated_alias_of_agent(self):
-        ai = CORE["enums"]["FactSource"]["permissible_values"]["ai"]
-        self.assertEqual(ai.get("deprecated_element_has_exact_replacement"), "agent")
-        self.assertEqual(errors(record("ai")), [], "legacy unreviewed ai records stay valid")
-
     def test_interview_fact_still_needs_its_pins(self):
         payload = {k: v for k, v in INTERVIEW.items() if k != "skill_sha"}
         self.assertTrue(errors(record("interview", **payload)))
 
     def test_unknown_source_is_rejected(self):
-        for source in ("deterministic", "user_panel", "user_interview", "Discovery"):
+        for source in ("ai", "deterministic", "user_panel", "user_interview", "Discovery"):
             with self.subTest(source=source):
                 self.assertTrue(errors(record(source)))
 
@@ -120,6 +108,14 @@ class OcsfFactRecordTest(unittest.TestCase):
         stale = record("scan")
         stale["dataparade"]["ontology_version"] = "0.3.0"
         self.assertTrue(errors(stale))
+
+    def test_wire_field_names_are_snake_case_and_unchanged(self):
+        self.assertEqual(list(SCHEMA["properties"]["dataparade"]["properties"]), WIRE_FIELDS)
+        self.assertEqual(list(MANIFEST["types"]["dataparade_discovery_t"]["attributes"]), WIRE_FIELDS)
+
+    def test_asserted_slot_value_is_an_ontology_property_name(self):
+        payload = {"asserted_slot": "dataCategories", "asserted_value": '["pd:EmailAddress"]'}
+        self.assertEqual(errors(record("scan", **payload)), [])
 
     def test_wire_names_kept_for_consumers(self):
         instance = copy.deepcopy(record("scan"))

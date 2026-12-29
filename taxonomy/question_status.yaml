@@ -1,4 +1,4 @@
-# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base and the discovery drafts of the DataParade app.
+# Written by hand (DATAP-1079), from questions.json in the dataparade-cli knowledge base.
 id: https://w3id.org/dataparade/ontology/taxonomy/question-status
 name: dataparade_question_status
 title: QuestionStatus vocabulary

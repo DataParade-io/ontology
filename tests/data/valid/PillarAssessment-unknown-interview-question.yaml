@@ -3,7 +3,7 @@
 id: dp:example/wa/assessment/recovery-objectives
 pillar: reliability
 practice: dp:wa/recovery_objectives
-slot_template: wa_rel_recovery_time_objective
-assessment_status: unknown
+slotTemplate: wa_rel_recovery_time_objective
+assessmentStatus: unknown
 source: derived
-interview_question: How long can the system be down before it seriously hurts the business?
+interviewQuestion: How long can the system be down before it seriously hurts the business?

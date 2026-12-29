@@ -38,7 +38,7 @@ classes:
         range: uriorcurie
         identifier: true
         required: true
-      canonical_name:
+      canonicalName:
         range: string
         required: true
       category:
@@ -61,7 +61,7 @@ classes:
         range: string
         multivalued: true
         description: Hostname or registrable domain (no scheme).
-      import_fragments:
+      importFragments:
         range: string
         multivalued: true
         description: Substrings matched against import/require statements.

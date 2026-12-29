@@ -1,2 +1,2 @@
 # Synthetic. Invalid: a recipient names the element that receives the data.
-recipient_role: processor
+recipientRole: processor
