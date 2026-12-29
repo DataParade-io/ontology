@@ -1,0 +1,6 @@
+# Synthetic. A docstring that a fact can be derived from: only where it is, and that it is a comment.
+id: dp:example/region/src-billing-py-1-3
+file_path: src/billing.py
+start_line: 1
+end_line: 3
+evidence_channel: code_comment

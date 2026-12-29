@@ -31,6 +31,10 @@ enums:
     permissible_values:
       code:
         description: Application source code.
+      code_comment:
+        description: >-
+          A comment or docstring in the code. The source region says where it is. It holds what
+          the author wrote about the code, not what the code does.
       infrastructure_as_code:
         description: Infrastructure as code, such as Terraform files or a Terraform plan.
       cloud_api:
