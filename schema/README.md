@@ -90,4 +90,4 @@ LINDDUN privacy threats ([DATAP-575](https://dataparade.atlassian.net/browse/DAT
 | `Fact.asserted_at` / `supersedes` / `asserted_by` | `prov:generatedAtTime` / `prov:wasRevisionOf` / `prov:wasDerivedFrom` |
 | `has_data` | `dpv:hasData`, values from the DataCategory (W3C DPV) vocabulary |
 
-Code, infrastructure as code (Terraform) and cloud APIs share this model; `evidence_channel` on a fact or source region says which one the evidence came from.
+Code, code comments, infrastructure as code (Terraform) and cloud APIs share this model; `evidence_channel` on a fact or source region says which one the evidence came from.
