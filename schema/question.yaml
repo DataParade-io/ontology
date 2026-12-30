@@ -220,7 +220,8 @@ classes:
       acting person or agent is its prov:wasAssociatedWith. The events are the record. question_status
       and proposal_status are derived summaries of them, stored for filtering. A not_answered event is
       the one step that records an interview outcome and not a decision: it has no actor, no answers,
-      no proposal, no label, no source (used) and no association with an agent, only an optional refer_kind from a closed list. It does not
+      no proposal, no label, no source (used) and no association with an agent, only an optional refer_kind from a closed list
+      and, with it, the roles, teams or organization that can answer (referred_to). It does not
       change the status of the question.
     broad_mappings:
       - prov:Activity
@@ -232,6 +233,7 @@ classes:
       - event_answers
       - event_actor
       - refer_kind
+      - referred_to
     slot_usage:
       started_at_time:
         required: true
@@ -350,6 +352,31 @@ classes:
           slot_conditions:
             event_kind:
               equals_string: not_answered
+      - description: A role, a team or an organization is named in referred_to.
+        preconditions:
+          slot_conditions:
+            refer_kind:
+              equals_string_in:
+                - role
+                - team
+                - organization
+        postconditions:
+          slot_conditions:
+            referred_to:
+              required: true
+      - description: A referred_to goes only with a role, a team or an organization.
+        preconditions:
+          slot_conditions:
+            referred_to:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            refer_kind:
+              required: true
+              equals_string_in:
+                - role
+                - team
+                - organization
 
 slots:
   question_key:
@@ -506,6 +533,15 @@ slots:
     range: ReferKind
     description: >-
       On a not_answered event: what kind of source the person pointed to when they could not answer
-      (person, team, document or unknown). A closed list. It holds no name, e-mail address or other
-      text, and there is no slot beside it for one: who was asked, and who or what was named, are not
-      recorded. Only on a not_answered event; optional there.
+      (role, team, organization, person, document or unknown). A closed list. referred_to says which
+      role, team or organization. Only on a not_answered event; optional there.
+  referred_to:
+    range: string
+    multivalued: true
+    pattern: "^[^@\\n]{1,80}$"
+    description: >-
+      On a not_answered event: the roles or teams, or the organization, that can answer, for example
+      Head of Support. One entry per role: a person with two roles gives two entries, so the question
+      is found under each. Required with refer_kind role, team or organization, and absent with any
+      other. Never the name of a person and never an e-mail address. The pattern refuses an e-mail
+      address; it cannot recognize a name, so whoever writes the event must replace a name with a role.
